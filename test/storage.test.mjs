@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { indexedDB, IDBKeyRange } from 'fake-indexeddb';
-import { openStorage } from '../app/js/core/storage.mjs';
+import { openStorage, refreshAnalyses } from '../app/js/core/storage.mjs';
 import {
   exportData,
   exportTestSentences,
@@ -50,13 +50,33 @@ test('ungültige Importdateien werden abgelehnt', () => {
   );
 });
 
-test('nur vorgemerkte Sätze werden als Testsätze exportiert', () => {
+test('nur vorgemerkte Nachrichten werden als Testsätze exportiert', () => {
+  const sentence = {
+    text: 'A.',
+    words: [{ text: 'A' }, { text: '.' }],
+    status: { value: 'ok' },
+    mood: { value: 'short_utterance' },
+  };
   const list = exportTestSentences([
-    {
-      testCandidate: true,
-      analysis: { sentences: [{ text: 'A.', result: { mood: 'declarative' } }] },
-    },
-    { testCandidate: false, analysis: { sentences: [{ text: 'B.' }] } },
+    { text: 'A.', testCandidate: true, analysis: { sentences: [sentence] } },
+    { text: 'B.', testCandidate: false, analysis: { sentences: [] } },
   ]);
-  assert.deepEqual(list, [{ text: 'A.', expected: { mood: 'declarative' } }]);
+  assert.deepEqual(list, [
+    {
+      text: 'A.',
+      expected: [{ text: 'A.', status: 'ok', mood: 'short_utterance', words: ['A', '.'] }],
+    },
+  ]);
+});
+
+test('veraltete Analysen werden neu berechnet, Text und Markierung bleiben', async () => {
+  const db = open('t4');
+  await db.messages.add({ text: 'Alt.', testCandidate: true, analysis: { version: 0 } });
+  await db.messages.add({ text: 'Neu.', analysis: { version: 1 } });
+  const n = await refreshAnalyses(db, (t) => ({ version: 1, sentences: [{ text: t }] }), 1);
+  assert.equal(n, 1);
+  const [a, b] = await db.messages.orderBy('id').toArray();
+  assert.deepEqual(a.analysis, { version: 1, sentences: [{ text: 'Alt.' }] });
+  assert.equal(a.testCandidate, true);
+  assert.deepEqual(b.analysis, { version: 1 });
 });

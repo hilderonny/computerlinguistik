@@ -16,4 +16,5 @@ Abgestimmt mit dem Nutzer am 04.12.2026.
 | Darstellung | Chat; je Satz Satzart als Text, Satzglieder farbig und beschriftet, Wortarten mit Begründung aufklappbar; später Satzbaum | [04](04-oberflaeche.md) |
 | Testsätze | Sammlung mit erwarteter Analyse, bei jedem Test geprüft; Sätze aus dem Chat vormerken und exportieren | [05](05-daten.md) |
 | Daten | IndexedDB, Export/Import; **Fortschritt geht bei App-Änderungen nie verloren** | [05](05-daten.md) |
+| Stufe 1 | Zeilenumbruch beendet Satz; fehlendes Schlusszeichen ist Fehler; „Wort“ statt „Token“; Kurzäußerung als Satzart; „!“ ohne Verbformen = „Aufforderung oder Ausruf“ | [06](06-stufe-1.md) |
 | Technik | PWA, Vue ohne Build, GitHub Pages | [CLAUDE.md](../../CLAUDE.md) |

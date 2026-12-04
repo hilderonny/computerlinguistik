@@ -1,5 +1,7 @@
 // Export/Import aller Daten als *.cl.json (Wörterbuch + Chatverlauf). Import prüft streng
 // und hebt ältere Dateiversionen über MIGRATIONS an.
+import { summarizeSentence } from '../logic/analyze.mjs';
+
 export const FORMAT = 'computerlinguistik-daten';
 export const DATA_VERSION = 1;
 
@@ -47,10 +49,15 @@ export async function importData(db, data) {
   });
 }
 
-// Vorgemerkte Sätze für die Testsammlung im Repository (test/korpus/)
+// Vorgemerkte Nachrichten für die Testsammlung im Repository (test/korpus/):
+// je Nachricht der Text und die Kurzform jedes Satzes (siehe summarizeSentence)
 export function exportTestSentences(messages) {
   return messages
     .filter((m) => m.testCandidate)
-    .flatMap((m) => m.analysis?.sentences ?? [])
-    .map((s) => ({ text: s.text, expected: s.result ?? null }));
+    .map((m) => ({
+      text: m.text,
+      expected: (m.analysis?.sentences ?? []).map((s) =>
+        s.status ? summarizeSentence(s) : { text: s.text },
+      ),
+    }));
 }

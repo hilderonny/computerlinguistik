@@ -8,15 +8,27 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in diesem Projekt 
 | Sprachverstehen | Natural Language Understanding (NLU) | Teilgebiet: Bedeutung aus Text gewinnen |
 | Sprachgenerierung | Natural Language Generation (NLG) | Teilgebiet: aus einer Bedeutung Text bilden |
 | Segmentierung | sentence segmentation | Text in Sätze teilen |
-| Tokenisierung | tokenization | Text in Wörter und Satzzeichen (Tokens) zerlegen |
-| Token | token | einzelnes Wort, Zahl oder Satzzeichen im Text |
+| Tokenisierung, Zerlegung in Wörter | tokenization | Text in Wörter zerlegen |
+| Wort | token | im Projekt jede Einheit der Zerlegung: Wort, Zahl, Abkürzung oder Satzzeichen (statt „Token“) |
 | Syntaxanalyse, Parsing | parsing | grammatische Struktur eines Satzes bestimmen |
 | Satzart, Satzmodus | sentence type, mood | Aussage-, Frage-, Ausrufe-, Aufforderungssatz |
 | Entscheidungsfrage | yes/no question | Frage mit Verb an erster Stelle („Kommst du?“) |
 | Ergänzungsfrage, W-Frage | wh-question | Frage mit Fragewort („Wo wohnst du?“) |
+| Satzschlusszeichen | sentence-final punctuation | Punkt, Fragezeichen, Ausrufezeichen am Satzende |
+| Aussagesatz | declarative sentence | teilt etwas mit („Der Hund bellt.“) |
+| Ausrufesatz | exclamative sentence | drückt Staunen/Gefühl aus („Wie schön das ist!“) |
+| Aufforderungssatz | imperative sentence | fordert zu etwas auf („Komm her!“) |
+| Kurzäußerung | fragment, interjection | Äußerung ohne vollständigen Satzbau („Hallo!“, „Ja.“) |
 | Hauptsatz | main clause | Satz, der allein stehen kann |
 | Nebensatz | subordinate clause | abhängiger Satz, meist mit Verb am Ende („…, weil er müde ist“) |
 | Satzreihe / Satzgefüge | compound / complex sentence | mehrere Hauptsätze / Haupt- und Nebensatz |
+| Subjunktion | subordinating conjunction | leitet einen Nebensatz ein („weil“, „dass“, „ob“) |
+| Konjunktion (nebenordnend) | coordinating conjunction | verbindet Gleichrangiges („und“, „oder“, „aber“) |
+| Relativpronomen | relative pronoun | leitet einen Relativsatz ein („der Mann, **der** hier wohnt“) |
+| Relativsatz | relative clause | Nebensatz, der ein Nomen näher beschreibt |
+| Infinitivgruppe | infinitive clause | Gruppe mit „zu“ + Infinitiv („, um zu essen“) |
+| Wörtliche Rede | direct speech | wiedergegebene Äußerung in Anführungszeichen |
+| Apposition | apposition | nachgestellte Beifügung („Peter, **der Bäcker**, …“) |
 | Wortart | part of speech (POS) | Nomen, Verb, Adjektiv, Artikel, Pronomen, Präposition … |
 | Wortartbestimmung | POS tagging | jedem Token eine Wortart zuordnen |
 | offene / geschlossene Wortarten | open / closed classes | wachsen ständig (Nomen, Verben, Adjektive) / feste kleine Menge (Artikel, Pronomen, Präpositionen …) |

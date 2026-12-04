@@ -17,6 +17,6 @@
 Datei `computerlinguistik-JJJJ-MM-TT.cl.json` (Format `computerlinguistik-daten`, `version`) mit Wörterbuch und Verlauf. Import prüft streng, migriert ältere Versionen und **ersetzt** nach Rückfrage alle Daten (kein Zusammenführen).
 
 ## Testsätze
-- Sammlung in `test/korpus/*.json`: `[{ "text": "…", "expected": { … } }]`; `npm test` prüft jeden Satz.
+- Sammlung in `test/korpus/*.json`: `[{ "text": "…", "expected": [ { … je Satz } ] }]`; `npm test` prüft nur die angegebenen Felder ([06](06-stufe-1.md)).
 - Übernahme aus der App: Nachricht vormerken → Menü → „Vorgemerkte Testsätze exportieren“ → Datei an Claude geben. Claude prüft die erwartete Analyse mit dem Nutzer und nimmt die Sätze auf.
 - Eigene Wörterbucheinträge, die Testsätze brauchen, werden dabei in den Grundwortschatz bzw. eine Test-Wortliste übernommen, damit die Tests ohne Browserdaten laufen.

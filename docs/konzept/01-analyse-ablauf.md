@@ -1,9 +1,9 @@
 # Analyse-Ablauf
 
-Rein funktional: `analyzeText(text, lexicon)` → Ergebnis mit Begründungen. Jede Stufe ergänzt das Ergebnis der vorigen.
+Rein funktional: `analyzeText(text, lang, lexicon)` (`lang` aus `createLanguage`) → Ergebnis mit Begründungen. Jede Stufe ergänzt das Ergebnis der vorigen.
 
-1. **Satzgrenzen** (Segmentierung): Text an `.`, `?`, `!` teilen; Abkürzungen („z. B.“, „Dr.“), Zahlen („3.“) und Auslassungspunkte beachten.
-2. **Zerlegung in Wörter** (Tokenisierung): Wörter, Satzzeichen, Zahlen.
+1. **Satzgrenzen** (Segmentierung): Text an `.`, `?`, `!` und Zeilenumbrüchen teilen; Abkürzungen („z. B.“, „Dr.“), Zahlen („3.“) und Auslassungspunkte beachten.
+2. **Zerlegung in Wörter** (Tokenisierung): Wörter, Zahlen, Abkürzungen, Satzzeichen. Details zu 1–4: [06](06-stufe-1.md).
 3. **Satzart** (Satzmodus) aus:
    - Satzschlusszeichen
    - Fragewort am Anfang (W-Frage) bzw. finites Verb an erster Stelle (Entscheidungsfrage, Aufforderung)
@@ -26,7 +26,7 @@ Rein funktional: `analyzeText(text, lexicon)` → Ergebnis mit Begründungen. Je
   "text": "Gib mir den Eimer!",
   "status": "ok",
   "mood": { "value": "imperative", "label": "Aufforderungssatz", "reasons": ["Verb in Imperativform an erster Stelle", "Ausrufezeichen"] },
-  "tokens": [ { "text": "Gib", "lemma": "geben", "pos": "verb", "features": { "mode": "imperative", "number": "sg" }, "alternatives": [] } ],
-  "constituents": [ { "role": "predicate", "tokens": [0] }, { "role": "dative_object", "tokens": [1] }, { "role": "accusative_object", "tokens": [2, 3] } ]
+  "words": [ { "text": "Gib", "lemma": "geben", "pos": "verb", "features": { "mode": "imperative", "number": "sg" }, "alternatives": [] } ],
+  "constituents": [ { "role": "predicate", "words": [0] }, { "role": "dative_object", "words": [1] }, { "role": "accusative_object", "words": [2, 3] } ]
 }
 ```
