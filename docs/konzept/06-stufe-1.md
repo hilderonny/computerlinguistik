@@ -7,7 +7,7 @@ Die Zerlegung liefert **Wörter**, nicht „Tokens“. Ein Wort hat eine Art: Wo
 
 ## Satzgrenzen
 - Ein Satz endet nach `.`, `?`, `!` (auch `?!` und `!!`) und an **jedem Zeilenumbruch** (CR, LF, CRLF). Das hilft bei Aufzählungen, eine Zeile ohne Schlusszeichen bleibt aber ein Fehler.
-- Keine Grenze nach Abkürzungen aus `satzregeln.json` („z. B.“ und „z.B.“) und nach Ordnungszahlen vor Kleinbuchstaben oder einem Monat („am 3. Mai“).
+- Keine Grenze nach Abkürzungen aus `satzregeln.json` (dort zusammengeschrieben: „z.B.“; erkannt wird auch „z. B.“) und nach Ordnungszahlen vor Kleinbuchstaben oder einem Monat („am 3. Mai“).
 - Folgt nach Auslassungspunkten (`...`, `…`) ein Kleinbuchstabe, geht der Satz weiter.
 - Schließende Anführungszeichen und Klammern direkt nach dem Schlusszeichen gehören noch zum Satz. Folgt danach ein Komma, geht der Satz weiter („„Komm!“, ruft er.“).
 

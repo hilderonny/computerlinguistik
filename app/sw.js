@@ -1,6 +1,6 @@
 // Automatisch erzeugt von scripts/gen-sw.mjs – nicht von Hand ändern.
 // Hält alle Dateien der App vorrätig (offline nutzbar). Daten liegen in IndexedDB, nicht hier.
-const CACHE = 'computerlinguistik-95ff61fb9d68';
+const CACHE = 'computerlinguistik-8c6262739fde';
 const FILES = [
   "./",
   "./css/app.css",

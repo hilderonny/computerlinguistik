@@ -9,10 +9,11 @@ const CLOSING = new Set(['“', '"', '”', '«', '»', '‘', "'", ')', ']']);
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-// Abkürzung am Anfang von rest? „z. B.“ passt auch auf „z.B.“
+// Abkürzung am Anfang von rest? Gespeichert zusammengeschrieben („z.B.“), erkannt auch mit
+// Leerzeichen nach innerem Punkt („z. B.“)
 function matchAbbreviation(rest, lang) {
   for (const a of lang.abbreviations) {
-    const re = new RegExp('^' + escape(a).replace(/\\\. /g, '\\.\\s?'));
+    const re = new RegExp('^' + escape(a).replace(/\\\.(?=.)/g, '\\.\\s?'));
     const m = re.exec(rest);
     if (m && !LETTER.test(rest[m[0].length] ?? '')) return m[0];
   }
