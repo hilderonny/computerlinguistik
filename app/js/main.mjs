@@ -3,6 +3,7 @@ import { openStorage, refreshAnalyses, requestPersistence } from './core/storage
 import { exportData, exportTestSentences, importData, parseImport } from './core/transfer.mjs';
 import { ANALYSIS_VERSION, analyzeText } from './logic/analyze.mjs';
 import { createLanguage } from './logic/language.mjs';
+import { helpHref, renderMarkdown } from './ui/markdown.mjs';
 
 const { createApp } = Vue;
 const db = openStorage();
@@ -29,6 +30,20 @@ const WORD_TYPES = {
   punctuation: 'Satzzeichen',
 };
 
+// Hilfe: Adresse #hilfe/<seite>/<abschnitt>, Seiten aus app/hilfe/<seite>.md
+const helpPages = new Map();
+async function loadHelp(page) {
+  if (!helpPages.has(page)) {
+    const res = await fetch(`hilfe/${page}.md`);
+    helpPages.set(page, res.ok ? renderMarkdown(await res.text()) : null);
+  }
+  return helpPages.get(page);
+}
+function parseHash() {
+  const m = /^#hilfe(?:\/([\w-]+))?(?:\/(.+))?$/.exec(location.hash);
+  return m ? { page: m[1] ?? 'index', anchor: m[2] ? decodeURIComponent(m[2]) : null } : null;
+}
+
 const today = () => new Date().toISOString().slice(0, 10);
 
 const App = {
@@ -43,9 +58,19 @@ const App = {
         <input type="file" accept=".json,application/json" @change="importAll" hidden />
       </label>
       <button type="button" @click="exportTests">Vorgemerkte Testsätze exportieren ({{ candidates }})</button>
+      <a class="button" href="#hilfe" @click="menu = false">Hilfe</a>
     </nav>
     <p v-if="message" class="message" role="status">{{ message }}</p>
-    <main class="chat" data-test="chat" ref="chat">
+    <main v-if="help" class="help" data-test="help" ref="help">
+      <nav class="help-nav">
+        <a href="#">← Zurück zum Chat</a>
+        <a v-if="help.page !== 'index'" href="#hilfe">Übersicht</a>
+        <a v-if="help.page !== 'glossar'" href="#hilfe/glossar">Glossar</a>
+      </nav>
+      <article v-if="help.html" class="help-page" v-html="help.html"></article>
+      <p v-else class="hint">Hilfeseite „{{ help.page }}“ nicht gefunden.</p>
+    </main>
+    <main v-show="!help" class="chat" data-test="chat" ref="chat">
       <p v-if="!messages.length" class="hint">Sätze eingeben – Aussagen, Fragen, Ausrufe oder Aufforderungen.</p>
       <article v-for="m in messages" :key="m.id" class="msg">
         <p class="text">{{ m.text }}</p>
@@ -54,16 +79,21 @@ const App = {
             <p class="sentence-text">{{ s.text }}</p>
             <p class="status" :class="'status-' + s.status.value" data-test="status">
               <span aria-hidden="true">{{ icons[s.status.value] }}</span> {{ s.status.label }}
+              <a class="help-link" :href="href(s.status.help)">mehr</a>
             </p>
             <ul v-if="s.status.reasons.length" class="reasons">
-              <li v-for="r in s.status.reasons">{{ r }}</li>
+              <li v-for="r in s.status.reasons">{{ r.text }} <a v-if="r.help" class="help-link" :href="href(r.help)">mehr</a></li>
             </ul>
             <details v-if="s.mood" class="mood">
               <summary>Satzart: <strong data-test="mood">{{ s.mood.label }}</strong></summary>
-              <ul class="reasons"><li v-for="r in s.mood.reasons">{{ r }}</li></ul>
+              <ul class="reasons">
+                <li v-for="r in s.mood.reasons">{{ r.text }} <a v-if="r.help" class="help-link" :href="href(r.help)">mehr</a></li>
+                <li><a class="help-link" :href="href(s.mood.help)">Über diese Satzart</a></li>
+              </ul>
             </details>
             <details class="words">
               <summary>Wörter ({{ s.words.length }})</summary>
+              <p class="note"><a class="help-link" :href="href('satzgrenzen#zerlegung-in-wörter')">Wie Sätze in Wörter zerlegt werden</a></p>
               <ul class="word-list">
                 <li v-for="w in s.words" :class="'word word-' + w.type">
                   <span class="word-text">{{ w.text }}</span>
@@ -71,7 +101,7 @@ const App = {
                 </li>
               </ul>
             </details>
-            <p v-for="n in s.notes" class="note">ℹ️ {{ n }}</p>
+            <p v-for="n in s.notes" class="note">ℹ️ {{ n.text }} <a v-if="n.help" class="help-link" :href="href(n.help)">mehr</a></p>
           </div>
         </section>
         <label class="candidate">
@@ -80,7 +110,7 @@ const App = {
         </label>
       </article>
     </main>
-    <form class="input" @submit.prevent="send">
+    <form v-show="!help" class="input" @submit.prevent="send">
       <textarea v-model="draft" rows="2" aria-label="Text eingeben" placeholder="Text eingeben …"
         @keydown.enter.exact.prevent="send"></textarea>
       <button type="submit" :disabled="!draft.trim()">Senden</button>
@@ -91,6 +121,7 @@ const App = {
       draft: '',
       menu: false,
       message: '',
+      help: null,
       icons: STATUS_ICONS,
       wordTypes: WORD_TYPES,
     };
@@ -101,6 +132,8 @@ const App = {
     },
   },
   async mounted() {
+    window.addEventListener('hashchange', () => this.route());
+    this.route();
     requestPersistence();
     const [basics, rules] = await Promise.all([
       loadJson('data/grundwortschatz.json'),
@@ -112,6 +145,19 @@ const App = {
     await this.load();
   },
   methods: {
+    href: helpHref,
+    async route() {
+      const target = parseHash();
+      if (!target) {
+        this.help = null;
+        return;
+      }
+      this.help = { ...target, html: await loadHelp(target.page) };
+      await this.$nextTick();
+      const el = target.anchor && document.getElementById(target.anchor);
+      if (el) el.scrollIntoView();
+      else this.$refs.help?.scrollTo(0, 0);
+    },
     async load() {
       this.messages = await db.messages.orderBy('id').toArray();
       this.$nextTick(() => this.$refs.chat?.scrollTo(0, this.$refs.chat.scrollHeight));

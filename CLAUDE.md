@@ -1,7 +1,7 @@
 # CLAUDE.md – Computerlinguistik (PWA)
 
 ## Ziel
-Werkstatt zum schrittweisen Entwerfen und Testen von Algorithmen, die **deutsche** Sätze verstehen (später auch bilden). **Regelbasiert mit eigenem Wörterbuch, kein Sprachmodell.** Ergebnisse werden später nach npc-welt/npc-ki übertragen – daher Logik rein und ohne Oberfläche. Entwickelt gemeinsam mit dem Nutzer. **Alle Entscheidungen: `docs/konzept/`** (vor Arbeit lesen, mitpflegen). Fachbegriffe: `docs/glossar.md` (neue Begriffe dort eintragen). Stufen: `docs/fahrplan.md`.
+Werkstatt zum schrittweisen Entwerfen und Testen von Algorithmen, die **deutsche** Sätze verstehen (später auch bilden). **Regelbasiert mit eigenem Wörterbuch, kein Sprachmodell.** Ergebnisse werden später nach npc-welt/npc-ki übertragen – daher Logik rein und ohne Oberfläche. Entwickelt gemeinsam mit dem Nutzer. **Alle Entscheidungen: `docs/konzept/`** (vor Arbeit lesen, mitpflegen). Fachbegriffe: `app/hilfe/glossar.md` (neue Begriffe dort eintragen); Grundlagen in `app/hilfe/*.md` (Menü → Hilfe), Begründungen verweisen per `help` dorthin. Stufen: `docs/fahrplan.md`.
 
 ## Techstack
 Vue 3 (Global-Build mit Template-Compiler) ohne Build-Schritt, Dexie 4 über IndexedDB (`app/vendor/`). Tests: `node:test` + `fake-indexeddb` (Logik), Playwright (E2E, vorinstalliert). ESLint + Prettier. Keine CDNs, kein Server.

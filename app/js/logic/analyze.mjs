@@ -5,7 +5,7 @@ import { determineMood } from './mood.mjs';
 import { segment } from './sentences.mjs';
 
 // Erhöhen, sobald sich Ergebnisse ändern: gespeicherte Analysen werden dann neu berechnet.
-export const ANALYSIS_VERSION = 1;
+export const ANALYSIS_VERSION = 2;
 
 // lang: createLanguage(...) aus language.mjs; lexicon: eigene Einträge (ab Stufe 2)
 export function analyzeText(text, lang, _lexicon = []) {

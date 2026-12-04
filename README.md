@@ -27,7 +27,7 @@ Veröffentlichung: GitHub Actions lädt `app/` auf GitHub Pages (Branch `main`, 
 ## Dokumentation
 
 - [Konzept](docs/konzept/) – Entscheidungen, Analyse-Ablauf, Wörterbuch, Mehrdeutigkeit, Daten
-- [Glossar](docs/glossar.md) – Fachbegriffe der Computerlinguistik und Grammatik
+- [Hilfe](app/hilfe/index.md) mit [Glossar](app/hilfe/glossar.md) – Grundlagen und Fachbegriffe (auch in der App: Menü → Hilfe)
 - [Fahrplan](docs/fahrplan.md)
 
 ## Lizenz
