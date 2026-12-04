@@ -1,12 +1,23 @@
 // Automatisch erzeugt von scripts/gen-sw.mjs – nicht von Hand ändern.
 // Hält alle Dateien der App vorrätig (offline nutzbar). Daten liegen in IndexedDB, nicht hier.
-const CACHE = 'computerlinguistik-8c6262739fde';
+const CACHE = 'computerlinguistik-fa598e8d6aea';
 const FILES = [
   "./",
   "./css/app.css",
   "./data/bedeutungsklassen.json",
   "./data/grundwortschatz.json",
   "./data/satzregeln.json",
+  "./hilfe/deklination.md",
+  "./hilfe/glossar.md",
+  "./hilfe/index.md",
+  "./hilfe/kongruenz.md",
+  "./hilfe/konjugation.md",
+  "./hilfe/lesarten.md",
+  "./hilfe/satzarten.md",
+  "./hilfe/satzbau.md",
+  "./hilfe/satzgrenzen.md",
+  "./hilfe/status.md",
+  "./hilfe/wortarten.md",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./index.html",
@@ -16,8 +27,10 @@ const FILES = [
   "./js/logic/checks.mjs",
   "./js/logic/language.mjs",
   "./js/logic/mood.mjs",
+  "./js/logic/reason.mjs",
   "./js/logic/sentences.mjs",
   "./js/main.mjs",
+  "./js/ui/markdown.mjs",
   "./manifest.webmanifest",
   "./vendor/dexie.mjs",
   "./vendor/vue.global.prod.js"

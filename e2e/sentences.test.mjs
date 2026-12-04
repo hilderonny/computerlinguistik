@@ -12,7 +12,7 @@ test('Analyse zeigt je Satz Status, Satzart und Wörter', async () => {
     const status = await page.locator('[data-test="status"]').allInnerTexts();
     assert.deepEqual(
       status.map((s) => s.trim()),
-      ['✅ in Ordnung', '⏸️ aktuell nicht verarbeitbar'],
+      ['✅ in Ordnung mehr', '⏸️ aktuell nicht verarbeitbar mehr'],
     );
     assert.deepEqual(await page.locator('[data-test="mood"]').allInnerTexts(), [
       'Ergänzungsfrage (W-Frage)',
@@ -20,6 +20,29 @@ test('Analyse zeigt je Satz Status, Satzart und Wörter', async () => {
     ]);
     await page.click('.sentence >> nth=0 >> summary:has-text("Wörter")');
     assert.equal(await page.locator('.sentence >> nth=0 >> .word').count(), 4);
+    assert.deepEqual(app.errors, []);
+  } finally {
+    await app.close();
+  }
+});
+
+test('Hilfe: über Menü erreichbar, Begründungen verlinken auf Abschnitte', async () => {
+  const app = await startApp();
+  const { page } = app;
+  try {
+    await page.click('text=Menü');
+    await page.click('a:has-text("Hilfe")');
+    await page.waitForSelector('[data-test="help"] h1:has-text("Hilfe")');
+    await page.click('a:has-text("Glossar") >> nth=0');
+    await page.waitForSelector('h1:has-text("Glossar")');
+    await page.click('text=← Zurück zum Chat');
+    await page.fill('textarea', 'Er schläft, weil er müde ist.');
+    await page.click('button:has-text("Senden")');
+    await page.click('.reasons a.help-link >> nth=0');
+    await page.waitForSelector('h3#nebensatz');
+    assert.ok(await page.locator('h3#nebensatz').isVisible());
+    await page.click('text=← Zurück zum Chat');
+    await page.waitForSelector('.msg .text:has-text("Er schläft")');
     assert.deepEqual(app.errors, []);
   } finally {
     await app.close();

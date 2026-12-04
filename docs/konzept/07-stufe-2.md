@@ -1,0 +1,32 @@
+# Stufe 2: Wörterbuch und Wortarten
+
+Abgestimmt mit dem Nutzer am 04.12.2026. Umsetzung in Teilstufen, jede lauffähig, getestet, einzeln committet und vom Nutzer abgenommen.
+
+## 2.0 Hilfe
+- Menü → **Hilfe**: Fachglossar und Grundlagenseiten (Satzarten, Satzgrenzen, Wortarten, Deklination inkl. n-Deklination, Konjugation, Stammformen, Kongruenz, Rektion, Lesarten und Punktwertung …).
+- Seiten als Markdown in `app/hilfe/*.md` (einfacher eigener Renderer: Überschriften, Absätze, Listen, Tabellen, Fett, Links). Das Glossar zieht von `docs/glossar.md` nach `app/hilfe/glossar.md` (eine Quelle für Doku und App).
+- Begründungen der Analyse verweisen auf Hilfeseiten: Begründung = `{ text, help }`, `help` = Seite und Abschnitt (`deklination#n-deklination`). Gilt auch rückwirkend für Stufe 1.
+
+## 2a Formerzeugung (`morphology.mjs`)
+- Nomen: aus Genus, Genitiv Sg., Nominativ Pl. alle 8 Formen; Dativ-Plural-n, n-Deklination.
+- Verb: aus Stammformen Präsens, Präteritum, Imperativ, **Konjunktiv I und II für alle Verben**, Infinitiv, zu-Infinitiv, Partizip I/II; trennbare Verben in beiden Stellungen. Schwache Verben: Stammformen werden vorgeschlagen.
+- Adjektiv: Positiv/Komparativ/Superlativ × stark/schwach/gemischt × Kasus × Genus/Numerus, prädikative Form.
+- Zusammengesetzte Zeiten erst in Stufe 3.
+
+## 2b Grundwortschatz vollständig
+Artikel, Pronomen (Personal-, Possessiv-, Reflexiv-, Demonstrativ-, Indefinit-), Präpositionen mit Verschmelzungen, Hilfs- und Modalverben, Partikeln, häufige Adverbien, Zahlwörter – mit allen Formen und Grundwert je Lesart.
+
+## 2c Wörterbuch und unbekannte Wörter (`lexicon.mjs`)
+- Formtabelle „Form → Lesarten“ aus Grundwortschatz und eigenen Einträgen.
+- **Unbekanntes Wort:** Die Analyse des Satzes hält an (Status „unbekannte Wörter“) und der Nutzer wird gefragt. Er gibt an, **was für ein Wort es ist und in welcher Form es vorliegt** (z. B. „Brunnens“ = Nomen *Brunnen*, Genitiv Singular). Vorschläge aus der Lemmatisierung sind vorausgefüllt. Mit der Formvorschau wird geprüft, ob die erzeugten Formen die eingegebene enthalten. Danach wird das Wort ins Wörterbuch übernommen und alle Nachrichten neu analysiert. Nichts wird geraten.
+- Wörterbuch-Ansicht: suchen, bearbeiten, löschen.
+- Testsatz-Export nimmt benötigte eigene Einträge mit (`test/korpus/woerterbuch.json`).
+
+## 2d Wortarten mit Lesarten und Punktwertung (`pos.mjs`)
+Wie [03](03-mehrdeutigkeit.md): harte Regeln schließen aus, weiche Regeln und Grundwert geben Punkte (`app/data/wortartregeln.json`), beste Kombination über dynamische Programmierung, Satzregeln an den besten Kandidaten geprüft, „unsicher“ bei kleinem Abstand.
+
+## 2e Satzart über Verbstellung
+V1 → Entscheidungsfrage/Aufforderung, V2 → Aussage/W-Frage, Verbletzt → nicht verarbeitbar; Kurzäußerung = kein finites Verb; Satzreihe ohne Komma, Widerspruch Zeichen/Bau, Vergewisserungsfrage („Du kommst?“).
+
+## Später
+Gelernte Häufigkeit (Bestätigen/Korrigieren von Lesarten) erst, wenn die Regeln aus 2d stabil sind.

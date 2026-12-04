@@ -1,12 +1,13 @@
 // Stufe 1: Status eines Satzes – ok, Fehler (mit Grund) oder nicht verarbeitbar (komplex).
 // Grenzen: ohne Verbkenntnis (Stufe 2) erkennt die Prüfung Nebensätze nur an Komma und
 // Einleitewort; Satzreihen ohne Komma („Ich esse und er trinkt.“) bleiben unerkannt.
+import { reason } from './reason.mjs';
 import { endMarkOf, isContent } from './sentences.mjs';
 
-export const STATUS_LABELS = {
-  ok: 'in Ordnung',
-  error: 'Fehler',
-  unsupported: 'aktuell nicht verarbeitbar',
+export const STATUS = {
+  ok: { label: 'in Ordnung', help: 'status#in-ordnung' },
+  error: { label: 'Fehler', help: 'status#fehler' },
+  unsupported: { label: 'aktuell nicht verarbeitbar', help: 'status#nicht-verarbeitbar' },
 };
 
 const QUOTES = /^[„“”"«»‚‘’']$/;
@@ -19,33 +20,43 @@ export function checkSentence(words, lang) {
   const notes = [];
   const content = words.filter(isContent);
   const endMark = endMarkOf(words);
+  const err = (text, help) => errors.push(reason(text, help));
+  const cx = (text, help) => complex.push(reason(text, help));
 
   // Fehler: Form
-  if (!content.length) errors.push('Satz besteht nur aus Satzzeichen.');
+  if (!content.length) err('Satz besteht nur aus Satzzeichen.', 'satzgrenzen#satzschlusszeichen');
   else {
     if (!endMark)
-      errors.push('Satzschlusszeichen fehlt (Punkt, Fragezeichen oder Ausrufezeichen).');
+      err(
+        'Satzschlusszeichen fehlt (Punkt, Fragezeichen oder Ausrufezeichen).',
+        'satzgrenzen#satzschlusszeichen',
+      );
     const first = content[0];
     if (first.type === 'word' && first.text[0] !== first.text[0].toUpperCase())
-      errors.push(`Satz beginnt mit Kleinbuchstaben („${first.text}“).`);
+      err(
+        `Satz beginnt mit Kleinbuchstaben („${first.text}“).`,
+        'satzgrenzen#großschreibung-am-satzanfang',
+      );
   }
 
   // Nicht verarbeitbar: Zeichen für komplexe Sätze
   for (const w of words) {
-    if (QUOTES.test(w.text)) complex.push('Anführungszeichen: wörtliche Rede oder Zitat.');
+    if (QUOTES.test(w.text))
+      cx('Anführungszeichen: wörtliche Rede oder Zitat.', 'status#wörtliche-rede');
     else if (w.text === ':')
-      complex.push('Doppelpunkt: Satz mit Ankündigung oder wörtlicher Rede.');
-    else if (w.text === ';') complex.push('Semikolon: mehrere Hauptsätze.');
-    else if (BRACKETS.test(w.text)) complex.push('Klammer: Einschub.');
-    else if (DASHES.test(w.text)) complex.push('Gedankenstrich: Einschub.');
+      cx('Doppelpunkt: Satz mit Ankündigung oder wörtlicher Rede.', 'status#wörtliche-rede');
+    else if (w.text === ';') cx('Semikolon: mehrere Hauptsätze.', 'status#satzreihe');
+    else if (BRACKETS.test(w.text)) cx('Klammer: Einschub.', 'status#einschub');
+    else if (DASHES.test(w.text)) cx('Gedankenstrich: Einschub.', 'status#einschub');
   }
-  if (endMark && /^(?:\.{2,}|…)$/.test(endMark)) complex.push('Auslassungspunkte: Satz bricht ab.');
+  if (endMark && /^(?:\.{2,}|…)$/.test(endMark))
+    cx('Auslassungspunkte: Satz bricht ab.', 'satzgrenzen#auslassungspunkte');
   if (
     content.length &&
     lang.is('subjunction', content[0].text) &&
     words.some((w) => w.text === ',')
   )
-    complex.push(`Satz beginnt mit Nebensatz (Subjunktion „${content[0].text}“).`);
+    cx(`Satz beginnt mit Nebensatz (Subjunktion „${content[0].text}“).`, 'status#nebensatz');
 
   let plainComma = false;
   words.forEach((w, i) => {
@@ -58,18 +69,24 @@ export function checkSentence(words, lang) {
       lang.infinitiveIntroducers.has(n.toLocaleLowerCase('de')) &&
       words.slice(i + 2).some((x) => x.text === 'zu')
     )
-      complex.push(`Infinitivgruppe nach Komma („${n} … zu“).`);
-    else if (lang.is('subjunction', n)) complex.push(`Nebensatz nach Komma (Subjunktion „${n}“).`);
-    else if (lang.is('relative_pronoun', n)) complex.push(`Relativsatz nach Komma („${n}“).`);
+      cx(`Infinitivgruppe nach Komma („${n} … zu“).`, 'status#infinitivgruppe');
+    else if (lang.is('subjunction', n))
+      cx(`Nebensatz nach Komma (Subjunktion „${n}“).`, 'status#nebensatz');
+    else if (lang.is('relative_pronoun', n))
+      cx(`Relativsatz nach Komma („${n}“).`, 'status#relativsatz');
     else if (lang.is('preposition', n) && after && lang.is('relative_pronoun', after.text))
-      complex.push(`Relativsatz nach Komma („${n} ${after.text}“).`);
-    else if (lang.is('interrogative', n)) complex.push(`Indirekte Frage nach Komma („${n}“).`);
-    else if (lang.is('conjunction', n)) complex.push(`Satzreihe: Komma vor „${n}“.`);
+      cx(`Relativsatz nach Komma („${n} ${after.text}“).`, 'status#relativsatz');
+    else if (lang.is('interrogative', n))
+      cx(`Indirekte Frage nach Komma („${n}“).`, 'status#indirekte-frage');
+    else if (lang.is('conjunction', n)) cx(`Satzreihe: Komma vor „${n}“.`, 'status#satzreihe');
     else plainComma = true;
   });
   if (plainComma && !complex.length)
     notes.push(
-      'Komma ohne Nebensatz-Einleitung (Anrede, Aufzählung oder Einschub) – noch nicht ausgewertet.',
+      reason(
+        'Komma ohne Nebensatz-Einleitung (Anrede, Aufzählung oder Einschub) – noch nicht ausgewertet.',
+        'status#komma-ohne-nebensatz',
+      ),
     );
 
   // Widerspruch zwischen Satzbau und Satzzeichen (nur bei einfachen Sätzen sinnvoll)
@@ -79,14 +96,13 @@ export function checkSentence(words, lang) {
     content.length > 1 &&
     lang.is('interrogative', content[0].text)
   )
-    errors.push(
+    err(
       `Fragewort „${content[0].text}“ am Anfang, aber Punkt am Ende – Fragezeichen erwartet.`,
+      'satzarten#ergänzungsfrage',
     );
 
-  const unique = (list) => [...new Set(list)];
+  const seen = new Set();
+  const reasons = [...errors, ...complex].filter((r) => !seen.has(r.text) && seen.add(r.text));
   const value = errors.length ? 'error' : complex.length ? 'unsupported' : 'ok';
-  return {
-    status: { value, label: STATUS_LABELS[value], reasons: unique([...errors, ...complex]) },
-    notes,
-  };
+  return { status: { value, ...STATUS[value], reasons }, notes };
 }
