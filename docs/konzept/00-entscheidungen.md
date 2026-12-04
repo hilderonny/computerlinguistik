@@ -17,4 +17,5 @@ Abgestimmt mit dem Nutzer am 04.12.2026.
 | Testsätze | Sammlung mit erwarteter Analyse, bei jedem Test geprüft; Sätze aus dem Chat vormerken und exportieren | [05](05-daten.md) |
 | Daten | IndexedDB, Export/Import; **Fortschritt geht bei App-Änderungen nie verloren** | [05](05-daten.md) |
 | Stufe 1 | Zeilenumbruch beendet Satz; fehlendes Schlusszeichen ist Fehler; „Wort“ statt „Token“; Kurzäußerung als Satzart; „!“ ohne Verbformen = „Aufforderung oder Ausruf“ | [06](06-stufe-1.md) |
+| Stufe 2 | Teilstufen 2.0–2e; unbekannte Wörter werden abgefragt (Wortart und Form), nicht geraten; Konjunktiv für alle Verben; Hilfe im Menü mit Glossar, Begründungen verlinken dorthin; gelernte Häufigkeit später | [07](07-stufe-2.md) |
 | Technik | PWA, Vue ohne Build, GitHub Pages | [CLAUDE.md](../../CLAUDE.md) |
