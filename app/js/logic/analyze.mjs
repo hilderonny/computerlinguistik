@@ -1,12 +1,14 @@
 // Analyse-Ablauf (rein, ohne DOM/Vue): Text → Sätze → Wörter → Nachschlagen → Status → Satzart …
-// Jede Stufe ergänzt das Ergebnis. Stand: Stufe 2c (docs/fahrplan.md).
-import { checkSentence } from './checks.mjs';
+// Jede Stufe ergänzt das Ergebnis. Stand: Stufe 2d (docs/fahrplan.md).
+import { STATUS, checkSentence } from './checks.mjs';
 import { lookupWord } from './lexicon.mjs';
 import { determineMood } from './mood.mjs';
+import { tagSentence } from './pos.mjs';
+import { reason } from './reason.mjs';
 import { segment } from './sentences.mjs';
 
 // Erhöhen, sobald sich Ergebnisse ändern: gespeicherte Analysen werden dann neu berechnet.
-export const ANALYSIS_VERSION = 3;
+export const ANALYSIS_VERSION = 4;
 
 // Wörter nachschlagen: known (im Wörterbuch?) und lemmas („lemma|wortart“ aller Lesarten)
 function lookUp(words, lang) {
@@ -23,9 +25,32 @@ export function analyzeText(text, lang) {
   return {
     version: ANALYSIS_VERSION,
     sentences: segment(text, lang).map(({ text, words: raw }) => {
-      const words = lookUp(raw, lang);
-      const { status, notes } = checkSentence(words, lang);
-      return { text, words, status, mood: determineMood(words, lang), notes };
+      let words = lookUp(raw, lang);
+      let { status, notes } = checkSentence(words, lang);
+      // Wortarten erst, wenn alle Wörter bekannt sind
+      let tagging = null;
+      if (status.value !== 'unknown') {
+        const res = tagSentence(words, lang, lang.posRules, {
+          complex: status.value === 'unsupported',
+        });
+        if (res?.tags) {
+          let k = 0;
+          words = words.map((w) => (w.type === 'punctuation' ? w : { ...w, tag: res.tags[k++] }));
+          tagging = { total: res.total, margin: res.margin, uncertain: res.uncertain };
+          if (res.uncertain && status.value === 'ok')
+            status = {
+              value: 'uncertain',
+              ...STATUS.uncertain,
+              reasons: [
+                reason(
+                  `Die beste und die nächste Kombination der Lesarten liegen nur ${res.margin} Punkt(e) auseinander.`,
+                  'lesarten#unsicher',
+                ),
+              ],
+            };
+        } else if (res?.notes) notes = [...notes, ...res.notes];
+      }
+      return { text, words, status, mood: determineMood(words, lang), tagging, notes };
     }),
   };
 }
@@ -37,5 +62,7 @@ export function summarizeSentence(s) {
     status: s.status.value,
     mood: s.mood?.value ?? null,
     words: s.words.map((w) => w.text),
+    // Wortarten: „Lemma:Wortart“ je Inhaltswort
+    tags: s.words.filter((w) => w.tag).map((w) => `${w.tag.lemma}:${w.tag.pos}`),
   };
 }

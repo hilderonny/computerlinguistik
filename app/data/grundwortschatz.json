@@ -834,6 +834,18 @@
       "weight": 2
     },
     {
+      "lemma": "als",
+      "pos": "conjunction",
+      "type": "comparison",
+      "weight": 2
+    },
+    {
+      "lemma": "wie",
+      "pos": "conjunction",
+      "type": "comparison",
+      "weight": 2
+    },
+    {
       "lemma": "weil",
       "pos": "subjunction",
       "weight": 1

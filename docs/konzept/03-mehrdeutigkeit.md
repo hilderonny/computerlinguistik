@@ -18,5 +18,8 @@ Viele Formen haben mehrere Lesarten: „die“ (Artikel/Relativ-/Demonstrativpro
 
 **Punktwert** = Häufigkeit + Summe der weichen Regeln. Gewählt wird die Kombination aller Wörter mit der höchsten Gesamtsumme, die keine harte Regel verletzt. Gewichte stehen als Daten in einer Regeldatei, damit sie sich ohne Codeänderung anpassen lassen.
 
+## Umsetzung
+Siehe [07 – Umsetzung 2d](07-stufe-2.md) und die Hilfeseite `app/hilfe/lesarten.md` (alle Regeln). Gelernte Häufigkeit folgt später.
+
 ## Anzeige
 Gewählte Lesart mit Begründung (angewandte Regeln und Punkte), Alternativen aufklappbar mit ihren Punkten bzw. dem Ausschlussgrund. Ist der Abstand sehr klein, wird der Satz als „unsicher“ markiert.

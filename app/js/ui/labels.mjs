@@ -20,7 +20,38 @@ export const POS_LABELS = {
   subjunction: 'Subjunktion',
   particle: 'Partikel',
   numeral: 'Zahlwort',
+  verb_prefix: 'abgetrennte Vorsilbe',
+  abbreviation: 'Abkürzung',
 };
+
+// Genauere Bezeichnung über den Typ (bestimmter Artikel, Modalpartikel …)
+const TYPE_LABELS = {
+  article: {
+    definite: 'bestimmter Artikel',
+    indefinite: 'unbestimmter Artikel',
+    negative: 'Artikel (kein)',
+  },
+  particle: {
+    modal: 'Modalpartikel',
+    negation: 'Negationspartikel',
+    answer: 'Antwortpartikel',
+    focus: 'Fokuspartikel',
+    intensity: 'Gradpartikel',
+    infinitive: 'Infinitivpartikel (zu)',
+    politeness: 'Höflichkeitspartikel',
+  },
+  verb: { auxiliary: 'Hilfsverb', modal: 'Modalverb' },
+  preposition: { contraction: 'Präposition mit Artikel' },
+  conjunction: { comparison: 'Vergleichskonjunktion' },
+  adverb: {
+    time: 'Adverb (Zeit)',
+    place: 'Adverb (Ort)',
+    manner: 'Adverb (Art und Weise)',
+    cause: 'Adverb (Grund)',
+    pronominal: 'Pronominaladverb',
+  },
+};
+export const tagLabel = (t) => TYPE_LABELS[t.pos]?.[t.type] ?? POS_LABELS[t.pos] ?? t.pos;
 
 export const GENDER_ARTICLES = { m: 'der', f: 'die', n: 'das' };
 export const ADVERB_TYPES = { time: 'Zeit', place: 'Ort', manner: 'Art und Weise', cause: 'Grund' };

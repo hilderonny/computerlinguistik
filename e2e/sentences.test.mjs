@@ -20,6 +20,18 @@ test('Analyse zeigt je Satz Status, Satzart und Wörter', async () => {
     ]);
     await page.click('.sentence >> nth=0 >> summary:has-text("Wörter")');
     assert.equal(await page.locator('.sentence >> nth=0 >> .word').count(), 4);
+    // Wortarten mit Begründung und anderen Lesarten
+    assert.equal(
+      await page.locator('.sentence >> nth=0 >> .word-type').first().innerText(),
+      'Fragewort',
+    );
+    const du = page.locator('.sentence >> nth=0 >> [data-test="word-detail"]:has-text("du:")');
+    await du.locator('summary').click();
+    assert.match(
+      await du.innerText(),
+      /du: Personalpronomen, Nominativ Singular 2\. Person · 5 P\./,
+    );
+    assert.match(await du.innerText(), /\+3 Grundwert/);
     assert.deepEqual(app.errors, []);
   } finally {
     await app.close();

@@ -19,7 +19,13 @@ export function readingsOf(entry, source = 'basics') {
 }
 
 // basics: Grundwortschatz; entries: eigene Wörterbucheinträge (source „user“)
-export function createLanguage({ basics = { entries: [] }, rules = {}, entries = [] } = {}) {
+// posRules: Regeln und Gewichte der Wortartbestimmung (wortartregeln.json)
+export function createLanguage({
+  basics = { entries: [] },
+  rules = {},
+  entries = [],
+  posRules = { rules: {} },
+} = {}) {
   // Form (klein geschrieben) → Lesarten
   const index = new Map();
   const all = [...basics.entries.map((e) => [e, 'basics']), ...entries.map((e) => [e, 'user'])];
@@ -33,6 +39,7 @@ export function createLanguage({ basics = { entries: [] }, rules = {}, entries =
   return {
     lookup,
     entries,
+    posRules,
     is: (pos, word) => lookup(word).some((r) => r.pos === pos),
     abbreviations: [...(rules.abbreviations ?? [])].sort((a, b) => b.length - a.length),
     months: new Set(rules.months ?? []),

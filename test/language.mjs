@@ -8,6 +8,7 @@ const data = (f) => read(new URL(`../app/data/${f}`, import.meta.url));
 export const testEntries = read(new URL('./korpus/woerterbuch.json', import.meta.url));
 export const basics = data('grundwortschatz.json');
 export const rules = data('satzregeln.json');
+export const posRules = data('wortartregeln.json');
 // Nur Grundwortschatz (ohne Test-Wortliste)
-export const baseLang = createLanguage({ basics, rules });
-export const lang = createLanguage({ basics, rules, entries: testEntries });
+export const baseLang = createLanguage({ basics, rules, posRules });
+export const lang = createLanguage({ basics, rules, posRules, entries: testEntries });

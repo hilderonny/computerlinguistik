@@ -46,4 +46,4 @@ Fehlt das Schlusszeichen oder endet der Satz mit Auslassungspunkten, gibt es kei
 `{ text, words: [{ text, type }], status: { value, label, help, reasons }, mood: { value, label, help, reasons } | null, notes }` – Begründungen und Hinweise als `{ text, help }` (ab 2.0).
 
 ## Testsätze
-`test/korpus/*.json`: `{ text, expected: [ { text?, status?, mood?, words? } ] }` mit einem Eintrag je Satz. Geprüft werden nur die angegebenen Felder (Kurzform: `summarizeSentence`). Spätere Stufen fügen Felder hinzu, ohne alte Testsätze zu brechen.
+`test/korpus/*.json`: `{ text, expected: [ { text?, status?, mood?, words?, tags? } ] }` mit einem Eintrag je Satz. Geprüft werden nur die angegebenen Felder (Kurzform: `summarizeSentence`). Spätere Stufen fügen Felder hinzu, ohne alte Testsätze zu brechen.

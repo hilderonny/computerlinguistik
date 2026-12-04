@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "beam": 120,
+  "uncertainMargin": 1,
+  "rules": {
+    "base": {
+      "text": "Grundwert (Häufigkeit)",
+      "help": "lesarten#grundwert"
+    },
+    "noun_capitalized": {
+      "points": 3,
+      "text": "großgeschrieben mitten im Satz",
+      "help": "lesarten#großschreibung"
+    },
+    "capitalized_not_noun": {
+      "points": -3,
+      "text": "großgeschrieben mitten im Satz, aber kein Nomen",
+      "help": "lesarten#großschreibung"
+    },
+    "noun_lowercase": {
+      "hard": true,
+      "text": "Nomen werden großgeschrieben",
+      "help": "lesarten#großschreibung"
+    },
+    "determiner_before_nominal": {
+      "points": 2,
+      "text": "Begleiter direkt vor Adjektiv oder Nomen",
+      "help": "lesarten#begleiter-und-nomen"
+    },
+    "determiner_without_noun": {
+      "hard": true,
+      "text": "Artikel ohne folgendes Nomen",
+      "help": "lesarten#begleiter-und-nomen"
+    },
+    "pronoun_before_nominal": {
+      "points": -2,
+      "text": "Pronomen direkt vor Nomen – dort steht eher ein Begleiter",
+      "help": "lesarten#begleiter-und-nomen"
+    },
+    "np_agreement": {
+      "hard": true,
+      "text": "passt nicht zu Begleiter oder Adjektiv davor (Kasus, Genus, Numerus)",
+      "help": "lesarten#kongruenz-in-der-nominalgruppe"
+    },
+    "adjective_declension": {
+      "hard": true,
+      "text": "Adjektivendung passt nicht zum Begleiter (stark, schwach, gemischt)",
+      "help": "lesarten#kongruenz-in-der-nominalgruppe"
+    },
+    "attributive_without_noun": {
+      "points": -3,
+      "text": "Adjektiv mit Endung, aber kein Nomen danach",
+      "help": "lesarten#kongruenz-in-der-nominalgruppe"
+    },
+    "preposition_case": {
+      "hard": true,
+      "text": "Präposition verlangt einen anderen Kasus",
+      "help": "lesarten#präposition-und-kasus"
+    },
+    "preposition_without_noun": {
+      "points": -2,
+      "text": "Präposition ohne folgendes Nomen oder Pronomen",
+      "help": "lesarten#präposition-und-kasus"
+    },
+    "relative_without_comma": {
+      "hard": true,
+      "text": "Relativpronomen steht nur nach Komma",
+      "help": "lesarten#relativpronomen"
+    },
+    "subject_verb_agreement": {
+      "hard": true,
+      "text": "Pronomen im Nominativ und finites Verb daneben passen nicht zusammen (Person, Numerus)",
+      "help": "lesarten#subjekt-und-verb"
+    },
+    "verb_first_question": {
+      "points": 2,
+      "text": "finites Verb am Anfang einer Frage ohne Fragewort",
+      "help": "lesarten#verbstellung"
+    },
+    "verb_second": {
+      "points": 2,
+      "text": "finites Verb nach dem ersten Satzglied (zweite Stelle)",
+      "help": "lesarten#verbstellung"
+    },
+    "imperative_first": {
+      "points": 2,
+      "text": "Imperativ am Satzanfang",
+      "help": "lesarten#verbstellung"
+    },
+    "imperative_elsewhere": {
+      "points": -3,
+      "text": "Imperativ nicht am Satzanfang oder in einer Frage",
+      "help": "lesarten#verbstellung"
+    },
+    "one_finite_verb": {
+      "hard": true,
+      "text": "mehr als ein finites Verb im einfachen Hauptsatz",
+      "help": "lesarten#ein-finites-verb"
+    },
+    "finite_verb_present": {
+      "points": 2,
+      "text": "einziges finites Verb des Satzes",
+      "help": "lesarten#ein-finites-verb"
+    },
+    "nonfinite_with_auxiliary": {
+      "points": 2,
+      "text": "Infinitiv oder Partizip passend zu Hilfs- oder Modalverb im Satz",
+      "help": "lesarten#infinitiv-und-partizip"
+    },
+    "nonfinite_alone": {
+      "points": -2,
+      "text": "Infinitiv oder Partizip ohne passendes Hilfs- oder Modalverb",
+      "help": "lesarten#infinitiv-und-partizip"
+    },
+    "zu_infinitive": {
+      "points": 3,
+      "text": "„zu“ direkt vor einem Infinitiv",
+      "help": "lesarten#infinitiv-und-partizip"
+    },
+    "zu_without_infinitive": {
+      "hard": true,
+      "text": "„zu“ als Infinitivpartikel braucht einen Infinitiv danach",
+      "help": "lesarten#infinitiv-und-partizip"
+    },
+    "intensity_before_adjective": {
+      "points": 2,
+      "text": "Gradpartikel vor Adjektiv oder Adverb",
+      "help": "lesarten#partikeln"
+    },
+    "intensity_alone": {
+      "points": -2,
+      "text": "Gradpartikel ohne Adjektiv oder Adverb danach",
+      "help": "lesarten#partikeln"
+    },
+    "separable_prefix": {
+      "hard": true,
+      "text": "abgetrennte Vorsilbe und Verb gehören zusammen",
+      "help": "lesarten#trennbare-verben"
+    },
+    "separable_prefix_found": {
+      "points": 3,
+      "text": "abgetrennte Vorsilbe des Verbs am Satzende",
+      "help": "lesarten#trennbare-verben"
+    },
+    "joined_in_main_clause": {
+      "points": -3,
+      "text": "Vorsilbe angehängt – das gibt es nur im Nebensatz",
+      "help": "lesarten#trennbare-verben"
+    },
+    "answer_particle_start": {
+      "points": 2,
+      "text": "Antwortpartikel allein am Satzanfang",
+      "help": "lesarten#partikeln"
+    },
+    "answer_particle_elsewhere": {
+      "points": -2,
+      "text": "Antwortpartikel mitten im Satz",
+      "help": "lesarten#partikeln"
+    },
+    "modal_particle_middle": {
+      "points": 1,
+      "text": "Modalpartikel im Satzinneren",
+      "help": "lesarten#partikeln"
+    },
+    "modal_particle_start": {
+      "points": -2,
+      "text": "Modalpartikel steht nicht am Satzanfang",
+      "help": "lesarten#partikeln"
+    },
+    "interjection_start": {
+      "points": 1,
+      "text": "Interjektion am Satzanfang",
+      "help": "lesarten#partikeln"
+    },
+    "reflexive_with_verb": {
+      "points": 2,
+      "text": "reflexives Verb im Satz",
+      "help": "lesarten#reflexivpronomen"
+    },
+    "reflexive_without_verb": {
+      "points": -2,
+      "text": "kein reflexives Verb im Satz – eher Personalpronomen",
+      "help": "lesarten#reflexivpronomen"
+    },
+    "conjunction_after_verb": {
+      "points": -2,
+      "text": "Konjunktion direkt nach dem finiten Verb – dort steht eher eine Partikel",
+      "help": "lesarten#partikeln"
+    },
+    "relative_after_comma": {
+      "points": 2,
+      "text": "Relativpronomen direkt nach Komma",
+      "help": "lesarten#relativpronomen"
+    },
+    "nonfinite_not_at_end": {
+      "points": -2,
+      "text": "Infinitiv oder Partizip steht meist am Satzende (rechte Satzklammer)",
+      "help": "lesarten#infinitiv-und-partizip"
+    },
+    "subject_pronoun_agrees": {
+      "points": 2,
+      "text": "Pronomen im Nominativ passt zum finiten Verb daneben (Person, Numerus)",
+      "help": "lesarten#subjekt-und-verb"
+    },
+    "subjunction_in_main_clause": {
+      "points": -3,
+      "text": "Subjunktion, aber kein Nebensatz erkennbar",
+      "help": "lesarten#partikeln"
+    },
+    "interrogative_first": {
+      "points": 2,
+      "text": "Fragewort am Anfang einer Frage oder eines Ausrufs",
+      "help": "satzarten#ergänzungsfrage"
+    }
+  }
+}
