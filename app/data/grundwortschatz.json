@@ -1,104 +1,1879 @@
 {
-  "version": 1,
+  "version": 2,
   "entries": [
-    { "lemma": "wer", "pos": "interrogative", "forms": ["wer", "wen", "wem", "wessen"] },
-    { "lemma": "was", "pos": "interrogative" },
-    { "lemma": "wann", "pos": "interrogative" },
-    { "lemma": "wo", "pos": "interrogative" },
-    { "lemma": "woher", "pos": "interrogative" },
-    { "lemma": "wohin", "pos": "interrogative" },
-    { "lemma": "wie", "pos": "interrogative" },
-    { "lemma": "warum", "pos": "interrogative" },
-    { "lemma": "wieso", "pos": "interrogative" },
-    { "lemma": "weshalb", "pos": "interrogative" },
-    { "lemma": "weswegen", "pos": "interrogative" },
-    { "lemma": "wozu", "pos": "interrogative" },
     {
-      "lemma": "welcher",
-      "pos": "interrogative",
-      "forms": ["welcher", "welche", "welches", "welchem", "welchen"]
+      "lemma": "der",
+      "pos": "article",
+      "type": "definite",
+      "weight": 3,
+      "forms": {
+        "der": ["nom m sg", "gen f sg", "dat f sg", "gen pl"],
+        "des": ["gen m sg", "gen n sg"],
+        "dem": ["dat m sg", "dat n sg"],
+        "den": ["acc m sg", "dat pl"],
+        "die": ["nom f sg", "acc f sg", "nom pl", "acc pl"],
+        "das": ["nom n sg", "acc n sg"]
+      }
     },
-    { "lemma": "womit", "pos": "interrogative" },
-    { "lemma": "wofür", "pos": "interrogative" },
-    { "lemma": "wovon", "pos": "interrogative" },
-    { "lemma": "worüber", "pos": "interrogative" },
-    { "lemma": "worauf", "pos": "interrogative" },
-    { "lemma": "woran", "pos": "interrogative" },
-    { "lemma": "worin", "pos": "interrogative" },
-    { "lemma": "wodurch", "pos": "interrogative" },
-    { "lemma": "wogegen", "pos": "interrogative" },
-    { "lemma": "wonach", "pos": "interrogative" },
-    { "lemma": "worum", "pos": "interrogative" },
-    { "lemma": "wovor", "pos": "interrogative" },
-    { "lemma": "wobei", "pos": "interrogative" },
-
-    { "lemma": "weil", "pos": "subjunction" },
-    { "lemma": "dass", "pos": "subjunction" },
-    { "lemma": "ob", "pos": "subjunction" },
-    { "lemma": "wenn", "pos": "subjunction" },
-    { "lemma": "als", "pos": "subjunction" },
-    { "lemma": "falls", "pos": "subjunction" },
-    { "lemma": "obwohl", "pos": "subjunction" },
-    { "lemma": "obgleich", "pos": "subjunction" },
-    { "lemma": "damit", "pos": "subjunction" },
-    { "lemma": "sodass", "pos": "subjunction" },
-    { "lemma": "bevor", "pos": "subjunction" },
-    { "lemma": "ehe", "pos": "subjunction" },
-    { "lemma": "nachdem", "pos": "subjunction" },
-    { "lemma": "während", "pos": "subjunction" },
-    { "lemma": "seit", "pos": "subjunction" },
-    { "lemma": "seitdem", "pos": "subjunction" },
-    { "lemma": "bis", "pos": "subjunction" },
-    { "lemma": "sobald", "pos": "subjunction" },
-    { "lemma": "solange", "pos": "subjunction" },
-    { "lemma": "sofern", "pos": "subjunction" },
-    { "lemma": "indem", "pos": "subjunction" },
-
-    { "lemma": "und", "pos": "conjunction" },
-    { "lemma": "oder", "pos": "conjunction" },
-    { "lemma": "aber", "pos": "conjunction" },
-    { "lemma": "denn", "pos": "conjunction" },
-    { "lemma": "sondern", "pos": "conjunction" },
-    { "lemma": "doch", "pos": "conjunction" },
-
+    {
+      "lemma": "ein",
+      "pos": "article",
+      "type": "indefinite",
+      "weight": 3,
+      "declension": "ein",
+      "plural": false
+    },
+    {
+      "lemma": "kein",
+      "pos": "article",
+      "type": "negative",
+      "weight": 3,
+      "declension": "ein"
+    },
+    {
+      "lemma": "ich",
+      "pos": "personal_pronoun",
+      "weight": 3,
+      "forms": {
+        "ich": ["nom 1 sg"],
+        "meiner": ["gen 1 sg"],
+        "mir": ["dat 1 sg"],
+        "mich": ["acc 1 sg"]
+      }
+    },
+    {
+      "lemma": "du",
+      "pos": "personal_pronoun",
+      "weight": 3,
+      "forms": {
+        "du": ["nom 2 sg"],
+        "deiner": ["gen 2 sg"],
+        "dir": ["dat 2 sg"],
+        "dich": ["acc 2 sg"]
+      }
+    },
+    {
+      "lemma": "er",
+      "pos": "personal_pronoun",
+      "weight": 3,
+      "forms": {
+        "er": ["nom 3 sg m"],
+        "seiner": ["gen 3 sg m"],
+        "ihm": ["dat 3 sg m"],
+        "ihn": ["acc 3 sg m"]
+      }
+    },
+    {
+      "lemma": "es",
+      "pos": "personal_pronoun",
+      "weight": 3,
+      "forms": {
+        "es": ["nom 3 sg n", "acc 3 sg n"],
+        "seiner": ["gen 3 sg n"],
+        "ihm": ["dat 3 sg n"]
+      }
+    },
+    {
+      "lemma": "sie",
+      "pos": "personal_pronoun",
+      "weight": 3,
+      "forms": {
+        "sie": ["nom 3 sg f", "acc 3 sg f", "nom 3 pl", "acc 3 pl"],
+        "ihrer": ["gen 3 sg f", "gen 3 pl"],
+        "ihr": ["dat 3 sg f"],
+        "ihnen": ["dat 3 pl"]
+      }
+    },
+    {
+      "lemma": "wir",
+      "pos": "personal_pronoun",
+      "weight": 3,
+      "forms": {
+        "wir": ["nom 1 pl"],
+        "unser": ["gen 1 pl"],
+        "uns": ["dat 1 pl", "acc 1 pl"]
+      }
+    },
+    {
+      "lemma": "ihr",
+      "pos": "personal_pronoun",
+      "weight": 3,
+      "forms": {
+        "ihr": ["nom 2 pl"],
+        "euer": ["gen 2 pl"],
+        "euch": ["dat 2 pl", "acc 2 pl"]
+      }
+    },
+    {
+      "lemma": "Sie",
+      "pos": "personal_pronoun",
+      "weight": 3,
+      "forms": {
+        "Sie": ["nom 3 pl polite", "acc 3 pl polite"],
+        "Ihrer": ["gen 3 pl polite"],
+        "Ihnen": ["dat 3 pl polite"]
+      }
+    },
+    {
+      "lemma": "sich",
+      "pos": "reflexive_pronoun",
+      "weight": 2,
+      "forms": {
+        "sich": ["dat 3", "acc 3"],
+        "mich": ["acc 1 sg"],
+        "mir": ["dat 1 sg"],
+        "dich": ["acc 2 sg"],
+        "dir": ["dat 2 sg"],
+        "uns": ["dat 1 pl", "acc 1 pl"],
+        "euch": ["dat 2 pl", "acc 2 pl"]
+      }
+    },
+    {
+      "lemma": "mein",
+      "pos": "possessive",
+      "weight": 2,
+      "declension": "ein"
+    },
+    {
+      "lemma": "dein",
+      "pos": "possessive",
+      "weight": 2,
+      "declension": "ein"
+    },
+    {
+      "lemma": "sein",
+      "pos": "possessive",
+      "weight": 2,
+      "declension": "ein"
+    },
+    {
+      "lemma": "ihr",
+      "pos": "possessive",
+      "weight": 2,
+      "declension": "ein"
+    },
+    {
+      "lemma": "unser",
+      "pos": "possessive",
+      "weight": 2,
+      "declension": "ein"
+    },
+    {
+      "lemma": "euer",
+      "pos": "possessive",
+      "weight": 2,
+      "declension": "ein",
+      "stem": "eur"
+    },
+    {
+      "lemma": "Ihr",
+      "pos": "possessive",
+      "weight": 2,
+      "declension": "ein"
+    },
     {
       "lemma": "der",
       "pos": "relative_pronoun",
-      "forms": ["der", "die", "das", "dem", "den", "dessen", "deren", "denen"]
+      "weight": 1,
+      "forms": {
+        "der": ["nom m sg", "dat f sg"],
+        "die": ["nom f sg", "acc f sg", "nom pl", "acc pl"],
+        "das": ["nom n sg", "acc n sg"],
+        "dessen": ["gen m sg", "gen n sg"],
+        "deren": ["gen f sg", "gen pl"],
+        "dem": ["dat m sg", "dat n sg"],
+        "den": ["acc m sg"],
+        "denen": ["dat pl"]
+      }
     },
     {
       "lemma": "welcher",
       "pos": "relative_pronoun",
-      "forms": ["welcher", "welche", "welches", "welchem", "welchen"]
+      "weight": 1,
+      "declension": "dieser"
     },
-
-    { "lemma": "aus", "pos": "preposition", "features": { "case": ["dat"] } },
-    { "lemma": "bei", "pos": "preposition", "features": { "case": ["dat"] } },
-    { "lemma": "mit", "pos": "preposition", "features": { "case": ["dat"] } },
-    { "lemma": "nach", "pos": "preposition", "features": { "case": ["dat"] } },
-    { "lemma": "seit", "pos": "preposition", "features": { "case": ["dat"] } },
-    { "lemma": "von", "pos": "preposition", "features": { "case": ["dat"] } },
-    { "lemma": "zu", "pos": "preposition", "features": { "case": ["dat"] } },
-    { "lemma": "gegenüber", "pos": "preposition", "features": { "case": ["dat"] } },
-    { "lemma": "bis", "pos": "preposition", "features": { "case": ["acc"] } },
-    { "lemma": "durch", "pos": "preposition", "features": { "case": ["acc"] } },
-    { "lemma": "für", "pos": "preposition", "features": { "case": ["acc"] } },
-    { "lemma": "gegen", "pos": "preposition", "features": { "case": ["acc"] } },
-    { "lemma": "ohne", "pos": "preposition", "features": { "case": ["acc"] } },
-    { "lemma": "um", "pos": "preposition", "features": { "case": ["acc"] } },
-    { "lemma": "an", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "auf", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "hinter", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "in", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "neben", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "über", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "unter", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "vor", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "zwischen", "pos": "preposition", "features": { "case": ["acc", "dat"] } },
-    { "lemma": "wegen", "pos": "preposition", "features": { "case": ["gen"] } },
-    { "lemma": "trotz", "pos": "preposition", "features": { "case": ["gen"] } },
-    { "lemma": "während", "pos": "preposition", "features": { "case": ["gen"] } },
-    { "lemma": "statt", "pos": "preposition", "features": { "case": ["gen"] } },
-    { "lemma": "anstatt", "pos": "preposition", "features": { "case": ["gen"] } }
+    {
+      "lemma": "der",
+      "pos": "demonstrative",
+      "weight": 1,
+      "forms": {
+        "der": ["nom m sg", "dat f sg"],
+        "die": ["nom f sg", "acc f sg", "nom pl", "acc pl"],
+        "das": ["nom n sg", "acc n sg"],
+        "dessen": ["gen m sg", "gen n sg"],
+        "deren": ["gen f sg", "gen pl"],
+        "dem": ["dat m sg", "dat n sg"],
+        "den": ["acc m sg"],
+        "denen": ["dat pl"],
+        "derer": ["gen pl"]
+      }
+    },
+    {
+      "lemma": "dieser",
+      "pos": "demonstrative",
+      "weight": 2,
+      "declension": "dieser"
+    },
+    {
+      "lemma": "jener",
+      "pos": "demonstrative",
+      "weight": 2,
+      "declension": "dieser"
+    },
+    {
+      "lemma": "jeder",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "declension": "dieser"
+    },
+    {
+      "lemma": "mancher",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "declension": "dieser"
+    },
+    {
+      "lemma": "solcher",
+      "pos": "demonstrative",
+      "weight": 2,
+      "declension": "dieser"
+    },
+    {
+      "lemma": "man",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "man": ["nom"]
+      }
+    },
+    {
+      "lemma": "jemand",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "jemand": ["nom", "acc", "dat"],
+        "jemandes": ["gen"],
+        "jemandem": ["dat"],
+        "jemanden": ["acc"]
+      }
+    },
+    {
+      "lemma": "niemand",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "niemand": ["nom", "acc", "dat"],
+        "niemandes": ["gen"],
+        "niemandem": ["dat"],
+        "niemanden": ["acc"]
+      }
+    },
+    {
+      "lemma": "etwas",
+      "pos": "indefinite_pronoun",
+      "weight": 2
+    },
+    {
+      "lemma": "nichts",
+      "pos": "indefinite_pronoun",
+      "weight": 2
+    },
+    {
+      "lemma": "alle",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "alle": ["nom pl", "acc pl"],
+        "aller": ["gen pl"],
+        "allen": ["dat pl"]
+      }
+    },
+    {
+      "lemma": "viele",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "viele": ["nom pl", "acc pl"],
+        "vieler": ["gen pl"],
+        "vielen": ["dat pl"]
+      }
+    },
+    {
+      "lemma": "einige",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "einige": ["nom pl", "acc pl"],
+        "einiger": ["gen pl"],
+        "einigen": ["dat pl"]
+      }
+    },
+    {
+      "lemma": "wenige",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "wenige": ["nom pl", "acc pl"],
+        "weniger": ["gen pl"],
+        "wenigen": ["dat pl"]
+      }
+    },
+    {
+      "lemma": "mehrere",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "mehrere": ["nom pl", "acc pl"],
+        "mehrerer": ["gen pl"],
+        "mehreren": ["dat pl"]
+      }
+    },
+    {
+      "lemma": "beide",
+      "pos": "indefinite_pronoun",
+      "weight": 2,
+      "forms": {
+        "beide": ["nom pl", "acc pl"],
+        "beider": ["gen pl"],
+        "beiden": ["dat pl"]
+      }
+    },
+    {
+      "lemma": "wer",
+      "pos": "interrogative",
+      "type": "pronoun",
+      "weight": 2,
+      "forms": {
+        "wer": ["nom"],
+        "wessen": ["gen"],
+        "wem": ["dat"],
+        "wen": ["acc"]
+      }
+    },
+    {
+      "lemma": "was",
+      "pos": "interrogative",
+      "type": "pronoun",
+      "weight": 2,
+      "forms": {
+        "was": ["nom", "acc"]
+      }
+    },
+    {
+      "lemma": "welcher",
+      "pos": "interrogative",
+      "type": "determiner",
+      "weight": 2,
+      "declension": "dieser"
+    },
+    {
+      "lemma": "welch",
+      "pos": "interrogative",
+      "type": "uninflected",
+      "weight": 1
+    },
+    {
+      "lemma": "wann",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wo",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "woher",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wohin",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wie",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "warum",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wieso",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "weshalb",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "weswegen",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wozu",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "womit",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wofür",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wovon",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "worüber",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "worauf",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "woran",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "worin",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wodurch",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wogegen",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wonach",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "worum",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wovor",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "wobei",
+      "pos": "interrogative",
+      "type": "adverb",
+      "weight": 2
+    },
+    {
+      "lemma": "aus",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "außer",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "bei",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "gegenüber",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "mit",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "nach",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "seit",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "von",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "zu",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "ab",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["dat"]
+    },
+    {
+      "lemma": "bis",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc"]
+    },
+    {
+      "lemma": "durch",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc"]
+    },
+    {
+      "lemma": "für",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc"]
+    },
+    {
+      "lemma": "gegen",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc"]
+    },
+    {
+      "lemma": "ohne",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc"]
+    },
+    {
+      "lemma": "um",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc"]
+    },
+    {
+      "lemma": "entlang",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc"]
+    },
+    {
+      "lemma": "an",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "auf",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "hinter",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "in",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "neben",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "über",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "unter",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "vor",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "zwischen",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["acc", "dat"]
+    },
+    {
+      "lemma": "wegen",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["gen"]
+    },
+    {
+      "lemma": "trotz",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["gen"]
+    },
+    {
+      "lemma": "während",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["gen"]
+    },
+    {
+      "lemma": "statt",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["gen"]
+    },
+    {
+      "lemma": "anstatt",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["gen"]
+    },
+    {
+      "lemma": "innerhalb",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["gen"]
+    },
+    {
+      "lemma": "außerhalb",
+      "pos": "preposition",
+      "weight": 2,
+      "governs": ["gen"]
+    },
+    {
+      "lemma": "am",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["an", "dem"],
+      "forms": {
+        "am": ["dat m sg", "dat n sg"]
+      }
+    },
+    {
+      "lemma": "ans",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["an", "das"],
+      "forms": {
+        "ans": ["acc n sg"]
+      }
+    },
+    {
+      "lemma": "aufs",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["auf", "das"],
+      "forms": {
+        "aufs": ["acc n sg"]
+      }
+    },
+    {
+      "lemma": "beim",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["bei", "dem"],
+      "forms": {
+        "beim": ["dat m sg", "dat n sg"]
+      }
+    },
+    {
+      "lemma": "im",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["in", "dem"],
+      "forms": {
+        "im": ["dat m sg", "dat n sg"]
+      }
+    },
+    {
+      "lemma": "ins",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["in", "das"],
+      "forms": {
+        "ins": ["acc n sg"]
+      }
+    },
+    {
+      "lemma": "vom",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["von", "dem"],
+      "forms": {
+        "vom": ["dat m sg", "dat n sg"]
+      }
+    },
+    {
+      "lemma": "zum",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["zu", "dem"],
+      "forms": {
+        "zum": ["dat m sg", "dat n sg"]
+      }
+    },
+    {
+      "lemma": "zur",
+      "pos": "preposition",
+      "type": "contraction",
+      "weight": 2,
+      "contraction": ["zu", "der"],
+      "forms": {
+        "zur": ["dat f sg"]
+      }
+    },
+    {
+      "lemma": "und",
+      "pos": "conjunction",
+      "weight": 2
+    },
+    {
+      "lemma": "oder",
+      "pos": "conjunction",
+      "weight": 2
+    },
+    {
+      "lemma": "aber",
+      "pos": "conjunction",
+      "weight": 2
+    },
+    {
+      "lemma": "denn",
+      "pos": "conjunction",
+      "weight": 2
+    },
+    {
+      "lemma": "sondern",
+      "pos": "conjunction",
+      "weight": 2
+    },
+    {
+      "lemma": "doch",
+      "pos": "conjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "sowie",
+      "pos": "conjunction",
+      "weight": 2
+    },
+    {
+      "lemma": "weil",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "dass",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "ob",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "wenn",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "als",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "falls",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "obwohl",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "obgleich",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "damit",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "sodass",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "bevor",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "ehe",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "nachdem",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "während",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "seit",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "seitdem",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "bis",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "sobald",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "solange",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "sofern",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "indem",
+      "pos": "subjunction",
+      "weight": 1
+    },
+    {
+      "lemma": "doch",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "mal",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "ja",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "eben",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "halt",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "denn",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "eigentlich",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "wohl",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "schon",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "bloß",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "nur",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "etwa",
+      "pos": "particle",
+      "type": "modal",
+      "weight": 1
+    },
+    {
+      "lemma": "nicht",
+      "pos": "particle",
+      "type": "negation",
+      "weight": 3
+    },
+    {
+      "lemma": "ja",
+      "pos": "particle",
+      "type": "answer",
+      "weight": 2
+    },
+    {
+      "lemma": "nein",
+      "pos": "particle",
+      "type": "answer",
+      "weight": 2
+    },
+    {
+      "lemma": "doch",
+      "pos": "particle",
+      "type": "answer",
+      "weight": 2
+    },
+    {
+      "lemma": "nur",
+      "pos": "particle",
+      "type": "focus",
+      "weight": 2
+    },
+    {
+      "lemma": "auch",
+      "pos": "particle",
+      "type": "focus",
+      "weight": 2
+    },
+    {
+      "lemma": "sogar",
+      "pos": "particle",
+      "type": "focus",
+      "weight": 2
+    },
+    {
+      "lemma": "noch",
+      "pos": "particle",
+      "type": "focus",
+      "weight": 2
+    },
+    {
+      "lemma": "schon",
+      "pos": "particle",
+      "type": "focus",
+      "weight": 2
+    },
+    {
+      "lemma": "erst",
+      "pos": "particle",
+      "type": "focus",
+      "weight": 2
+    },
+    {
+      "lemma": "gerade",
+      "pos": "particle",
+      "type": "focus",
+      "weight": 2
+    },
+    {
+      "lemma": "sehr",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "ganz",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "ziemlich",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "so",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "besonders",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "zu",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "etwas",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "fast",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "kaum",
+      "pos": "particle",
+      "type": "intensity",
+      "weight": 1
+    },
+    {
+      "lemma": "zu",
+      "pos": "particle",
+      "type": "infinitive",
+      "weight": 1
+    },
+    {
+      "lemma": "bitte",
+      "pos": "particle",
+      "type": "politeness",
+      "weight": 2
+    },
+    {
+      "lemma": "heute",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "morgen",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "gestern",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "jetzt",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "nun",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "dann",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "immer",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "nie",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "niemals",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "manchmal",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "selten",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "gleich",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "sofort",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "später",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "früher",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "damals",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "wieder",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "lange",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "noch",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "schon",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1
+    },
+    {
+      "lemma": "hier",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "da",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "dort",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "oben",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "unten",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "vorn",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "hinten",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "links",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "rechts",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "drinnen",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "draußen",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "überall",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "irgendwo",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "nirgends",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "weg",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "her",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "hin",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "zurück",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "heim",
+      "pos": "adverb",
+      "type": "place",
+      "weight": 1
+    },
+    {
+      "lemma": "anders",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1
+    },
+    {
+      "lemma": "vielleicht",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1
+    },
+    {
+      "lemma": "leider",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1
+    },
+    {
+      "lemma": "wirklich",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1
+    },
+    {
+      "lemma": "genau",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1
+    },
+    {
+      "lemma": "zusammen",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1
+    },
+    {
+      "lemma": "allein",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1
+    },
+    {
+      "lemma": "auch",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1
+    },
+    {
+      "lemma": "deshalb",
+      "pos": "adverb",
+      "type": "cause",
+      "weight": 1
+    },
+    {
+      "lemma": "deswegen",
+      "pos": "adverb",
+      "type": "cause",
+      "weight": 1
+    },
+    {
+      "lemma": "darum",
+      "pos": "adverb",
+      "type": "cause",
+      "weight": 1
+    },
+    {
+      "lemma": "daher",
+      "pos": "adverb",
+      "type": "cause",
+      "weight": 1
+    },
+    {
+      "lemma": "trotzdem",
+      "pos": "adverb",
+      "type": "cause",
+      "weight": 1
+    },
+    {
+      "lemma": "also",
+      "pos": "adverb",
+      "type": "cause",
+      "weight": 1
+    },
+    {
+      "lemma": "damit",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "dafür",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "davon",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "darauf",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "daran",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "darin",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "dabei",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "dazu",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "danach",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "darüber",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "dagegen",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "dadurch",
+      "pos": "adverb",
+      "type": "pronominal",
+      "weight": 1
+    },
+    {
+      "lemma": "gern",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1,
+      "forms": {
+        "gern": ["pos"],
+        "gerne": ["pos"],
+        "lieber": ["comp"],
+        "liebsten": ["sup"]
+      }
+    },
+    {
+      "lemma": "oft",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1,
+      "forms": {
+        "oft": ["pos"],
+        "öfter": ["comp"],
+        "öftesten": ["sup"]
+      }
+    },
+    {
+      "lemma": "bald",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1,
+      "forms": {
+        "bald": ["pos"],
+        "eher": ["comp"],
+        "ehesten": ["sup"]
+      }
+    },
+    {
+      "lemma": "null",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "eins",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "zwei",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "drei",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "vier",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "fünf",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "sechs",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "sieben",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "acht",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "neun",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "zehn",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "elf",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "zwölf",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "zwanzig",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "dreißig",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "vierzig",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "fünfzig",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "hundert",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "tausend",
+      "pos": "numeral",
+      "type": "cardinal",
+      "weight": 2
+    },
+    {
+      "lemma": "hallo",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "tschüss",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "danke",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "hey",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "ach",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "oh",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "au",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "ah",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "hm",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "juhu",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "pst",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "okay",
+      "pos": "interjection",
+      "weight": 2
+    },
+    {
+      "lemma": "sein",
+      "pos": "verb",
+      "type": "auxiliary",
+      "weight": 2,
+      "present3": "ist",
+      "preterite": "war",
+      "participle": "gewesen",
+      "overrides": {
+        "pres ind 1 sg": "bin",
+        "pres ind 2 sg": "bist",
+        "pres ind 3 sg": "ist",
+        "pres ind 1 pl": "sind",
+        "pres ind 2 pl": "seid",
+        "pres ind 3 pl": "sind",
+        "pres subj1 1 sg": "sei",
+        "pres subj1 3 sg": "sei",
+        "pres subj1 1 pl": "seien",
+        "pres subj1 3 pl": "seien",
+        "imp sg": "sei",
+        "imp pl": "seid",
+        "imp polite": "seien"
+      }
+    },
+    {
+      "lemma": "haben",
+      "pos": "verb",
+      "type": "auxiliary",
+      "weight": 2,
+      "present3": "hat",
+      "preterite": "hatte",
+      "participle": "gehabt"
+    },
+    {
+      "lemma": "werden",
+      "pos": "verb",
+      "type": "auxiliary",
+      "weight": 2,
+      "present3": "wird",
+      "preterite": "wurde",
+      "participle": "geworden",
+      "subjunctive2": "würde",
+      "overrides": {
+        "pres ind 1 sg": "werde",
+        "pres ind 2 sg": "wirst",
+        "imp sg": "werde"
+      }
+    },
+    {
+      "lemma": "können",
+      "pos": "verb",
+      "type": "modal",
+      "weight": 2,
+      "present3": "kann",
+      "preterite": "konnte",
+      "participle": "gekonnt",
+      "imperative": false
+    },
+    {
+      "lemma": "dürfen",
+      "pos": "verb",
+      "type": "modal",
+      "weight": 2,
+      "present3": "darf",
+      "preterite": "durfte",
+      "participle": "gedurft",
+      "imperative": false
+    },
+    {
+      "lemma": "müssen",
+      "pos": "verb",
+      "type": "modal",
+      "weight": 2,
+      "present3": "muss",
+      "preterite": "musste",
+      "participle": "gemusst",
+      "imperative": false
+    },
+    {
+      "lemma": "sollen",
+      "pos": "verb",
+      "type": "modal",
+      "weight": 2,
+      "present3": "soll",
+      "preterite": "sollte",
+      "participle": "gesollt",
+      "imperative": false
+    },
+    {
+      "lemma": "wollen",
+      "pos": "verb",
+      "type": "modal",
+      "weight": 2,
+      "present3": "will",
+      "preterite": "wollte",
+      "participle": "gewollt",
+      "imperative": false
+    },
+    {
+      "lemma": "mögen",
+      "pos": "verb",
+      "type": "modal",
+      "weight": 2,
+      "present3": "mag",
+      "preterite": "mochte",
+      "participle": "gemocht",
+      "imperative": false
+    },
+    {
+      "lemma": "wissen",
+      "pos": "verb",
+      "type": "irregular",
+      "weight": 2,
+      "present3": "weiß",
+      "preterite": "wusste",
+      "participle": "gewusst"
+    },
+    {
+      "lemma": "tun",
+      "pos": "verb",
+      "type": "irregular",
+      "weight": 2,
+      "present3": "tut",
+      "preterite": "tat",
+      "participle": "getan"
+    },
+    {
+      "lemma": "lassen",
+      "pos": "verb",
+      "type": "irregular",
+      "weight": 2,
+      "present3": "lässt",
+      "preterite": "ließ",
+      "participle": "gelassen"
+    }
   ]
 }

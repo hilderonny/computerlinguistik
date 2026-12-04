@@ -5,7 +5,7 @@ Jedes Wort gehört zu einer **Wortart**. Viele Wortformen passen zu mehreren Wor
 ## Offene und geschlossene Wortarten
 
 - **Offene Wortarten** wachsen ständig: Nomen, Verben, Adjektive, viele Adverbien. Diese Wörter werden ins eigene Wörterbuch eingetragen.
-- **Geschlossene Wortarten** sind eine feste, kleine Menge: Artikel, Pronomen, Präpositionen, Konjunktionen, Subjunktionen, Partikeln. Sie bringt die App im **Grundwortschatz** mit.
+- **Geschlossene Wortarten** sind eine feste, kleine Menge: Artikel, Pronomen, Präpositionen, Konjunktionen, Subjunktionen, Partikeln. Sie bringt die App im **Grundwortschatz** mit – dazu Hilfs- und Modalverben, häufige Adverbien, Zahlwörter und Interjektionen.
 
 ## Nomen
 
@@ -21,7 +21,7 @@ Beschreibt Eigenschaften; wird vor einem Nomen [dekliniert](deklination.md#adjek
 
 ## Adverb
 
-Gibt Umstände an und wird nicht gebeugt: Zeit (*heute*), Ort (*hier*), Art und Weise (*gern*), Grund (*deshalb*).
+Gibt Umstände an und wird nicht gebeugt: Zeit (*heute*), Ort (*hier*), Art und Weise (*gern*), Grund (*deshalb*). Anders als ein Adjektiv steht es nie vor einem Nomen (*ein gerner Besuch* geht nicht). Wenige Adverbien lassen sich steigern, meist mit anderem Stamm: *gern – lieber – am liebsten*, *oft – öfter*, *bald – eher – am ehesten*.
 
 ## Artikel
 
@@ -43,7 +43,7 @@ Steht für ein Nomen oder begleitet es:
 
 ## Präposition
 
-Verbindet Wörter und bestimmt den Kasus des folgenden Nomens ([Rektion](kongruenz.md#rektion)): *mit* (Dativ), *für* (Akkusativ), *in* (Akkusativ oder Dativ), *wegen* (Genitiv). Mit Artikel verschmolzen: *am, im, zum, zur, ins, beim, vom*.
+Verbindet Wörter und bestimmt den Kasus des folgenden Nomens ([Rektion](kongruenz.md#rektion)): *mit* (Dativ), *für* (Akkusativ), *in* (Akkusativ oder Dativ), *wegen* (Genitiv). Mit Artikel verschmolzen (**Verschmelzung**): *am* = *an dem*, *im, zum, zur, ins, ans, aufs, beim, vom*.
 
 ## Konjunktion
 

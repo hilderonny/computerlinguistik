@@ -519,5 +519,25 @@
         "mood": "declarative"
       }
     ]
+  },
+  {
+    "text": "Der Wombat schnarcht.",
+    "unknown": true,
+    "expected": [
+      {
+        "text": "Der Wombat schnarcht.",
+        "status": "unknown",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Wie geht's?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "wh_question"
+      }
+    ]
   }
 ]

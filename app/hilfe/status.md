@@ -1,6 +1,6 @@
 # Status eines Satzes
 
-Jeder Satz bekommt einen Status. Er sagt, ob die App den Satz untersuchen konnte.
+Jeder Satz bekommt einen Status. Er sagt, ob die App den Satz untersuchen konnte. Reihenfolge: Fehler vor unbekannten Wörtern vor „nicht verarbeitbar“.
 
 ## In Ordnung
 
@@ -15,6 +15,10 @@ Der Satz verletzt eine Regel, zum Beispiel:
 - Satz besteht nur aus Satzzeichen
 - Satzzeichen und Satzbau widersprechen sich: Fragewort am Anfang, aber Punkt am Ende („Wo wohnst du.“)
 
+## Unbekannte Wörter
+
+Der Satz enthält Wörter, die weder im Grundwortschatz noch im eigenen [Wörterbuch](woerterbuch.md) stehen. Die Analyse hält an, bis sie eingetragen sind: Die Wörter erscheinen als Schaltflächen unter dem Status, Antippen öffnet den Eintragsdialog.
+
 ## Nicht verarbeitbar
 
 Der Satz ist vermutlich korrekt, aber zu **komplex**: Die App verarbeitet bisher nur einfache Hauptsätze. Erkannt werden die folgenden Fälle.
@@ -25,7 +29,7 @@ Ein **Nebensatz** kann nicht allein stehen und hängt von einem Hauptsatz ab. Er
 
 > Er schläft, **weil er müde ist**. – **Weil er müde ist**, schläft er.
 
-Erkannt an: Komma + Subjunktion, oder Subjunktion am Satzanfang und ein Komma im Satz. „Als Kind spielte ich gern.“ bleibt in Ordnung, weil „als“ hier eine Präposition ist und kein Komma folgt.
+Erkannt an: Komma + Subjunktion, oder Subjunktion am Satzanfang und ein Komma im Satz. „Als Kind spielte ich gern.“ bleibt in Ordnung, weil „als“ hier keinen Nebensatz einleitet (sondern die Rolle angibt: *als Kind*) und kein Komma folgt.
 
 ### Relativsatz
 

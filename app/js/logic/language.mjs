@@ -1,17 +1,39 @@
 // Sprachdaten (Grundwortschatz, Satzregeln) in schnelle Nachschlagetabellen umwandeln.
 // Rein: die Daten kommen als Parameter (App: fetch, Tests: Datei).
+import { generateForms } from './morphology.mjs';
 
 const lower = (s) => s.toLocaleLowerCase('de');
 
-export function createLanguage({ basics = { entries: [] }, rules = {} } = {}) {
-  // Wortart → Menge aller Formen (klein geschrieben)
-  const forms = new Map();
-  for (const e of basics.entries) {
-    if (!forms.has(e.pos)) forms.set(e.pos, new Set());
-    for (const f of e.forms ?? [e.lemma]) forms.get(e.pos).add(lower(f));
-  }
+// Alle Lesarten eines Eintrags: { form, lemma, pos, type, weight, features, entry }
+export function readingsOf(entry, source = 'basics') {
+  return generateForms(entry).map(({ form, features }) => ({
+    form,
+    lemma: entry.lemma,
+    pos: entry.pos,
+    type: entry.type ?? null,
+    weight: entry.weight ?? 1,
+    features,
+    entry,
+    source,
+  }));
+}
+
+// basics: Grundwortschatz; entries: eigene Wörterbucheinträge (source „user“)
+export function createLanguage({ basics = { entries: [] }, rules = {}, entries = [] } = {}) {
+  // Form (klein geschrieben) → Lesarten
+  const index = new Map();
+  const all = [...basics.entries.map((e) => [e, 'basics']), ...entries.map((e) => [e, 'user'])];
+  for (const [entry, source] of all)
+    for (const r of readingsOf(entry, source)) {
+      const key = lower(r.form);
+      if (!index.has(key)) index.set(key, []);
+      index.get(key).push(r);
+    }
+  const lookup = (word) => index.get(lower(word)) ?? [];
   return {
-    is: (pos, word) => forms.get(pos)?.has(lower(word)) ?? false,
+    lookup,
+    entries,
+    is: (pos, word) => lookup(word).some((r) => r.pos === pos),
     abbreviations: [...(rules.abbreviations ?? [])].sort((a, b) => b.length - a.length),
     months: new Set(rules.months ?? []),
     infinitiveIntroducers: new Set(rules.infinitiveIntroducers ?? []),

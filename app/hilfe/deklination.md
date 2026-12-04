@@ -23,6 +23,19 @@ Das Genus gehört fest zum Nomen. Kasus und Numerus ergeben sich aus dem Satz.
 
 *kein* und die Possessivpronomen (*mein, dein …*) folgen *ein*, haben aber Pluralformen (*keine, meine*).
 
+## Pronomen
+
+Personalpronomen haben eigene Formen für jeden Kasus:
+
+| | ich | du | er | sie | es | wir | ihr | sie / Sie |
+|---|---|---|---|---|---|---|---|---|
+| Nominativ | ich | du | er | sie | es | wir | ihr | sie / Sie |
+| Genitiv | meiner | deiner | seiner | ihrer | seiner | unser | euer | ihrer / Ihrer |
+| Dativ | mir | dir | ihm | ihr | ihm | uns | euch | ihnen / Ihnen |
+| Akkusativ | mich | dich | ihn | sie | es | uns | euch | sie / Sie |
+
+**Begleiter** wie *dieser, jener, jeder, welcher* folgen den Endungen von *der* (*dieser, diese, dieses, diesem, diesen*); *ein, kein* und die Possessivpronomen (*mein, dein, sein, ihr, unser, euer*) den Endungen von *ein*. Bei *euer* fällt das zweite *e* weg, sobald eine Endung folgt: *eure, eurem*.
+
 ## Nomen
 
 Nomen unterscheiden sich vor allem in Genitiv Singular und Plural. Das Wörterbuch speichert deshalb drei Angaben – Genus, Genitiv Singular, Nominativ Plural –, daraus entstehen alle acht Formen:
@@ -86,4 +99,4 @@ Nach *ein, kein* und Possessivpronomen: wie stark, wo der Artikel keine Endung h
 
 ## Steigerung
 
-Adjektive haben drei Stufen: **Positiv** (*alt*), **Komparativ** (*älter*), **Superlativ** (*am ältesten*). Viele einsilbige Adjektive bekommen einen Umlaut. Unregelmäßig: *gut – besser – am besten*, *viel – mehr – am meisten*, *gern – lieber – am liebsten*, *hoch – höher – am höchsten*, *nah – näher – am nächsten*.
+Adjektive haben drei Stufen: **Positiv** (*alt*), **Komparativ** (*älter*), **Superlativ** (*am ältesten*). Viele einsilbige Adjektive bekommen einen Umlaut. Unregelmäßig: *gut – besser – am besten*, *viel – mehr – am meisten*, *hoch – höher – am höchsten*, *nah – näher – am nächsten*.

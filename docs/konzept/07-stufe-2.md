@@ -19,8 +19,17 @@ Artikel, Pronomen (Personal-, Possessiv-, Reflexiv-, Demonstrativ-, Indefinit-),
 ## 2c Wörterbuch und unbekannte Wörter (`lexicon.mjs`)
 - Formtabelle „Form → Lesarten“ aus Grundwortschatz und eigenen Einträgen.
 - **Unbekanntes Wort:** Die Analyse des Satzes hält an (Status „unbekannte Wörter“) und der Nutzer wird gefragt. Er gibt an, **was für ein Wort es ist und in welcher Form es vorliegt** (z. B. „Brunnens“ = Nomen *Brunnen*, Genitiv Singular). Vorschläge aus der Lemmatisierung sind vorausgefüllt. Mit der Formvorschau wird geprüft, ob die erzeugten Formen die eingegebene enthalten. Danach wird das Wort ins Wörterbuch übernommen und alle Nachrichten neu analysiert. Nichts wird geraten.
+- **Vorschläge im Dialog** (vom Nutzer abgestimmt): schwache Verben bekommen ihre Stammformen vorgeschlagen (*arbeitet, arbeitete, gearbeitet*; *studiert*; *eingekauft*), Adjektive die Steigerung (*dunkler, teurer*); Umlaut und unregelmäßige Formen trägt der Nutzer ein (`suggestWeakVerb`, `suggestAdjective` in `morphology.mjs`).
 - Wörterbuch-Ansicht: suchen, bearbeiten, löschen.
 - Testsatz-Export nimmt benötigte eigene Einträge mit (`test/korpus/woerterbuch.json`).
+
+### Umsetzung 2c
+- `lexicon.mjs`: `lookupWord` (Kurzform *geht's* über das Grundwort), `suggestEntries` (Vorschläge: Wortart nach Schreibung/Endung, Endungen abtrennen, Umlaut und Vokalwechsel zurückführen; nur Vorschläge, die das Wort erzeugen; vorhandene Einträge als „Zusatzform“), `normalizeEntry`, `validateEntry`, `entryId`, `matchingForms`.
+- Wörter tragen `known` und `lemmas` (`lemma|wortart` aller Lesarten). Status `unknown` („unbekannte Wörter“) zwischen Fehler und „nicht verarbeitbar“. `ANALYSIS_VERSION` 3.
+- Eigene Einträge fließen über `createLanguage({ …, entries })` in die Nachschlagetabelle; nach jeder Änderung am Wörterbuch werden alle Nachrichten neu analysiert.
+- Dialog (`app/js/ui/entry-dialog.mjs`): Vorschläge als Auswahl, Felder je Wortart, Auswahl der vorliegenden Form, Formvorschau mit hervorgehobenem Wort; Speichern nur, wenn die Angaben das Wort erzeugen. Zusatzformen (`extraForms` in Kurzschreibweise) für Formen, die die App nicht bildet.
+- Wörterbuch-Ansicht (`#woerterbuch`, `app/js/ui/lexicon-view.mjs`): Suche, Bearbeiten (Grundform/Wortart geändert → neue Kennung), Löschen, neuer Eintrag.
+- Testsatz-Export: `{ format: "computerlinguistik-testsaetze", sentences, lexicon }`; benötigte Einträge kommen nach `test/korpus/woerterbuch.json`. Ein Test stellt sicher, dass alle Testsätze ohne unbekannte Wörter auskommen (außer mit `"unknown": true` markierte).
 
 ## 2d Wortarten mit Lesarten und Punktwertung (`pos.mjs`)
 Wie [03](03-mehrdeutigkeit.md): harte Regeln schließen aus, weiche Regeln und Grundwert geben Punkte (`app/data/wortartregeln.json`), beste Kombination über dynamische Programmierung, Satzregeln an den besten Kandidaten geprüft, „unsicher“ bei kleinem Abstand.

@@ -55,7 +55,7 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Konjugation | conjugation | Flexion der Verben → [mehr](konjugation.md) |
 | Deklination | declension | Flexion von Nomen, Artikeln, Adjektiven, Pronomen → [mehr](deklination.md) |
 | Lemma, Grundform | lemma | Form, unter der ein Wort im Wörterbuch steht |
-| Lemmatisierung | lemmatization | Flexionsform → Lemma |
+| Lemmatisierung | lemmatization | Flexionsform → Lemma → [mehr](woerterbuch.md#vorschläge) |
 | Wortstamm | stem | Teil des Wortes ohne Endungen („lauf-“) |
 | Stammformen | principal parts | Formen, aus denen sich ein Verb ableiten lässt (*rufen, rief, gerufen*) → [mehr](konjugation.md#stammformen) |
 | Ablaut | ablaut | Vokalwechsel bei starken Verben (*singen – sang – gesungen*) → [mehr](konjugation.md#starke-verben) |
@@ -80,4 +80,9 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Satzklammer | sentence bracket | finites Verb und weitere Verbteile umschließen das Mittelfeld → [mehr](satzbau.md#feldermodell) |
 | Punktwert, Grundwert | score, prior | Bewertung einer Lesart → [mehr](lesarten.md#punktwert) |
 | Status | status | in Ordnung, Fehler, nicht verarbeitbar → [mehr](status.md) |
+| Grundwortschatz | closed-class lexicon | mitgelieferte Wörter der geschlossenen Wortarten, dazu Hilfs- und Modalverben → [mehr](wortarten.md#offene-und-geschlossene-wortarten) |
+| Grundwert | prior weight | Ausgangspunkte einer Lesart nach ihrer Häufigkeit → [mehr](lesarten.md#grundwert) |
+| Verschmelzung | contraction | Präposition + Artikel in einem Wort (*im* = *in dem*) → [mehr](wortarten.md#präposition) |
+| Präteritopräsens | preterite-present verb | Verb mit endungsloser 1./3. Person Präsens (*kann, weiß*) → [mehr](konjugation.md#präteritopräsentien) |
+| Zusatzform | additional form | Form, die die App nicht selbst bildet und die beim Eintrag zusätzlich gespeichert ist (*Hunds*) → [mehr](woerterbuch.md#vorschläge) |
 | Korpus | corpus | Sammlung von Texten; hier: die Testsätze |

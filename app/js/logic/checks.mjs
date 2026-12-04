@@ -7,6 +7,7 @@ import { endMarkOf, isContent } from './sentences.mjs';
 export const STATUS = {
   ok: { label: 'in Ordnung', help: 'status#in-ordnung' },
   error: { label: 'Fehler', help: 'status#fehler' },
+  unknown: { label: 'unbekannte Wörter', help: 'status#unbekannte-wörter' },
   unsupported: { label: 'aktuell nicht verarbeitbar', help: 'status#nicht-verarbeitbar' },
 };
 
@@ -101,8 +102,26 @@ export function checkSentence(words, lang) {
       'satzarten#ergänzungsfrage',
     );
 
+  // Unbekannte Wörter: Analyse hält an, bis sie im Wörterbuch stehen
+  const unknown = words
+    .filter((w) => w.known === false)
+    .map((w) =>
+      reason(
+        `Unbekanntes Wort „${w.text}“ – zum Eintragen antippen.`,
+        'woerterbuch#unbekannte-wörter',
+      ),
+    );
+
   const seen = new Set();
-  const reasons = [...errors, ...complex].filter((r) => !seen.has(r.text) && seen.add(r.text));
-  const value = errors.length ? 'error' : complex.length ? 'unsupported' : 'ok';
+  const reasons = [...errors, ...unknown, ...complex].filter(
+    (r) => !seen.has(r.text) && seen.add(r.text),
+  );
+  const value = errors.length
+    ? 'error'
+    : unknown.length
+      ? 'unknown'
+      : complex.length
+        ? 'unsupported'
+        : 'ok';
   return { status: { value, ...STATUS[value], reasons }, notes };
 }

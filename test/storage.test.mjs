@@ -50,23 +50,30 @@ test('ungültige Importdateien werden abgelehnt', () => {
   );
 });
 
-test('nur vorgemerkte Nachrichten werden als Testsätze exportiert', () => {
+test('nur vorgemerkte Nachrichten werden als Testsätze exportiert, mit benötigten Einträgen', () => {
   const sentence = {
-    text: 'A.',
-    words: [{ text: 'A' }, { text: '.' }],
+    text: 'Hund!',
+    words: [{ text: 'Hund', lemmas: ['Hund|noun'] }, { text: '!' }],
     status: { value: 'ok' },
     mood: { value: 'short_utterance' },
   };
-  const list = exportTestSentences([
-    { text: 'A.', testCandidate: true, analysis: { sentences: [sentence] } },
-    { text: 'B.', testCandidate: false, analysis: { sentences: [] } },
-  ]);
-  assert.deepEqual(list, [
+  const hund = { id: 'Hund|noun', lemma: 'Hund', pos: 'noun' };
+  const katze = { id: 'Katze|noun', lemma: 'Katze', pos: 'noun' };
+  const data = exportTestSentences(
+    [
+      { text: 'Hund!', testCandidate: true, analysis: { sentences: [sentence] } },
+      { text: 'Katze!', testCandidate: false, analysis: { sentences: [] } },
+    ],
+    [hund, katze],
+  );
+  assert.equal(data.format, 'computerlinguistik-testsaetze');
+  assert.deepEqual(data.sentences, [
     {
-      text: 'A.',
-      expected: [{ text: 'A.', status: 'ok', mood: 'short_utterance', words: ['A', '.'] }],
+      text: 'Hund!',
+      expected: [{ text: 'Hund!', status: 'ok', mood: 'short_utterance', words: ['Hund', '!'] }],
     },
   ]);
+  assert.deepEqual(data.lexicon, [hund]);
 });
 
 test('veraltete Analysen werden neu berechnet, Text und Markierung bleiben', async () => {
@@ -79,4 +86,12 @@ test('veraltete Analysen werden neu berechnet, Text und Markierung bleiben', asy
   assert.deepEqual(a.analysis, { version: 1, sentences: [{ text: 'Alt.' }] });
   assert.equal(a.testCandidate, true);
   assert.deepEqual(b.analysis, { version: 1 });
+});
+
+test('nach Wörterbuchänderung werden alle Analysen neu berechnet', async () => {
+  const db = open('t5');
+  await db.messages.add({ text: 'A.', analysis: { version: 1 } });
+  const n = await refreshAnalyses(db, () => ({ version: 1, neu: true }), 1, { all: true });
+  assert.equal(n, 1);
+  assert.equal((await db.messages.toArray())[0].analysis.neu, true);
 });

@@ -64,7 +64,7 @@ Aus dem Infinitivstamm + *-e*-Endungen, vor allem für indirekte Rede: *er gebe,
 
 ### Konjunktiv II
 
-Aus dem Präteritumstamm, bei starken Verben meist mit Umlaut: *gäbe, käme, wäre, hätte, könnte*. Bei schwachen Verben gleicht er dem Präteritum (*spielte*) – daher meist mit *würde* umschrieben: *ich würde spielen*.
+Aus dem Präteritumstamm, bei starken Verben meist mit Umlaut: *gäbe, käme, wäre, hätte, könnte*. Bei schwachen Verben gleicht er dem Präteritum (*spielte*) – daher meist mit *würde* umschrieben: *ich würde spielen*. Gemischte Verben bekommen meist einen Umlaut (*brächte, dächte*), einige aber nicht (*kennte, nennte, rennte*); solche Ausnahmen werden im Wörterbuch angegeben.
 
 ## Partizipien
 
@@ -80,4 +80,8 @@ Eine betonte Vorsilbe wird im Hauptsatz abgetrennt und steht am Ende (rechte Kla
 ## Hilfs- und Modalverben
 
 - **Hilfsverben** *sein, haben, werden* bilden zusammengesetzte Zeiten und das Passiv; sie sind stark unregelmäßig (*bin, bist, ist, sind, seid*).
-- **Modalverben** *können, dürfen, müssen, sollen, wollen, mögen* verbinden sich mit einem Infinitiv; 1. und 3. Person Singular sind gleich und endungslos (*ich kann, er kann*).
+- **Modalverben** *können, dürfen, müssen, sollen, wollen, mögen* verbinden sich mit einem Infinitiv; 1. und 3. Person Singular sind gleich und endungslos (*ich kann, er kann*). Sie haben keinen Imperativ.
+
+### Präteritopräsentien
+
+Modalverben und *wissen* bilden das Präsens wie andere Verben das Präteritum: 1. und 3. Person Singular ohne Endung und gleich (*ich weiß, er weiß; ich muss, er muss*). Die App erkennt sie an der 3. Person ohne *-t*.
