@@ -17,7 +17,22 @@ Bezeichnet Handlungen, Vorgänge, Zustände und wird [konjugiert](konjugation.md
 
 ## Adjektiv
 
-Beschreibt Eigenschaften; wird vor einem Nomen [dekliniert](deklination.md#adjektivdeklination) und lässt sich meist steigern: *ein **alter** Hund – älter – am ältesten*.
+Beschreibt Eigenschaften und lässt sich meist steigern: *alt – älter – am ältesten*.
+
+### Attributiv und prädikativ
+
+Ein Adjektiv kann auf zwei Arten verwendet werden:
+
+| Verwendung | Stellung | Beispiel | Form |
+|---|---|---|---|
+| **attributiv** | vor einem Nomen, als Beifügung (Attribut) | ein **alter** Hund | wird [dekliniert](deklination.md#adjektivdeklination) |
+| **prädikativ** | nach *sein, werden, bleiben* | Der Hund ist **alt**. | unverändert |
+
+Die meisten Adjektive können beides. Manche nur prädikativ (*Er ist **schuld**.* – nicht: *der schulde Mann*), manche nur attributiv (*der **obere** Rand* – nicht: *Der Rand ist ober.*).
+
+### Unveränderliche Adjektive
+
+Einige Adjektive bekommen nie eine Endung: *ein **lila** Kleid*, *ein **rosa** Schal*.
 
 ## Adverb
 

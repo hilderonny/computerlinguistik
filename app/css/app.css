@@ -418,3 +418,27 @@ button.primary {
   border-radius: 4px;
   padding: 0 4px;
 }
+button.tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.3em;
+  height: 1.3em;
+  padding: 0;
+  margin-left: 4px;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--accent);
+  vertical-align: middle;
+}
+.tip-text {
+  display: block;
+  margin: 4px 0;
+  padding: 6px 8px;
+  font-size: 0.9rem;
+  font-weight: normal;
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}

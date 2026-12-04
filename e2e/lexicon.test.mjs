@@ -14,6 +14,11 @@ test('Unbekanntes Wort eintragen: Vorschlag, Formwahl, Vorschau, danach bekannt'
     await dialog.waitFor();
     // Vorschlag Nomen „Wombat“: Genus fehlt noch
     assert.equal(await dialog.locator('input').nth(0).inputValue(), 'Wombat');
+    // Erklärung zum Feld: Tooltip (title) und Antippen
+    const tip = dialog.locator('label:has-text("Genus") button.tip');
+    assert.match(await tip.getAttribute('title'), /der \(maskulin\)/);
+    await tip.click();
+    assert.match(await dialog.locator('.tip-text').innerText(), /Grammatisches Geschlecht/);
     await dialog.locator('select').nth(1).selectOption('m');
     await dialog.locator('label:has-text("Nominativ Plural") input').fill('Wombats');
     await dialog.locator('label:has-text("Genitiv Singular") input').fill('Wombats');

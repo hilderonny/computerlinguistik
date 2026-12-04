@@ -30,5 +30,7 @@ npm run check        # vor jedem Commit, nur bei Grün committen
 - Neue Regel → Testsätze ergänzen; bestehende Testsätze dürfen nicht brechen (sonst bewusst anpassen und im Commit begründen).
 - UI deutsch, neutral formuliert (ohne Anrede). Code, Bezeichner, Commits englisch; Kommentare knapp deutsch. Doku und README deutsch.
 - Status nie nur per Farbe: Satzglieder farbig **und** beschriftet.
+- Glossar (`app/hilfe/glossar.md`) **alphabetisch sortiert** halten (deutsche Sortierung, Test prüft); neue Fachbegriffe aus Oberfläche und Hilfe dort erklären.
+- Eingabefelder bekommen eine kurze Erklärung (`FIELD_HELP` in `app/js/ui/labels.mjs`, „?“ hinter dem Feldnamen, mit Verweis auf die Hilfe); Fachbegriffe in Auswahllisten mit Beispiel ausschreiben.
 
 Nicht bauen: Sprachmodelle, Server, Login, Cloud-Sync.

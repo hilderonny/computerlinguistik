@@ -135,7 +135,7 @@ const App = {
         @keydown.enter.exact.prevent="send"></textarea>
       <button type="submit" :disabled="!draft.trim()">Senden</button>
     </form>
-    <entry-dialog v-if="dialog" :key="dialog.key" :word="dialog.word" :sentence-start="dialog.sentenceStart"
+    <entry-dialog v-if="dialog" v-show="view !== 'help'" :key="dialog.key" :word="dialog.word" :sentence-start="dialog.sentenceStart"
       :entry="dialog.entry" :lang="dialog.lang" :classes="classes" @save="saveEntry" @cancel="dialog = null" />`,
   data() {
     return {

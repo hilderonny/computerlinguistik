@@ -168,3 +168,99 @@ export function formTables(entry) {
   }
   return [{ title: 'Form', columns: ['', 'Form'], rows: [['Grundform', pick({})]] }];
 }
+
+// Erklärungen zu den Feldern des Eintragsdialogs: [Text, Hilfeverweis]
+export const FIELD_HELP = {
+  pos: [
+    'Art des Wortes: Nomen (Hund), Verb (gehen), Adjektiv (alt), Adverb (gestern), Interjektion (hallo).',
+    'wortarten',
+  ],
+  lemma: [
+    'Grundform, unter der das Wort im Wörterbuch steht: Nomen im Nominativ Singular (Hund), Verben im Infinitiv (gehen), Adjektive ohne Endung (alt).',
+    'woerterbuch#angaben-je-wortart',
+  ],
+  gender: [
+    'Grammatisches Geschlecht, erkennbar am Artikel: der (maskulin), die (feminin), das (neutrum).',
+    'deklination#kasus-genus-numerus',
+  ],
+  genitive: [
+    'Form nach „des“ bzw. „der“: des Hundes, des Jungen, der Frau. Daraus erkennt die App die Deklination.',
+    'deklination#nomen',
+  ],
+  plural: [
+    'Form nach „die“ in der Mehrzahl: die Hunde, die Häuser, die Autos.',
+    'deklination#nomen',
+  ],
+  number: [
+    'Manche Nomen gibt es nur im Singular (Milch, Glück) oder nur im Plural (Leute, Ferien).',
+    'deklination#kasus-genus-numerus',
+  ],
+  proper: ['Name einer bestimmten Person, eines Orts o. Ä. (Peter, Berlin).', 'glossar'],
+  prefix: [
+    'Betonte Vorsilbe, die im Hauptsatz ans Ende wandert: anrufen → „Er ruft mich an.“ Leer lassen, wenn das Verb nicht trennbar ist.',
+    'konjugation#trennbare-verben',
+  ],
+  present3: [
+    'Form nach „er“ im Präsens: er gibt, er spielt. Zeigt Vokalwechsel (geben → gibt).',
+    'konjugation#stammformen',
+  ],
+  preterite: ['Form nach „er“ im Präteritum: er gab, er spielte.', 'konjugation#stammformen'],
+  participle: [
+    'Form nach „hat“ bzw. „ist“: hat gegeben, ist gegangen, hat angerufen.',
+    'konjugation#partizipien',
+  ],
+  subjunctive2: [
+    'Nur ausfüllen, wenn die App den Konjunktiv II falsch bildet, z. B. kennte statt kännte.',
+    'konjugation#konjunktiv-ii',
+  ],
+  auxiliary: [
+    'Hilfsverb im Perfekt: „hat gespielt“ (haben) oder „ist gegangen“ (sein). Bewegung und Zustandsänderung meist mit sein.',
+    'konjugation#hilfs-und-modalverben',
+  ],
+  reflexive: ['Das Verb braucht ein „sich“: sich freuen, sich waschen.', 'glossar'],
+  valency: [
+    'Welche Ergänzungen das Verb neben dem Subjekt verlangt: geben → Dativ + Akkusativ („gibt mir den Eimer“), warten → Präposition „auf“. Mehrere Muster möglich (essen / etwas essen).',
+    'kongruenz#valenz',
+  ],
+  indeclinable: [
+    'Das Adjektiv bekommt nie eine Endung: ein lila Kleid, ein rosa Schal.',
+    'wortarten#unveränderliche-adjektive',
+  ],
+  comparable: [
+    'Lässt sich das Adjektiv steigern (alt – älter – am ältesten)? Nicht steigerbar sind z. B. tot, schwanger.',
+    'deklination#steigerung',
+  ],
+  comparative: ['Erste Steigerungsstufe: älter, besser, dunkler.', 'deklination#steigerung'],
+  superlative: [
+    'Höchste Steigerungsstufe mit „am“: am ältesten, am besten.',
+    'deklination#steigerung',
+  ],
+  attributiveStem: [
+    'Nur nötig, wenn sich der Stamm vor einer Endung ändert: hoch → hohe, hoher. Sonst leer lassen.',
+    'deklination#adjektivdeklination',
+  ],
+  use: [
+    'Attributiv = vor einem Nomen mit Endung („ein alter Hund“). Prädikativ = nach sein/werden/bleiben ohne Endung („Der Hund ist alt“). Die meisten Adjektive können beides.',
+    'wortarten#attributiv-und-prädikativ',
+  ],
+  adverbType: [
+    'Welchen Umstand das Adverb angibt: Zeit (gestern), Ort (hier), Art und Weise (gern), Grund (deshalb).',
+    'wortarten#adverb',
+  ],
+  class: [
+    'Grobe Einteilung nach der Bedeutung, später für die Bedeutungsanalyse (Stufe 4) wichtig.',
+    'woerterbuch#angaben-je-wortart',
+  ],
+  variants: [
+    'Weitere Schreibweisen desselben Wortes, z. B. Foto, Photo. Werden gespeichert, aber noch nicht ausgewertet.',
+    'woerterbuch#angaben-je-wortart',
+  ],
+  note: [
+    'Freier Text zur eigenen Erinnerung, z. B. die Bedeutung. Wird nicht ausgewertet.',
+    'woerterbuch#angaben-je-wortart',
+  ],
+  form: [
+    'Welche Form das Wort in diesem Satz ist. Zur Auswahl stehen nur Formen, die aus den Angaben entstehen.',
+    'woerterbuch#vorliegende-form',
+  ],
+};
