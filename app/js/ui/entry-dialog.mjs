@@ -10,7 +10,26 @@ import {
 } from '../logic/lexicon.mjs';
 import { compactFeatures } from '../logic/features.mjs';
 import { generateForms, suggestAdjective, suggestWeakVerb } from '../logic/morphology.mjs';
-import { ADVERB_TYPES, POS_LABELS, describeFeatures, formTables } from './labels.mjs';
+import { ADVERB_TYPES, FIELD_HELP, POS_LABELS, describeFeatures, formTables } from './labels.mjs';
+import { helpHref } from './markdown.mjs';
+
+// Kleines „?“ hinter einem Feldnamen: Erklärung als Tooltip (title) und zum Antippen
+const FieldTip = {
+  props: { k: { type: String, required: true } },
+  data: () => ({ open: false }),
+  computed: {
+    text() {
+      return FIELD_HELP[this.k][0];
+    },
+    href() {
+      return helpHref(FIELD_HELP[this.k][1]);
+    },
+  },
+  template: /*html*/ `
+    <button type="button" class="tip" :title="text" :aria-label="'Erklärung: ' + text" :aria-expanded="open"
+      @click.prevent.stop="open = !open">?</button>
+    <span v-if="open" class="tip-text" role="note">{{ text }} <a :href="href" target="_self">mehr</a></span>`,
+};
 
 const EMPTY = {
   lemma: '',
@@ -55,6 +74,7 @@ function toDraft(entry) {
 }
 
 export const EntryDialog = {
+  components: { FieldTip },
   props: {
     word: { type: String, default: '' }, // unbekanntes Wort aus dem Satz (leer: freier Eintrag)
     sentenceStart: Boolean,
@@ -218,43 +238,43 @@ export const EntryDialog = {
         </section>
 
         <div v-show="!extraFor" class="fields">
-          <label>Wortart
+          <label><span>Wortart <field-tip k="pos" /></span>
             <select v-model="draft.pos">
               <option v-for="p in openPos" :value="p">{{ posLabels[p] }}</option>
             </select>
           </label>
-          <label>Grundform (Lemma)<input v-model="draft.lemma" required /></label>
+          <label><span>Grundform (Lemma) <field-tip k="lemma" /></span><input v-model="draft.lemma" required /></label>
 
           <template v-if="draft.pos === 'noun'">
-            <label>Genus
+            <label><span>Genus <field-tip k="gender" /></span>
               <select v-model="draft.gender" required>
                 <option value="">–</option><option value="m">der (maskulin)</option>
                 <option value="f">die (feminin)</option><option value="n">das (neutrum)</option>
               </select>
             </label>
-            <label>Genitiv Singular <small>(des …)</small><input v-model="draft.genitive" :disabled="draft.number === 'pl_only'" /></label>
-            <label>Nominativ Plural <small>(die …)</small><input v-model="draft.plural" :disabled="draft.number === 'sg_only'" /></label>
-            <label>Zahl
+            <label><span>Genitiv Singular <small>(des …)</small> <field-tip k="genitive" /></span><input v-model="draft.genitive" :disabled="draft.number === 'pl_only'" /></label>
+            <label><span>Nominativ Plural <small>(die …)</small> <field-tip k="plural" /></span><input v-model="draft.plural" :disabled="draft.number === 'sg_only'" /></label>
+            <label><span>Zahl <field-tip k="number" /></span>
               <select v-model="draft.number">
                 <option value="">Singular und Plural</option><option value="sg_only">nur Singular</option><option value="pl_only">nur Plural</option>
               </select>
             </label>
-            <label class="check"><input type="checkbox" v-model="draft.proper" /> Eigenname</label>
+            <label class="check"><input type="checkbox" v-model="draft.proper" /> Eigenname <field-tip k="proper" /></label>
           </template>
 
           <template v-if="draft.pos === 'verb'">
-            <label>Trennbare Vorsilbe <small>(an|rufen → an)</small><input v-model="draft.prefix" /></label>
-            <label>3. Person Singular Präsens <small>(er …)</small><input v-model="draft.present3" /></label>
-            <label>Präteritum <small>(er …)</small><input v-model="draft.preterite" /></label>
-            <label>Partizip II <small>(hat …)</small><input v-model="draft.participle" /></label>
+            <label><span>Trennbare Vorsilbe <small>(an|rufen → an)</small> <field-tip k="prefix" /></span><input v-model="draft.prefix" /></label>
+            <label><span>3. Person Singular Präsens <small>(er …)</small> <field-tip k="present3" /></span><input v-model="draft.present3" /></label>
+            <label><span>Präteritum <small>(er …)</small> <field-tip k="preterite" /></span><input v-model="draft.preterite" /></label>
+            <label><span>Partizip II <small>(hat …)</small> <field-tip k="participle" /></span><input v-model="draft.participle" /></label>
             <button type="button" @click="suggestVerb">Stammformen als schwaches Verb vorschlagen</button>
-            <label>Konjunktiv II <small>(nur wenn unregelmäßig, z. B. kennte)</small><input v-model="draft.subjunctive2" /></label>
-            <label>Hilfsverb
+            <label><span>Konjunktiv II <small>(nur wenn unregelmäßig, z. B. kennte)</small> <field-tip k="subjunctive2" /></span><input v-model="draft.subjunctive2" /></label>
+            <label><span>Hilfsverb im Perfekt <field-tip k="auxiliary" /></span>
               <select v-model="draft.auxiliary"><option value="haben">haben</option><option value="sein">sein</option></select>
             </label>
-            <label class="check"><input type="checkbox" v-model="draft.reflexive" /> reflexiv (sich …)</label>
+            <label class="check"><input type="checkbox" v-model="draft.reflexive" /> reflexiv (sich …) <field-tip k="reflexive" /></label>
             <fieldset class="valency">
-              <legend>Valenz: Ergänzungen neben dem Subjekt</legend>
+              <legend>Valenz: Ergänzungen neben dem Subjekt <field-tip k="valency" /></legend>
               <div v-for="(p, i) in draft.valency" class="pattern">
                 <span>Muster {{ i + 1 }}:</span>
                 <label class="check"><input type="checkbox" :checked="p.includes('acc')" @change="toggleObject(p, 'acc')" /> Akkusativ</label>
@@ -268,42 +288,42 @@ export const EntryDialog = {
           </template>
 
           <template v-if="draft.pos === 'adjective'">
-            <label class="check"><input type="checkbox" v-model="draft.indeclinable" /> unveränderlich (lila, rosa)</label>
-            <label class="check"><input type="checkbox" v-model="draft.comparable" /> steigerbar</label>
+            <label class="check"><input type="checkbox" v-model="draft.indeclinable" /> unveränderlich (lila, rosa) <field-tip k="indeclinable" /></label>
+            <label class="check"><input type="checkbox" v-model="draft.comparable" /> steigerbar <field-tip k="comparable" /></label>
             <template v-if="draft.comparable && !draft.indeclinable">
-              <label>Komparativ<input v-model="draft.comparative" /></label>
-              <label>Superlativ <small>(am …)</small><input v-model="draft.superlative" /></label>
+              <label><span>Komparativ <field-tip k="comparative" /></span><input v-model="draft.comparative" /></label>
+              <label><span>Superlativ <small>(am …)</small> <field-tip k="superlative" /></span><input v-model="draft.superlative" /></label>
               <button type="button" @click="suggestAdj">Steigerung vorschlagen</button>
             </template>
-            <label>Stamm vor Endung <small>(nur wenn abweichend, z. B. hoh)</small><input v-model="draft.attributiveStem" /></label>
-            <label>Verwendung
+            <label><span>Stamm vor Endung <small>(nur wenn abweichend, z. B. hoh)</small> <field-tip k="attributiveStem" /></span><input v-model="draft.attributiveStem" /></label>
+            <label><span>Verwendung <field-tip k="use" /></span>
               <select v-model="draft.use">
-                <option value="">prädikativ und attributiv</option>
-                <option value="predicative_only">nur prädikativ</option>
-                <option value="attributive_only">nur attributiv</option>
+                <option value="">beides: vor Nomen und nach „sein“</option>
+                <option value="predicative_only">nur prädikativ (nach „sein“: Er ist schuld.)</option>
+                <option value="attributive_only">nur attributiv (vor Nomen: der obere Rand)</option>
               </select>
             </label>
           </template>
 
-          <label v-if="draft.pos === 'adverb'">Art
+          <label v-if="draft.pos === 'adverb'"><span>Art <field-tip k="adverbType" /></span>
             <select v-model="draft.type"><option v-for="(l, k) in adverbTypes" :value="k">{{ l }}</option></select>
           </label>
 
-          <label>Bedeutungsklasse
+          <label><span>Bedeutungsklasse <field-tip k="class" /></span>
             <select v-model="draft.class">
               <option value="">–</option>
               <option v-for="c in classes" :value="c.id">{{ c.label }}</option>
             </select>
           </label>
-          <label>Andere Schreibweisen <small>(optional, mit Komma)</small><input v-model="draft.variants" /></label>
-          <label>Erklärung <small>(optional)</small><textarea v-model="draft.note" rows="2"></textarea></label>
+          <label><span>Andere Schreibweisen <small>(optional, mit Komma)</small> <field-tip k="variants" /></span><input v-model="draft.variants" /></label>
+          <label><span>Erklärung <small>(optional)</small> <field-tip k="note" /></span><textarea v-model="draft.note" rows="2"></textarea></label>
         </div>
 
         <template v-if="!extraFor">
         <p v-if="missing.length" class="hint" data-test="missing">Noch anzugeben: {{ missing.join(', ') }}</p>
         <section v-else-if="word" class="form-choice">
           <template v-if="matches.length">
-            <label>„{{ word }}“ ist hier:
+            <label><span>„{{ word }}“ ist hier: <field-tip k="form" /></span>
               <select v-model.number="formIndex" data-test="form-choice">
                 <option v-for="(m, i) in matches" :value="i">{{ describe(m.features) }}</option>
               </select>

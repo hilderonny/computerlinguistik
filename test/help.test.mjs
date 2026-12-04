@@ -25,6 +25,7 @@ test('Links zwischen Hilfeseiten führen zu vorhandenen Seiten und Abschnitten',
 test('Hilfeverweise in Logik und Oberfläche sind auflösbar', () => {
   const sources = [
     ...readdirSync(new URL('../app/js/logic/', import.meta.url)).map((f) => `logic/${f}`),
+    ...readdirSync(new URL('../app/js/ui/', import.meta.url)).map((f) => `ui/${f}`),
     'main.mjs',
   ];
   let count = 0;
@@ -71,4 +72,27 @@ test('Markdown wird sicher und vollständig umgesetzt', () => {
     /<thead><tr><th>A<\/th><th>B<\/th><\/tr><\/thead><tbody><tr><td>1<\/td><td>2<\/td>/,
   );
   assert.match(html, /<blockquote>Zitat<\/blockquote>/);
+});
+
+test('Feldererklärungen des Eintragsdialogs: jede verwendet, jeder Verweis auflösbar', async () => {
+  const { FIELD_HELP } = await import('../app/js/ui/labels.mjs');
+  const dialog = readFileSync(new URL('../app/js/ui/entry-dialog.mjs', import.meta.url), 'utf8');
+  const used = [...dialog.matchAll(/<field-tip k="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(used)].sort(), Object.keys(FIELD_HELP).sort());
+  for (const [k, [text, ref]] of Object.entries(FIELD_HELP)) {
+    assert.ok(text.length > 20, k);
+    const [page, anchor] = ref.split('#');
+    assertResolves(page, anchor, `FIELD_HELP.${k}`);
+  }
+});
+
+test('Glossar ist alphabetisch sortiert', () => {
+  const md = readFileSync(new URL('glossar.md', dir), 'utf8');
+  const terms = md
+    .split('\n')
+    .filter((l) => l.startsWith('| ') && !l.startsWith('| Begriff'))
+    .map((l) => l.split('|')[1].trim());
+  const collator = new Intl.Collator('de', { sensitivity: 'base' });
+  const sorted = [...terms].sort(collator.compare);
+  assert.deepEqual(terms, sorted);
 });
