@@ -25,7 +25,7 @@ Ein **Nebensatz** kann nicht allein stehen und hängt von einem Hauptsatz ab. Er
 
 > Er schläft, **weil er müde ist**. – **Weil er müde ist**, schläft er.
 
-Erkannt an: Komma + Subjunktion, oder Subjunktion am Satzanfang und ein Komma im Satz. „Als Kind spielte ich gern.“ bleibt in Ordnung, weil „als“ hier eine Präposition ist und kein Komma folgt.
+Erkannt an: Komma + Subjunktion, oder Subjunktion am Satzanfang und ein Komma im Satz. „Als Kind spielte ich gern.“ bleibt in Ordnung, weil „als“ hier keinen Nebensatz einleitet (sondern die Rolle angibt: *als Kind*) und kein Komma folgt.
 
 ### Relativsatz
 

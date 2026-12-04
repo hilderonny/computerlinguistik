@@ -1173,12 +1173,6 @@
       "weight": 1
     },
     {
-      "lemma": "bald",
-      "pos": "adverb",
-      "type": "time",
-      "weight": 1
-    },
-    {
       "lemma": "immer",
       "pos": "adverb",
       "type": "time",
@@ -1192,12 +1186,6 @@
     },
     {
       "lemma": "niemals",
-      "pos": "adverb",
-      "type": "time",
-      "weight": 1
-    },
-    {
-      "lemma": "oft",
       "pos": "adverb",
       "type": "time",
       "weight": 1
@@ -1383,12 +1371,6 @@
       "weight": 1
     },
     {
-      "lemma": "gern",
-      "pos": "adverb",
-      "type": "manner",
-      "weight": 1
-    },
-    {
       "lemma": "anders",
       "pos": "adverb",
       "type": "manner",
@@ -1543,6 +1525,40 @@
       "pos": "adverb",
       "type": "pronominal",
       "weight": 1
+    },
+    {
+      "lemma": "gern",
+      "pos": "adverb",
+      "type": "manner",
+      "weight": 1,
+      "forms": {
+        "gern": ["pos"],
+        "gerne": ["pos"],
+        "lieber": ["comp"],
+        "liebsten": ["sup"]
+      }
+    },
+    {
+      "lemma": "oft",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1,
+      "forms": {
+        "oft": ["pos"],
+        "öfter": ["comp"],
+        "öftesten": ["sup"]
+      }
+    },
+    {
+      "lemma": "bald",
+      "pos": "adverb",
+      "type": "time",
+      "weight": 1,
+      "forms": {
+        "bald": ["pos"],
+        "eher": ["comp"],
+        "ehesten": ["sup"]
+      }
     },
     {
       "lemma": "null",

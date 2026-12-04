@@ -80,3 +80,9 @@ test('Hilfs- und Modalverben', () => {
   );
   assert.ok(v('weiß').includes('wissen:finite present indicative 1 sg'));
 });
+
+test('steigerbare Adverbien: gern – lieber – am liebsten', () => {
+  assert.deepEqual(readings('lieber', 'adverb'), ['gern:comparative']);
+  assert.deepEqual(readings('liebsten', 'adverb'), ['gern:superlative']);
+  assert.ok(!lang.is('adjective', 'gern'));
+});

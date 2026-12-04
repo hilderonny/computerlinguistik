@@ -21,7 +21,7 @@ Beschreibt Eigenschaften; wird vor einem Nomen [dekliniert](deklination.md#adjek
 
 ## Adverb
 
-Gibt Umstände an und wird nicht gebeugt: Zeit (*heute*), Ort (*hier*), Art und Weise (*gern*), Grund (*deshalb*).
+Gibt Umstände an und wird nicht gebeugt: Zeit (*heute*), Ort (*hier*), Art und Weise (*gern*), Grund (*deshalb*). Anders als ein Adjektiv steht es nie vor einem Nomen (*ein gerner Besuch* geht nicht). Wenige Adverbien lassen sich steigern, meist mit anderem Stamm: *gern – lieber – am liebsten*, *oft – öfter*, *bald – eher – am ehesten*.
 
 ## Artikel
 

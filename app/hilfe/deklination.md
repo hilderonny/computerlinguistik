@@ -99,4 +99,4 @@ Nach *ein, kein* und Possessivpronomen: wie stark, wo der Artikel keine Endung h
 
 ## Steigerung
 
-Adjektive haben drei Stufen: **Positiv** (*alt*), **Komparativ** (*älter*), **Superlativ** (*am ältesten*). Viele einsilbige Adjektive bekommen einen Umlaut. Unregelmäßig: *gut – besser – am besten*, *viel – mehr – am meisten*, *gern – lieber – am liebsten*, *hoch – höher – am höchsten*, *nah – näher – am nächsten*.
+Adjektive haben drei Stufen: **Positiv** (*alt*), **Komparativ** (*älter*), **Superlativ** (*am ältesten*). Viele einsilbige Adjektive bekommen einen Umlaut. Unregelmäßig: *gut – besser – am besten*, *viel – mehr – am meisten*, *hoch – höher – am höchsten*, *nah – näher – am nächsten*.
