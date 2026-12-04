@@ -55,3 +55,10 @@ export function featureKey(f) {
     .map((k) => `${k}=${f[k]}`)
     .join(',');
 }
+
+// Merkmale → Kurzschreibweise (Umkehrung von parseFeatures)
+export function compactFeatures(f) {
+  const codes = [];
+  for (const [code, [key, value]] of Object.entries(CODES)) if (f[key] === value) codes.push(code);
+  return codes.join(' ');
+}

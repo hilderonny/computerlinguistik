@@ -6,7 +6,7 @@ test('Analyse zeigt je Satz Status, Satzart und Wörter', async () => {
   const app = await startApp();
   const { page } = app;
   try {
-    await page.fill('textarea', 'Wo wohnst du? Er schläft, weil er müde ist.');
+    await page.fill('textarea', 'Wo bist du? Er ist da, weil er hier ist.');
     await page.click('button:has-text("Senden")');
     await page.waitForSelector('.sentence:nth-child(2)');
     const status = await page.locator('[data-test="status"]').allInnerTexts();
@@ -36,13 +36,13 @@ test('Hilfe: über Menü erreichbar, Begründungen verlinken auf Abschnitte', as
     await page.click('a:has-text("Glossar") >> nth=0');
     await page.waitForSelector('h1:has-text("Glossar")');
     await page.click('text=← Zurück zum Chat');
-    await page.fill('textarea', 'Er schläft, weil er müde ist.');
+    await page.fill('textarea', 'Er ist da, weil er hier ist.');
     await page.click('button:has-text("Senden")');
     await page.click('.reasons a.help-link >> nth=0');
     await page.waitForSelector('h3#nebensatz');
     assert.ok(await page.locator('h3#nebensatz').isVisible());
     await page.click('text=← Zurück zum Chat');
-    await page.waitForSelector('.msg .text:has-text("Er schläft")');
+    await page.waitForSelector('.msg .text:has-text("Er ist da")');
     assert.deepEqual(app.errors, []);
   } finally {
     await app.close();

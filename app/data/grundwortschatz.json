@@ -367,6 +367,12 @@
       "declension": "dieser"
     },
     {
+      "lemma": "welch",
+      "pos": "interrogative",
+      "type": "uninflected",
+      "weight": 1
+    },
+    {
       "lemma": "wann",
       "pos": "interrogative",
       "type": "adverb",

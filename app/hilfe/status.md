@@ -1,6 +1,6 @@
 # Status eines Satzes
 
-Jeder Satz bekommt einen Status. Er sagt, ob die App den Satz untersuchen konnte.
+Jeder Satz bekommt einen Status. Er sagt, ob die App den Satz untersuchen konnte. Reihenfolge: Fehler vor unbekannten Wörtern vor „nicht verarbeitbar“.
 
 ## In Ordnung
 
@@ -14,6 +14,10 @@ Der Satz verletzt eine Regel, zum Beispiel:
 - [Kleinbuchstabe am Satzanfang](satzgrenzen.md#großschreibung-am-satzanfang)
 - Satz besteht nur aus Satzzeichen
 - Satzzeichen und Satzbau widersprechen sich: Fragewort am Anfang, aber Punkt am Ende („Wo wohnst du.“)
+
+## Unbekannte Wörter
+
+Der Satz enthält Wörter, die weder im Grundwortschatz noch im eigenen [Wörterbuch](woerterbuch.md) stehen. Die Analyse hält an, bis sie eingetragen sind: Die Wörter erscheinen als Schaltflächen unter dem Status, Antippen öffnet den Eintragsdialog.
 
 ## Nicht verarbeitbar
 

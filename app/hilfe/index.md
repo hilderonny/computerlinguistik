@@ -9,6 +9,7 @@ Erklärungen zu den Begriffen und Regeln, mit denen die App Sätze untersucht. D
 - [Satzarten](satzarten.md): Aussage, Frage, Ausruf, Aufforderung, Kurzäußerung
 - [Satzbau und Verbstellung](satzbau.md): Verbzweitstellung, Feldermodell
 - [Lesarten und Punktwertung](lesarten.md): Wie bei mehrdeutigen Wörtern entschieden wird
+- [Wörterbuch](woerterbuch.md): Unbekannte Wörter eintragen, Vorschläge, Formvorschau
 
 ## Grammatik
 

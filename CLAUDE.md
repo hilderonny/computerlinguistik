@@ -19,9 +19,9 @@ npm run check        # vor jedem Commit, nur bei Grün committen
 ## Aufbau
 - `app/js/logic/`: Analyse (rein, synchron, ohne DOM/Vue/Zeit/Zufall – Test prüft). Einstieg `analyze.mjs`; je Stufe ein eigenes Modul (z. B. `sentences.mjs`, `checks.mjs`, `mood.mjs`, `morphology.mjs`, `lexicon.mjs`, `syntax.mjs`).
 - `app/js/core/`: `storage.mjs` (Dexie-Schema), `transfer.mjs` (Export/Import, Testsätze).
-- `app/js/main.mjs`: Oberfläche; später Komponenten in `app/js/ui/`.
+- `app/js/main.mjs`: Oberfläche; Komponenten und reine Anzeigehilfen in `app/js/ui/` (Eintragsdialog, Wörterbuch-Ansicht, Markdown, Bezeichnungen).
 - `app/data/`: mitgelieferte Daten – `grundwortschatz.json` (geschlossene Wortarten, von Claude gepflegt), `bedeutungsklassen.json` (feste Liste, erweiterbar), `satzregeln.json` (Abkürzungen, Monate, Satzanfänge). Logik bekommt die Daten als Parameter (`createLanguage` in `language.mjs`); Merkmale in Kurzschreibweise (`features.mjs`), Format siehe `docs/konzept/02-woerterbuch.md`.
-- `test/korpus/*.json`: Testsätze mit erwarteter Analyse `[{ text, expected }]`.
+- `test/korpus/*.json`: Testsätze mit erwarteter Analyse `[{ text, expected }]`; `test/korpus/woerterbuch.json`: eigene Einträge, die die Testsätze brauchen.
 
 ## Konventionen
 - **Fortschritt im Browser darf nie verloren gehen.** Dexie: bestehende `db.version(n)` nie ändern, neue Version mit `.upgrade()` anhängen, die Daten umbaut; Test für jede Migration. Exportformat: `DATA_VERSION` erhöhen + `MIGRATIONS`. Gespeicherte Analysen sind Zwischenstände und werden bei neuer `ANALYSIS_VERSION` neu berechnet, nie die Eingaben oder das Wörterbuch verwerfen.

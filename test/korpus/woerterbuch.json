@@ -1,0 +1,441 @@
+[
+  {
+    "id": "Hund|noun",
+    "lemma": "Hund",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Hundes",
+    "plural": "Hunde",
+    "class": "animal"
+  },
+  {
+    "id": "Buch|noun",
+    "lemma": "Buch",
+    "pos": "noun",
+    "gender": "n",
+    "genitive": "Buches",
+    "plural": "Bücher",
+    "class": "object"
+  },
+  {
+    "id": "Kino|noun",
+    "lemma": "Kino",
+    "pos": "noun",
+    "gender": "n",
+    "genitive": "Kinos",
+    "plural": "Kinos",
+    "class": "building"
+  },
+  {
+    "id": "Wetter|noun",
+    "lemma": "Wetter",
+    "pos": "noun",
+    "gender": "n",
+    "genitive": "Wetters",
+    "plural": "Wetter",
+    "class": "state"
+  },
+  {
+    "id": "Glück|noun",
+    "lemma": "Glück",
+    "pos": "noun",
+    "gender": "n",
+    "genitive": "Glücks",
+    "plural": null,
+    "number": "sg_only",
+    "class": "feeling"
+  },
+  {
+    "id": "Eimer|noun",
+    "lemma": "Eimer",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Eimers",
+    "plural": "Eimer",
+    "class": "object"
+  },
+  {
+    "id": "Katze|noun",
+    "lemma": "Katze",
+    "pos": "noun",
+    "gender": "f",
+    "genitive": "Katze",
+    "plural": "Katzen",
+    "class": "animal"
+  },
+  {
+    "id": "Maus|noun",
+    "lemma": "Maus",
+    "pos": "noun",
+    "gender": "f",
+    "genitive": "Maus",
+    "plural": "Mäuse",
+    "class": "animal"
+  },
+  {
+    "id": "Apfel|noun",
+    "lemma": "Apfel",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Apfels",
+    "plural": "Äpfel",
+    "class": "food"
+  },
+  {
+    "id": "Birne|noun",
+    "lemma": "Birne",
+    "pos": "noun",
+    "gender": "f",
+    "genitive": "Birne",
+    "plural": "Birnen",
+    "class": "food"
+  },
+  {
+    "id": "Pflaume|noun",
+    "lemma": "Pflaume",
+    "pos": "noun",
+    "gender": "f",
+    "genitive": "Pflaume",
+    "plural": "Pflaumen",
+    "class": "food"
+  },
+  {
+    "id": "Kirsche|noun",
+    "lemma": "Kirsche",
+    "pos": "noun",
+    "gender": "f",
+    "genitive": "Kirsche",
+    "plural": "Kirschen",
+    "class": "food"
+  },
+  {
+    "id": "Müller|noun",
+    "lemma": "Müller",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Müllers",
+    "plural": null,
+    "number": "sg_only",
+    "proper": true,
+    "class": "person"
+  },
+  {
+    "id": "Peter|noun",
+    "lemma": "Peter",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Peters",
+    "plural": null,
+    "number": "sg_only",
+    "proper": true,
+    "class": "person"
+  },
+  {
+    "id": "Mai|noun",
+    "lemma": "Mai",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Mais",
+    "plural": "Maie",
+    "class": "time"
+  },
+  {
+    "id": "Geburtstag|noun",
+    "lemma": "Geburtstag",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Geburtstages",
+    "plural": "Geburtstage",
+    "class": "event"
+  },
+  {
+    "id": "Jahr|noun",
+    "lemma": "Jahr",
+    "pos": "noun",
+    "gender": "n",
+    "genitive": "Jahres",
+    "plural": "Jahre",
+    "class": "time"
+  },
+  {
+    "id": "E-Mail|noun",
+    "lemma": "E-Mail",
+    "pos": "noun",
+    "gender": "f",
+    "genitive": "E-Mail",
+    "plural": "E-Mails",
+    "class": "object"
+  },
+  {
+    "id": "Euro|noun",
+    "lemma": "Euro",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Euros",
+    "plural": "Euros",
+    "class": "quantity"
+  },
+  {
+    "id": "Mann|noun",
+    "lemma": "Mann",
+    "pos": "noun",
+    "gender": "m",
+    "genitive": "Mannes",
+    "plural": "Männer",
+    "class": "person"
+  },
+  {
+    "id": "Haus|noun",
+    "lemma": "Haus",
+    "pos": "noun",
+    "gender": "n",
+    "genitive": "Hauses",
+    "plural": "Häuser",
+    "class": "building"
+  },
+  {
+    "id": "Kind|noun",
+    "lemma": "Kind",
+    "pos": "noun",
+    "gender": "n",
+    "genitive": "Kindes",
+    "plural": "Kinder",
+    "class": "person"
+  },
+  {
+    "id": "bellen|verb",
+    "lemma": "bellen",
+    "pos": "verb",
+    "present3": "bellt",
+    "preterite": "bellte",
+    "participle": "gebellt",
+    "auxiliary": "haben",
+    "valency": [[]]
+  },
+  {
+    "id": "wohnen|verb",
+    "lemma": "wohnen",
+    "pos": "verb",
+    "present3": "wohnt",
+    "preterite": "wohnte",
+    "participle": "gewohnt",
+    "auxiliary": "haben",
+    "valency": [["prep:in"]]
+  },
+  {
+    "id": "lachen|verb",
+    "lemma": "lachen",
+    "pos": "verb",
+    "present3": "lacht",
+    "preterite": "lachte",
+    "participle": "gelacht",
+    "auxiliary": "haben",
+    "valency": [[]]
+  },
+  {
+    "id": "lesen|verb",
+    "lemma": "lesen",
+    "pos": "verb",
+    "present3": "liest",
+    "preterite": "las",
+    "participle": "gelesen",
+    "auxiliary": "haben",
+    "valency": [["acc"]]
+  },
+  {
+    "id": "gehen|verb",
+    "lemma": "gehen",
+    "pos": "verb",
+    "present3": "geht",
+    "preterite": "ging",
+    "participle": "gegangen",
+    "auxiliary": "sein",
+    "valency": [[]]
+  },
+  {
+    "id": "brauchen|verb",
+    "lemma": "brauchen",
+    "pos": "verb",
+    "present3": "braucht",
+    "preterite": "brauchte",
+    "participle": "gebraucht",
+    "auxiliary": "haben",
+    "valency": [["acc"]]
+  },
+  {
+    "id": "kommen|verb",
+    "lemma": "kommen",
+    "pos": "verb",
+    "present3": "kommt",
+    "preterite": "kam",
+    "participle": "gekommen",
+    "auxiliary": "sein",
+    "valency": [[]]
+  },
+  {
+    "id": "sehen|verb",
+    "lemma": "sehen",
+    "pos": "verb",
+    "present3": "sieht",
+    "preterite": "sah",
+    "participle": "gesehen",
+    "auxiliary": "haben",
+    "valency": [["acc"]]
+  },
+  {
+    "id": "geben|verb",
+    "lemma": "geben",
+    "pos": "verb",
+    "present3": "gibt",
+    "preterite": "gab",
+    "participle": "gegeben",
+    "auxiliary": "haben",
+    "valency": [["acc", "dat"]]
+  },
+  {
+    "id": "schlafen|verb",
+    "lemma": "schlafen",
+    "pos": "verb",
+    "present3": "schläft",
+    "preterite": "schlief",
+    "participle": "geschlafen",
+    "auxiliary": "haben",
+    "valency": [[]]
+  },
+  {
+    "id": "essen|verb",
+    "lemma": "essen",
+    "pos": "verb",
+    "present3": "isst",
+    "preterite": "aß",
+    "participle": "gegessen",
+    "auxiliary": "haben",
+    "valency": [["acc"], []]
+  },
+  {
+    "id": "rufen|verb",
+    "lemma": "rufen",
+    "pos": "verb",
+    "present3": "ruft",
+    "preterite": "rief",
+    "participle": "gerufen",
+    "auxiliary": "haben",
+    "valency": [["acc"], []]
+  },
+  {
+    "id": "anrufen|verb",
+    "lemma": "anrufen",
+    "pos": "verb",
+    "present3": "ruft",
+    "preterite": "rief",
+    "participle": "angerufen",
+    "auxiliary": "haben",
+    "prefix": "an",
+    "valency": [["acc"], []]
+  },
+  {
+    "id": "gebären|verb",
+    "lemma": "gebären",
+    "pos": "verb",
+    "present3": "gebiert",
+    "preterite": "gebar",
+    "participle": "geboren",
+    "auxiliary": "haben",
+    "valency": [["acc"]]
+  },
+  {
+    "id": "schreiben|verb",
+    "lemma": "schreiben",
+    "pos": "verb",
+    "present3": "schreibt",
+    "preterite": "schrieb",
+    "participle": "geschrieben",
+    "auxiliary": "haben",
+    "valency": [["acc", "dat"], ["acc"], []]
+  },
+  {
+    "id": "kosten|verb",
+    "lemma": "kosten",
+    "pos": "verb",
+    "present3": "kostet",
+    "preterite": "kostete",
+    "participle": "gekostet",
+    "auxiliary": "haben",
+    "valency": [["acc"]]
+  },
+  {
+    "id": "bleiben|verb",
+    "lemma": "bleiben",
+    "pos": "verb",
+    "present3": "bleibt",
+    "preterite": "blieb",
+    "participle": "geblieben",
+    "auxiliary": "sein",
+    "valency": [[]]
+  },
+  {
+    "id": "sagen|verb",
+    "lemma": "sagen",
+    "pos": "verb",
+    "present3": "sagt",
+    "preterite": "sagte",
+    "participle": "gesagt",
+    "auxiliary": "haben",
+    "valency": [["acc"]]
+  },
+  {
+    "id": "kaufen|verb",
+    "lemma": "kaufen",
+    "pos": "verb",
+    "present3": "kauft",
+    "preterite": "kaufte",
+    "participle": "gekauft",
+    "auxiliary": "haben",
+    "valency": [["acc"]]
+  },
+  {
+    "id": "spielen|verb",
+    "lemma": "spielen",
+    "pos": "verb",
+    "present3": "spielt",
+    "preterite": "spielte",
+    "participle": "gespielt",
+    "auxiliary": "haben",
+    "valency": [[], ["acc"]]
+  },
+  {
+    "id": "schön|adjective",
+    "lemma": "schön",
+    "pos": "adjective",
+    "comparative": "schöner",
+    "superlative": "schönst"
+  },
+  {
+    "id": "toll|adjective",
+    "lemma": "toll",
+    "pos": "adjective",
+    "comparative": "toller",
+    "superlative": "tollst"
+  },
+  {
+    "id": "alt|adjective",
+    "lemma": "alt",
+    "pos": "adjective",
+    "comparative": "älter",
+    "superlative": "ältest"
+  },
+  {
+    "id": "gut|adjective",
+    "lemma": "gut",
+    "pos": "adjective",
+    "comparative": "besser",
+    "superlative": "best"
+  },
+  {
+    "id": "müde|adjective",
+    "lemma": "müde",
+    "pos": "adjective",
+    "comparative": "müder",
+    "superlative": "müdest"
+  }
+]

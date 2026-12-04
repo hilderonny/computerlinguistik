@@ -8,7 +8,7 @@ Jede Stufe ist lauffähig und mit Testsätzen abgesichert. Häkchen setzen, wenn
   - [x] 2.0 Hilfe mit Glossar und Grundlagen, Verweise aus den Begründungen
   - [x] 2a Formerzeugung
   - [x] 2b Grundwortschatz vollständig
-  - [ ] 2c Wörterbuch, unbekannte Wörter abfragen, Wörterbuch-Ansicht
+  - [x] 2c Wörterbuch, unbekannte Wörter abfragen, Wörterbuch-Ansicht
   - [ ] 2d Wortarten mit Lesarten und Punktwertung
   - [ ] 2e Satzart über Verbstellung
 - [ ] **3 Satzglieder** – Feldermodell, Kongruenz, Rektion, Valenz; farbige, beschriftete Darstellung

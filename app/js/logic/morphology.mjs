@@ -307,7 +307,13 @@ function listedForms(forms) {
 }
 
 // Einstieg: alle Formen eines Eintrags; unveränderliche Wortarten nur mit Grundform
+// extraForms: zusätzliche Formen wie bei forms (z. B. „Hunds“ neben „Hundes“)
 export function generateForms(entry) {
+  const extra = entry.extraForms ? listedForms(entry.extraForms) : [];
+  return [...baseForms(entry), ...extra];
+}
+
+function baseForms(entry) {
   if (entry.forms) return listedForms(entry.forms);
   if (entry.declension) return determinerForms(entry);
   if (entry.pos === 'noun') return nounForms(entry);

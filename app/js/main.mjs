@@ -3,9 +3,12 @@ import { openStorage, refreshAnalyses, requestPersistence } from './core/storage
 import { exportData, exportTestSentences, importData, parseImport } from './core/transfer.mjs';
 import { ANALYSIS_VERSION, analyzeText } from './logic/analyze.mjs';
 import { createLanguage } from './logic/language.mjs';
+import { entryId } from './logic/lexicon.mjs';
+import { EntryDialog } from './ui/entry-dialog.mjs';
+import { LexiconView } from './ui/lexicon-view.mjs';
 import { helpHref, renderMarkdown } from './ui/markdown.mjs';
 
-const { createApp } = Vue;
+const { createApp, markRaw } = Vue;
 const db = openStorage();
 
 function download(name, data) {
@@ -18,11 +21,12 @@ function download(name, data) {
 }
 
 const loadJson = (path) => fetch(path).then((r) => r.json());
+// Sprachdaten: Grundwortschatz + Satzregeln (fest) und eigene Einträge (IndexedDB)
+const data = { basics: { entries: [] }, rules: {} };
 let lang = createLanguage();
-let lexicon = [];
-const analyze = (text) => analyzeText(text, lang, lexicon);
+const analyze = (text) => analyzeText(text, lang);
 
-const STATUS_ICONS = { ok: '✅', error: '❌', unsupported: '⏸️' };
+const STATUS_ICONS = { ok: '✅', error: '❌', unknown: '❓', unsupported: '⏸️' };
 const WORD_TYPES = {
   word: 'Wort',
   number: 'Zahl',
@@ -30,7 +34,7 @@ const WORD_TYPES = {
   punctuation: 'Satzzeichen',
 };
 
-// Hilfe: Adresse #hilfe/<seite>/<abschnitt>, Seiten aus app/hilfe/<seite>.md
+// Hilfe: Adresse #hilfe/<seite>/<abschnitt>, Seiten aus app/hilfe/<seite>.md; Wörterbuch: #woerterbuch
 const helpPages = new Map();
 async function loadHelp(page) {
   if (!helpPages.has(page)) {
@@ -40,19 +44,25 @@ async function loadHelp(page) {
   return helpPages.get(page);
 }
 function parseHash() {
+  if (location.hash === '#woerterbuch') return { view: 'lexicon' };
   const m = /^#hilfe(?:\/([\w-]+))?(?:\/(.+))?$/.exec(location.hash);
-  return m ? { page: m[1] ?? 'index', anchor: m[2] ? decodeURIComponent(m[2]) : null } : null;
+  return m
+    ? { view: 'help', page: m[1] ?? 'index', anchor: m[2] ? decodeURIComponent(m[2]) : null }
+    : { view: 'chat' };
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
+const isFirstContent = (s, i) => s.words.findIndex((w) => w.type !== 'punctuation') === i;
 
 const App = {
+  components: { EntryDialog, LexiconView },
   template: /*html*/ `
     <header class="bar">
       <strong>Computerlinguistik</strong>
       <button type="button" @click="menu = !menu" :aria-expanded="menu">Menü</button>
     </header>
     <nav v-if="menu" class="menu">
+      <a class="button" href="#woerterbuch" @click="menu = false">Wörterbuch ({{ lexicon.length }})</a>
       <button type="button" @click="exportAll">Daten exportieren</button>
       <label class="button">Daten importieren
         <input type="file" accept=".json,application/json" @change="importAll" hidden />
@@ -61,7 +71,7 @@ const App = {
       <a class="button" href="#hilfe" @click="menu = false">Hilfe</a>
     </nav>
     <p v-if="message" class="message" role="status">{{ message }}</p>
-    <main v-if="help" class="help" data-test="help" ref="help">
+    <main v-if="view === 'help'" class="help" data-test="help" ref="help">
       <nav class="help-nav">
         <a href="#">← Zurück zum Chat</a>
         <a v-if="help.page !== 'index'" href="#hilfe">Übersicht</a>
@@ -70,7 +80,10 @@ const App = {
       <article v-if="help.html" class="help-page" v-html="help.html"></article>
       <p v-else class="hint">Hilfeseite „{{ help.page }}“ nicht gefunden.</p>
     </main>
-    <main v-show="!help" class="chat" data-test="chat" ref="chat">
+    <main v-if="view === 'lexicon'" class="help">
+      <lexicon-view :entries="lexicon" :classes="classes" @edit="openEdit" @remove="removeEntry" @create="openCreate" />
+    </main>
+    <main v-show="view === 'chat'" class="chat" data-test="chat" ref="chat">
       <p v-if="!messages.length" class="hint">Sätze eingeben – Aussagen, Fragen, Ausrufe oder Aufforderungen.</p>
       <article v-for="m in messages" :key="m.id" class="msg">
         <p class="text">{{ m.text }}</p>
@@ -80,6 +93,13 @@ const App = {
             <p class="status" :class="'status-' + s.status.value" data-test="status">
               <span aria-hidden="true">{{ icons[s.status.value] }}</span> {{ s.status.label }}
               <a class="help-link" :href="href(s.status.help)">mehr</a>
+            </p>
+            <p v-if="s.words.some((w) => w.known === false)" class="unknown-words">
+              Eintragen:
+              <template v-for="(w, wi) in s.words">
+                <button v-if="w.known === false" type="button" class="unknown" data-test="unknown"
+                  @click="openUnknown(w.text, isFirstContent(s, wi))">{{ w.text }}</button>
+              </template>
             </p>
             <ul v-if="s.status.reasons.length" class="reasons">
               <li v-for="r in s.status.reasons">{{ r.text }} <a v-if="r.help" class="help-link" :href="href(r.help)">mehr</a></li>
@@ -95,9 +115,9 @@ const App = {
               <summary>Wörter ({{ s.words.length }})</summary>
               <p class="note"><a class="help-link" :href="href('satzgrenzen#zerlegung-in-wörter')">Wie Sätze in Wörter zerlegt werden</a></p>
               <ul class="word-list">
-                <li v-for="w in s.words" :class="'word word-' + w.type">
+                <li v-for="w in s.words" :class="['word', 'word-' + w.type, { 'word-unknown': w.known === false }]">
                   <span class="word-text">{{ w.text }}</span>
-                  <span class="word-type">{{ wordTypes[w.type] }}</span>
+                  <span class="word-type">{{ w.known === false ? 'unbekannt' : wordTypes[w.type] }}</span>
                 </li>
               </ul>
             </details>
@@ -110,18 +130,24 @@ const App = {
         </label>
       </article>
     </main>
-    <form v-show="!help" class="input" @submit.prevent="send">
+    <form v-show="view === 'chat'" class="input" @submit.prevent="send">
       <textarea v-model="draft" rows="2" aria-label="Text eingeben" placeholder="Text eingeben …"
         @keydown.enter.exact.prevent="send"></textarea>
       <button type="submit" :disabled="!draft.trim()">Senden</button>
-    </form>`,
+    </form>
+    <entry-dialog v-if="dialog" :key="dialog.key" :word="dialog.word" :sentence-start="dialog.sentenceStart"
+      :entry="dialog.entry" :lang="dialog.lang" :classes="classes" @save="saveEntry" @cancel="dialog = null" />`,
   data() {
     return {
       messages: [],
+      lexicon: [],
+      classes: [],
       draft: '',
       menu: false,
       message: '',
+      view: 'chat',
       help: null,
+      dialog: null,
       icons: STATUS_ICONS,
       wordTypes: WORD_TYPES,
     };
@@ -135,24 +161,29 @@ const App = {
     window.addEventListener('hashchange', () => this.route());
     this.route();
     requestPersistence();
-    const [basics, rules] = await Promise.all([
+    const [basics, rules, classes] = await Promise.all([
       loadJson('data/grundwortschatz.json'),
       loadJson('data/satzregeln.json'),
+      loadJson('data/bedeutungsklassen.json'),
     ]);
-    lang = createLanguage({ basics, rules });
-    lexicon = await db.lexicon.toArray();
+    Object.assign(data, { basics, rules });
+    this.classes = classes.classes;
+    await this.reloadLexicon();
     await refreshAnalyses(db, analyze, ANALYSIS_VERSION);
     await this.load();
   },
   methods: {
     href: helpHref,
+    isFirstContent,
     async route() {
       const target = parseHash();
-      if (!target) {
+      if (target.view !== 'help') {
+        this.view = target.view;
         this.help = null;
         return;
       }
       this.help = { ...target, html: await loadHelp(target.page) };
+      this.view = 'help';
       await this.$nextTick();
       const el = target.anchor && document.getElementById(target.anchor);
       if (el) el.scrollIntoView();
@@ -161,6 +192,16 @@ const App = {
     async load() {
       this.messages = await db.messages.orderBy('id').toArray();
       this.$nextTick(() => this.$refs.chat?.scrollTo(0, this.$refs.chat.scrollHeight));
+    },
+    // Eigene Einträge neu laden und die Sprache damit neu aufbauen
+    async reloadLexicon() {
+      this.lexicon = await db.lexicon.toArray();
+      lang = createLanguage({ ...data, entries: this.lexicon });
+    },
+    async afterLexiconChange() {
+      await this.reloadLexicon();
+      await refreshAnalyses(db, analyze, ANALYSIS_VERSION, { all: true });
+      await this.load();
     },
     async send() {
       const text = this.draft.trim();
@@ -173,6 +214,38 @@ const App = {
       });
       this.draft = '';
       await this.load();
+    },
+    openUnknown(word, sentenceStart) {
+      this.dialog = { key: Date.now(), word, sentenceStart, entry: null, lang: markRaw(lang) };
+    },
+    openEdit(entry) {
+      this.dialog = { key: Date.now(), word: '', entry: { ...entry }, lang: markRaw(lang) };
+    },
+    openCreate() {
+      this.dialog = { key: Date.now(), word: '', entry: null, lang: markRaw(lang) };
+    },
+    async saveEntry(entry) {
+      const plain = JSON.parse(JSON.stringify(entry));
+      const ids = this.lexicon.map((e) => e.id);
+      const old = plain.id && this.lexicon.find((e) => e.id === plain.id);
+      // Grundform oder Wortart geändert: neue Kennung, alter Eintrag entfällt
+      if (old && (old.lemma !== plain.lemma || old.pos !== plain.pos)) {
+        await db.lexicon.delete(old.id);
+        plain.id = entryId(
+          plain,
+          ids.filter((i) => i !== old.id),
+        );
+      } else if (!plain.id) plain.id = entryId(plain, ids);
+      await db.lexicon.put(plain);
+      this.dialog = null;
+      this.message = `„${plain.lemma}“ im Wörterbuch gespeichert.`;
+      await this.afterLexiconChange();
+    },
+    async removeEntry(entry) {
+      if (!confirm(`„${entry.lemma}“ aus dem Wörterbuch löschen?`)) return;
+      await db.lexicon.delete(entry.id);
+      this.message = `„${entry.lemma}“ gelöscht.`;
+      await this.afterLexiconChange();
     },
     async toggleCandidate(m) {
       await db.messages.update(m.id, { testCandidate: !m.testCandidate });
@@ -187,19 +260,17 @@ const App = {
       e.target.value = '';
       if (!file) return;
       try {
-        const data = parseImport(await file.text());
+        const parsed = parseImport(await file.text());
         if (!confirm('Alle vorhandenen Daten werden durch die Datei ersetzt. Fortfahren?')) return;
-        await importData(db, data);
-        lexicon = await db.lexicon.toArray();
-        await refreshAnalyses(db, analyze, ANALYSIS_VERSION);
-        await this.load();
+        await importData(db, parsed);
+        await this.afterLexiconChange();
         this.message = 'Daten importiert.';
       } catch (err) {
         this.message = err.message;
       }
     },
     exportTests() {
-      download(`testsaetze-${today()}.json`, exportTestSentences(this.messages));
+      download(`testsaetze-${today()}.json`, exportTestSentences(this.messages, this.lexicon));
       this.message =
         'Testsätze exportiert. Datei an Claude geben, um sie in test/korpus/ aufzunehmen.';
     },

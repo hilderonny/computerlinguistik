@@ -50,14 +50,25 @@ export async function importData(db, data) {
 }
 
 // Vorgemerkte Nachrichten für die Testsammlung im Repository (test/korpus/):
-// je Nachricht der Text und die Kurzform jedes Satzes (siehe summarizeSentence)
-export function exportTestSentences(messages) {
-  return messages
-    .filter((m) => m.testCandidate)
-    .map((m) => ({
+// je Nachricht der Text und die Kurzform jedes Satzes (siehe summarizeSentence), dazu die eigenen
+// Wörterbucheinträge, die diese Sätze brauchen (→ test/korpus/woerterbuch.json)
+export const TEST_FORMAT = 'computerlinguistik-testsaetze';
+
+export function exportTestSentences(messages, lexicon = []) {
+  const picked = messages.filter((m) => m.testCandidate);
+  const used = new Set(
+    picked.flatMap((m) =>
+      (m.analysis?.sentences ?? []).flatMap((s) => (s.words ?? []).flatMap((w) => w.lemmas ?? [])),
+    ),
+  );
+  return {
+    format: TEST_FORMAT,
+    sentences: picked.map((m) => ({
       text: m.text,
       expected: (m.analysis?.sentences ?? []).map((s) =>
         s.status ? summarizeSentence(s) : { text: s.text },
       ),
-    }));
+    })),
+    lexicon: lexicon.filter((e) => used.has(`${e.lemma}|${e.pos}`)),
+  };
 }

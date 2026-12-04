@@ -5,7 +5,7 @@ import { generateForms } from './morphology.mjs';
 const lower = (s) => s.toLocaleLowerCase('de');
 
 // Alle Lesarten eines Eintrags: { form, lemma, pos, type, weight, features, entry }
-export function readingsOf(entry) {
+export function readingsOf(entry, source = 'basics') {
   return generateForms(entry).map(({ form, features }) => ({
     form,
     lemma: entry.lemma,
@@ -14,14 +14,17 @@ export function readingsOf(entry) {
     weight: entry.weight ?? 1,
     features,
     entry,
+    source,
   }));
 }
 
-export function createLanguage({ basics = { entries: [] }, rules = {} } = {}) {
+// basics: Grundwortschatz; entries: eigene Wörterbucheinträge (source „user“)
+export function createLanguage({ basics = { entries: [] }, rules = {}, entries = [] } = {}) {
   // Form (klein geschrieben) → Lesarten
   const index = new Map();
-  for (const entry of basics.entries)
-    for (const r of readingsOf(entry)) {
+  const all = [...basics.entries.map((e) => [e, 'basics']), ...entries.map((e) => [e, 'user'])];
+  for (const [entry, source] of all)
+    for (const r of readingsOf(entry, source)) {
       const key = lower(r.form);
       if (!index.has(key)) index.set(key, []);
       index.get(key).push(r);
@@ -29,6 +32,7 @@ export function createLanguage({ basics = { entries: [] }, rules = {} } = {}) {
   const lookup = (word) => index.get(lower(word)) ?? [];
   return {
     lookup,
+    entries,
     is: (pos, word) => lookup(word).some((r) => r.pos === pos),
     abbreviations: [...(rules.abbreviations ?? [])].sort((a, b) => b.length - a.length),
     months: new Set(rules.months ?? []),

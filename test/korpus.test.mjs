@@ -9,7 +9,10 @@ import { analyzeText, summarizeSentence } from '../app/js/logic/analyze.mjs';
 import { lang } from './language.mjs';
 
 const dir = new URL('./korpus/', import.meta.url);
-for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
+// woerterbuch.json: Test-Wortliste (siehe test/language.mjs), keine Testsätze
+for (const file of readdirSync(dir).filter(
+  (f) => f.endsWith('.json') && f !== 'woerterbuch.json',
+)) {
   const cases = JSON.parse(readFileSync(new URL(file, dir)));
   for (const c of cases) {
     test(`${file}: ${c.text}`, () => {
@@ -21,6 +24,20 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
     });
   }
 }
+
+test('Testsätze kommen ohne unbekannte Wörter aus (sonst test/korpus/woerterbuch.json ergänzen)', () => {
+  for (const file of readdirSync(dir).filter(
+    (f) => f.endsWith('.json') && f !== 'woerterbuch.json',
+  ))
+    for (const c of JSON.parse(readFileSync(new URL(file, dir)))) {
+      if (c.unknown) continue; // Satz prüft gerade unbekannte Wörter
+      const unknown = analyzeText(c.text, lang)
+        .sentences.flatMap((s) => s.words)
+        .filter((w) => w.known === false)
+        .map((w) => w.text);
+      assert.deepEqual(unknown, [], c.text);
+    }
+});
 
 test('Analyse ist rein und liefert je Satz ein Ergebnis', () => {
   assert.deepEqual(analyzeText('   ', lang).sentences, []);

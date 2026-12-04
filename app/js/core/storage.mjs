@@ -21,8 +21,9 @@ export function openStorage(name = DB_NAME, deps) {
 
 // Gespeicherte Analysen sind Zwischenstände: bei anderer Version neu berechnen.
 // Text und Markierungen bleiben unverändert. Liefert die Anzahl neu berechneter Nachrichten.
-export async function refreshAnalyses(db, analyze, version) {
-  const stale = (await db.messages.toArray()).filter((m) => m.analysis?.version !== version);
+// all: alle neu berechnen (z. B. nach Änderung am Wörterbuch)
+export async function refreshAnalyses(db, analyze, version, { all = false } = {}) {
+  const stale = (await db.messages.toArray()).filter((m) => all || m.analysis?.version !== version);
   for (const m of stale) await db.messages.update(m.id, { analysis: analyze(m.text) });
   return stale.length;
 }
