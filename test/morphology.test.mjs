@@ -2,7 +2,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  featureKey,
   generateForms,
   suggestAdjective,
   suggestWeakVerb,
@@ -305,12 +304,8 @@ test('Verben: trennbare Verben in Haupt- und Nebensatzstellung', () => {
   assert.deepEqual(find(anrufen, { mood: 'imperative', number: 'sg' }), ['ruf', 'rufe']);
 });
 
-test('Verben: unregelmäßige Formen über overrides (Schlüssel = featureKey)', () => {
-  const key = (person) =>
-    featureKey({ kind: 'finite', tense: 'present', mood: 'indicative', person, number: 'sg' });
-  const wissen = verb('wissen', 'weiß', 'wusste', 'gewusst', {
-    overrides: { [key(1)]: 'weiß', [key(2)]: 'weißt' },
-  });
+test('Verben: Präteritopräsentien und unregelmäßige Formen über overrides', () => {
+  const wissen = verb('wissen', 'weiß', 'wusste', 'gewusst');
   assert.deepEqual(conj(wissen, { tense: 'present', ...IND }), [
     'weiß',
     'weißt',
@@ -319,6 +314,49 @@ test('Verben: unregelmäßige Formen über overrides (Schlüssel = featureKey)',
     'wisst',
     'wissen',
   ]);
+  assert.equal(conj(wissen, { mood: 'subjunctive2' })[0], 'wüsste');
+  const koennen = verb('können', 'kann', 'konnte', 'gekonnt', { imperative: false });
+  assert.deepEqual(conj(koennen, { tense: 'present', ...IND }), [
+    'kann',
+    'kannst',
+    'kann',
+    'können',
+    'könnt',
+    'können',
+  ]);
+  assert.equal(conj(koennen, { mood: 'subjunctive1' })[0], 'könne');
+  assert.equal(conj(koennen, { mood: 'subjunctive2' })[0], 'könnte');
+  assert.deepEqual(find(koennen, { mood: 'imperative' }), []);
+  const geben = verb('geben', 'gibt', 'gab', 'gegeben', { overrides: { 'imp sg': 'gib!' } });
+  assert.deepEqual(find(geben, { mood: 'imperative', number: 'sg' }), ['gib!']);
+});
+
+test('Begleiter nach ein- und dieser-Muster', () => {
+  const forms = (e, c) => ['m', 'f', 'n'].map((g) => find(e, { case: c, gender: g })[0]);
+  const euer = { pos: 'possessive', lemma: 'euer', declension: 'ein', stem: 'eur' };
+  assert.deepEqual(forms(euer, 'nom'), ['euer', 'eure', 'euer']);
+  assert.deepEqual(forms(euer, 'dat'), ['eurem', 'eurer', 'eurem']);
+  const ein = { pos: 'article', lemma: 'ein', declension: 'ein', plural: false };
+  assert.deepEqual(find(ein, { number: 'pl' }), []);
+  const dieser = { pos: 'demonstrative', lemma: 'dieser', declension: 'dieser' };
+  assert.deepEqual(forms(dieser, 'acc'), ['diesen', 'diese', 'dieses']);
+});
+
+test('Ausgeschriebene Formen in Kurzschreibweise', () => {
+  const der = {
+    pos: 'article',
+    lemma: 'der',
+    forms: { der: ['nom m sg', 'gen f sg'], das: ['nom n sg'] },
+  };
+  assert.deepEqual(generateForms(der), [
+    { form: 'der', features: { case: 'nom', gender: 'm', number: 'sg' } },
+    { form: 'der', features: { case: 'gen', gender: 'f', number: 'sg' } },
+    { form: 'das', features: { case: 'nom', gender: 'n', number: 'sg' } },
+  ]);
+  assert.throws(
+    () => generateForms({ lemma: 'x', forms: { x: ['nominativ'] } }),
+    /Unbekanntes Merkmal/,
+  );
 });
 
 test('Adjektive: Deklination, Steigerung, Sonderfälle', () => {

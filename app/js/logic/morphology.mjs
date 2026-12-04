@@ -1,7 +1,10 @@
 // Stufe 2a: Formerzeugung (Flexion). Aus einem Wörterbucheintrag (Lemma + wenige Angaben) entstehen
 // alle Wortformen mit Merkmalen: generateForms(entry) → [{ form, features }].
 // Eintragsfelder: siehe docs/konzept/02-woerterbuch.md. Unregelmäßiges über entry.overrides
-// ({ Merkmalsschlüssel: Form }, Schlüssel wie featureKey()).
+// ({ Merkmale: Form }, Merkmale in Kurzschreibweise wie „pres ind 1 sg“, siehe features.mjs).
+import { featureKey, parseFeatures } from './features.mjs';
+
+export { featureKey };
 
 const CASES = ['nom', 'gen', 'dat', 'acc'];
 const PERSONS = [
@@ -12,14 +15,6 @@ const PERSONS = [
   [2, 'pl'],
   [3, 'pl'],
 ];
-
-// Eindeutiger Schlüssel eines Merkmalssatzes, z. B. „present.indicative.2.sg“
-export function featureKey(f) {
-  return Object.keys(f)
-    .sort()
-    .map((k) => `${k}=${f[k]}`)
-    .join(',');
-}
 
 // Umlaut im letzten Vokal: gab → gäb, fuhr → führ, kauf → käuf; ie/ei/i/e bleiben
 export function umlaut(s) {
@@ -98,10 +93,12 @@ export function verbForms(entry) {
 
   // Präsens
   const eMode = !elEr && present3 === stem + 'et';
+  // Präteritopräsentien (kann, muss, weiß): 3. Person ohne -t, 1. Person gleich
+  const bare = !present3.endsWith('t');
   let s2 = eMode ? stem : present3.slice(0, -1);
-  if (!eMode && /t$/.test(stem)) s2 = present3; // hält, gilt, rät, tritt
+  if (bare || (!eMode && /t$/.test(stem))) s2 = present3; // hält, gilt, rät, tritt
   const sibilant = (s) => /(s|ß|z|x)$/.test(s);
-  const ich = elEr && stem.endsWith('el') ? stem.slice(0, -2) + 'le' : stem + 'e';
+  const ich = bare ? present3 : elEr && stem.endsWith('el') ? stem.slice(0, -2) + 'le' : stem + 'e';
   const du = eMode ? stem + 'est' : s2 + (sibilant(s2) ? 't' : 'st');
   const ihr = stem + (needsE(stem) && !elEr ? 'et' : 't');
   const present = [ich, du, present3, inf, ihr, inf];
@@ -122,7 +119,8 @@ export function verbForms(entry) {
   // Konjunktiv I und II
   const k1du = elEr ? stem + 'st' : stem + 'est';
   const k1ihr = elEr ? stem + 't' : stem + 'et';
-  const k1 = [ich, k1du, ich, inf, k1ihr, inf];
+  const k1i = elEr && stem.endsWith('el') ? stem.slice(0, -2) + 'le' : stem + 'e';
+  const k1 = [k1i, k1du, k1i, inf, k1ihr, inf];
   let k2;
   const regularWeak = weakPret && (preterite === stem + 'te' || preterite === stem + 'ete');
   if (entry.subjunctive2) k2 = eEndings(entry.subjunctive2.replace(/e$/, ''));
@@ -146,9 +144,11 @@ export function verbForms(entry) {
       : needsE(stem) && weakPret
         ? [stem + 'e']
         : [stem, stem + 'e'];
-  for (const f of impSg) add(f, { mood: 'imperative', number: 'sg' });
-  add(ihr, { mood: 'imperative', number: 'pl' });
-  add(inf, { mood: 'imperative', polite: true });
+  if (entry.imperative !== false) {
+    for (const f of impSg) add(f, { mood: 'imperative', number: 'sg' });
+    add(ihr, { mood: 'imperative', number: 'pl' });
+    add(inf, { mood: 'imperative', polite: true });
+  }
 
   const out = [];
   for (const { form, features } of finite) {
@@ -252,16 +252,64 @@ export function adjectiveForms(entry) {
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k]).map((k) => [k, o[k]]));
 
 function applyOverrides(forms, entry) {
-  const o = entry.overrides;
-  if (!o) return forms;
+  if (!entry.overrides) return forms;
+  const o = Object.fromEntries(
+    Object.entries(entry.overrides).map(([k, v]) => [featureKey(parseFeatures(k)), v]),
+  );
   return forms.map((x) => {
     const k = featureKey(x.features);
     return k in o ? { form: o[k], features: x.features } : x;
   });
 }
 
+// ---------------------------------------------------------------- Begleiter (Artikelwörter)
+
+// Endungen [m, f, n, pl] je Kasus: „ein“-Muster (ein, kein, mein …), „dieser“-Muster (dieser, jeder …)
+const DET_ENDINGS = {
+  ein: {
+    nom: ['', 'e', '', 'e'],
+    gen: ['es', 'er', 'es', 'er'],
+    dat: ['em', 'er', 'em', 'en'],
+    acc: ['en', 'e', '', 'e'],
+  },
+  dieser: {
+    nom: ['er', 'e', 'es', 'e'],
+    gen: ['es', 'er', 'es', 'er'],
+    dat: ['em', 'er', 'em', 'en'],
+    acc: ['en', 'e', 'es', 'e'],
+  },
+};
+
+// entry: { lemma, declension: ein|dieser, stem? (eur- bei euer), base? (Form ohne Endung), plural?: false }
+export function determinerForms(entry) {
+  const table = DET_ENDINGS[entry.declension];
+  const stem =
+    entry.stem ?? (entry.declension === 'dieser' ? entry.lemma.replace(/er$/, '') : entry.lemma);
+  const base = entry.base ?? entry.lemma;
+  const out = [];
+  for (const c of CASES)
+    SLOTS.forEach(([gender, number], i) => {
+      if (number === 'pl' && entry.plural === false) return;
+      const ending = table[c][i];
+      out.push({
+        form: ending ? stem + ending : base,
+        features: { case: c, ...(gender ? { gender } : {}), number },
+      });
+    });
+  return out;
+}
+
+// Ausgeschriebene Formen: { Form: [Merkmale, …] } → [{ form, features }]
+function listedForms(forms) {
+  return Object.entries(forms).flatMap(([form, list]) =>
+    (list.length ? list : ['']).map((f) => ({ form, features: parseFeatures(f) })),
+  );
+}
+
 // Einstieg: alle Formen eines Eintrags; unveränderliche Wortarten nur mit Grundform
 export function generateForms(entry) {
+  if (entry.forms) return listedForms(entry.forms);
+  if (entry.declension) return determinerForms(entry);
   if (entry.pos === 'noun') return nounForms(entry);
   if (entry.pos === 'verb') return verbForms(entry);
   if (entry.pos === 'adjective') return adjectiveForms(entry);

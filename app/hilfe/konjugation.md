@@ -80,4 +80,8 @@ Eine betonte Vorsilbe wird im Hauptsatz abgetrennt und steht am Ende (rechte Kla
 ## Hilfs- und Modalverben
 
 - **Hilfsverben** *sein, haben, werden* bilden zusammengesetzte Zeiten und das Passiv; sie sind stark unregelmäßig (*bin, bist, ist, sind, seid*).
-- **Modalverben** *können, dürfen, müssen, sollen, wollen, mögen* verbinden sich mit einem Infinitiv; 1. und 3. Person Singular sind gleich und endungslos (*ich kann, er kann*).
+- **Modalverben** *können, dürfen, müssen, sollen, wollen, mögen* verbinden sich mit einem Infinitiv; 1. und 3. Person Singular sind gleich und endungslos (*ich kann, er kann*). Sie haben keinen Imperativ.
+
+### Präteritopräsentien
+
+Modalverben und *wissen* bilden das Präsens wie andere Verben das Präteritum: 1. und 3. Person Singular ohne Endung und gleich (*ich weiß, er weiß; ich muss, er muss*). Die App erkennt sie an der 3. Person ohne *-t*.

@@ -7,7 +7,7 @@ Jede Stufe ist lauffähig und mit Testsätzen abgesichert. Häkchen setzen, wenn
 - [ ] **2 Wörterbuch und Wortarten** – Grundwortschatz (geschlossene Wortarten), Formerzeugung (Konjugation/Deklination), Lemmatisierung mit Vorschlägen, Eintragsdialog mit Formvorschau, Wortarten mit Lesarten und Punktwertung, Satzart über Verbstellung verfeinern, Wörterbuch ansehen/bearbeiten ([Plan](konzept/07-stufe-2.md))
   - [x] 2.0 Hilfe mit Glossar und Grundlagen, Verweise aus den Begründungen
   - [x] 2a Formerzeugung
-  - [ ] 2b Grundwortschatz vollständig
+  - [x] 2b Grundwortschatz vollständig
   - [ ] 2c Wörterbuch, unbekannte Wörter abfragen, Wörterbuch-Ansicht
   - [ ] 2d Wortarten mit Lesarten und Punktwertung
   - [ ] 2e Satzart über Verbstellung

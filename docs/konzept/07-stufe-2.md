@@ -19,6 +19,7 @@ Artikel, Pronomen (Personal-, Possessiv-, Reflexiv-, Demonstrativ-, Indefinit-),
 ## 2c Wörterbuch und unbekannte Wörter (`lexicon.mjs`)
 - Formtabelle „Form → Lesarten“ aus Grundwortschatz und eigenen Einträgen.
 - **Unbekanntes Wort:** Die Analyse des Satzes hält an (Status „unbekannte Wörter“) und der Nutzer wird gefragt. Er gibt an, **was für ein Wort es ist und in welcher Form es vorliegt** (z. B. „Brunnens“ = Nomen *Brunnen*, Genitiv Singular). Vorschläge aus der Lemmatisierung sind vorausgefüllt. Mit der Formvorschau wird geprüft, ob die erzeugten Formen die eingegebene enthalten. Danach wird das Wort ins Wörterbuch übernommen und alle Nachrichten neu analysiert. Nichts wird geraten.
+- **Vorschläge im Dialog** (vom Nutzer abgestimmt): schwache Verben bekommen ihre Stammformen vorgeschlagen (*arbeitet, arbeitete, gearbeitet*; *studiert*; *eingekauft*), Adjektive die Steigerung (*dunkler, teurer*); Umlaut und unregelmäßige Formen trägt der Nutzer ein (`suggestWeakVerb`, `suggestAdjective` in `morphology.mjs`).
 - Wörterbuch-Ansicht: suchen, bearbeiten, löschen.
 - Testsatz-Export nimmt benötigte eigene Einträge mit (`test/korpus/woerterbuch.json`).
 

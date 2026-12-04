@@ -80,4 +80,8 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Satzklammer | sentence bracket | finites Verb und weitere Verbteile umschließen das Mittelfeld → [mehr](satzbau.md#feldermodell) |
 | Punktwert, Grundwert | score, prior | Bewertung einer Lesart → [mehr](lesarten.md#punktwert) |
 | Status | status | in Ordnung, Fehler, nicht verarbeitbar → [mehr](status.md) |
+| Grundwortschatz | closed-class lexicon | mitgelieferte Wörter der geschlossenen Wortarten, dazu Hilfs- und Modalverben → [mehr](wortarten.md#offene-und-geschlossene-wortarten) |
+| Grundwert | prior weight | Ausgangspunkte einer Lesart nach ihrer Häufigkeit → [mehr](lesarten.md#grundwert) |
+| Verschmelzung | contraction | Präposition + Artikel in einem Wort (*im* = *in dem*) → [mehr](wortarten.md#präposition) |
+| Präteritopräsens | preterite-present verb | Verb mit endungsloser 1./3. Person Präsens (*kann, weiß*) → [mehr](konjugation.md#präteritopräsentien) |
 | Korpus | corpus | Sammlung von Texten; hier: die Testsätze |
