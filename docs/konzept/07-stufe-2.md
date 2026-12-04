@@ -45,5 +45,11 @@ Wie [03](03-mehrdeutigkeit.md): harte Regeln schließen aus, weiche Regeln und G
 ## 2e Satzart über Verbstellung
 V1 → Entscheidungsfrage/Aufforderung, V2 → Aussage/W-Frage, Verbletzt → nicht verarbeitbar; Kurzäußerung = kein finites Verb; Satzreihe ohne Komma, Widerspruch Zeichen/Bau, Vergewisserungsfrage („Du kommst?“).
 
+### Umsetzung 2e
+- `mood.mjs`: Mit Wortarten bestimmt `verbPosition` die Stellung des ersten finiten Verbs (V1 – auch nach Anrede mit Komma –, V2 über die Regel „verb_second“, VL, sonst „other“). Satzart aus Satzzeichen × Verbstellung × Imperativ (Tabelle in `app/hilfe/satzarten.md`); neue Satzart **Vergewisserungsfrage** (V2 + „?“). Kurzäußerung = kein finites Verb. Ohne Wortarten (unbekannte Wörter) gilt Stufe 1.
+- Widersprüche als `problems`: V1 ohne Imperativ + Punkt → Fehler; Subjunktion vorn + Verb am Ende → nicht verarbeitbar (Nebensatz ohne Hauptsatz); zwei finite Verben, nach *und/oder* eigenes Subjekt, kein Komma → nicht verarbeitbar (Satzreihe).
+- `checks.mjs`: Komma + der/die/das ohne mögliches finites Verb bis zum nächsten Komma → Apposition (Hinweis statt „nicht verarbeitbar“); Komma + Konjunktion ohne mögliches Verb → keine Satzreihe.
+- Bewusst geänderte Testsätze: „Gib mir den Eimer!“, „Peter, komm her!“, „Komm doch mal her!“ → Aufforderungssatz; „Das ist toll!“, „Die Katze schläft!“ → Ausrufesatz; „Morgen vielleicht.“ → Kurzäußerung. `ANALYSIS_VERSION` 5.
+
 ## Später
 Gelernte Häufigkeit (Bestätigen/Korrigieren von Lesarten) erst, wenn die Regeln aus 2d stabil sind.

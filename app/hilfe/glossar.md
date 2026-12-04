@@ -93,7 +93,9 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | trennbares Verb | separable verb | Vorsilbe wandert ans Satzende („Er ruft mich **an**“) → [mehr](konjugation.md#trennbare-verben) |
 | unveränderliches Adjektiv | indeclinable adjective | Adjektiv ohne Endungen (*lila, rosa*) → [mehr](wortarten.md#unveränderliche-adjektive) |
 | Valenz | valency | Anzahl und Art der Ergänzungen, die ein Verb verlangt → [mehr](kongruenz.md#valenz) |
+| Verberststellung, Verbletztstellung | verb-first, verb-final (V1, VL) | finites Verb am Satzanfang (Entscheidungsfrage, Aufforderung) / am Ende (Nebensatz) → [mehr](satzbau.md#verbstellung) |
 | Verbzweitstellung | verb-second (V2) | finites Verb an zweiter Stelle im Aussagesatz → [mehr](satzbau.md#verbstellung) |
+| Vergewisserungsfrage | echo question | Aussagesatz mit Fragezeichen (*Du kommst?*) → [mehr](satzarten.md#vergewisserungsfrage) |
 | Verschmelzung | contraction | Präposition + Artikel in einem Wort (*im* = *in dem*) → [mehr](wortarten.md#präposition) |
 | Wort | token | im Projekt jede Einheit der Zerlegung: Wort, Zahl, Abkürzung oder Satzzeichen (statt „Token“) |
 | Wortart | part of speech (POS) | Nomen, Verb, Adjektiv, Artikel, Pronomen, Präposition … → [mehr](wortarten.md) |

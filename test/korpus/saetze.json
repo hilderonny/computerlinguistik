@@ -122,7 +122,7 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "imperative_or_exclamative",
+        "mood": "imperative",
         "tags": ["geben:verb", "ich:personal_pronoun", "der:article", "Eimer:noun"]
       }
     ]
@@ -132,7 +132,7 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "imperative_or_exclamative",
+        "mood": "exclamative",
         "tags": ["der:demonstrative", "sein:verb", "toll:adjective"]
       }
     ]
@@ -179,7 +179,7 @@
       {
         "text": "Die Katze schläft!",
         "status": "ok",
-        "mood": "imperative_or_exclamative",
+        "mood": "exclamative",
         "tags": ["der:article", "Katze:noun", "schlafen:verb"]
       },
       {
@@ -316,7 +316,7 @@
       {
         "text": "Morgen vielleicht.",
         "status": "ok",
-        "mood": "declarative",
+        "mood": "short_utterance",
         "tags": ["morgen:adverb", "vielleicht:adverb"]
       }
     ]
@@ -608,7 +608,7 @@
       {
         "text": "„Komm her!“, ruft er.",
         "status": "unsupported",
-        "mood": "declarative",
+        "mood": "imperative",
         "tags": ["kommen:verb", "her:adverb", "rufen:verb", "er:personal_pronoun"]
       }
     ]
@@ -652,7 +652,7 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "imperative_or_exclamative",
+        "mood": "imperative",
         "tags": ["Peter:noun", "kommen:verb", "her:adverb"]
       }
     ]
@@ -777,7 +777,7 @@
       {
         "text": "Komm doch mal her!",
         "status": "ok",
-        "mood": "imperative_or_exclamative",
+        "mood": "imperative",
         "tags": ["kommen:verb", "doch:particle", "mal:particle", "her:adverb"]
       }
     ]
@@ -941,6 +941,97 @@
         "status": "ok",
         "mood": "declarative",
         "tags": ["der:demonstrative", "sein:verb", "mein:possessive", "Buch:noun"]
+      }
+    ]
+  },
+  {
+    "text": "Du kommst?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "echo_question"
+      }
+    ]
+  },
+  {
+    "text": "Kommst du.",
+    "expected": [
+      {
+        "status": "error",
+        "mood": "yn_question"
+      }
+    ]
+  },
+  {
+    "text": "Komm her.",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "imperative"
+      }
+    ]
+  },
+  {
+    "text": "Spielen Sie!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "imperative"
+      }
+    ]
+  },
+  {
+    "text": "Weil er müde ist.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Ich komme und er bleibt.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Er kommt und geht.",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Peter, der Mann, kommt.",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["Peter:noun", "der:article", "Mann:noun", "kommen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Er ist alt, aber gut.",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Mit wem?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "short_utterance"
       }
     ]
   }

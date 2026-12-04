@@ -1,5 +1,5 @@
 // Analyse-Ablauf (rein, ohne DOM/Vue): Text → Sätze → Wörter → Nachschlagen → Status → Satzart …
-// Jede Stufe ergänzt das Ergebnis. Stand: Stufe 2d (docs/fahrplan.md).
+// Jede Stufe ergänzt das Ergebnis. Stand: Stufe 2e (docs/fahrplan.md).
 import { STATUS, checkSentence } from './checks.mjs';
 import { lookupWord } from './lexicon.mjs';
 import { determineMood } from './mood.mjs';
@@ -8,7 +8,7 @@ import { reason } from './reason.mjs';
 import { segment } from './sentences.mjs';
 
 // Erhöhen, sobald sich Ergebnisse ändern: gespeicherte Analysen werden dann neu berechnet.
-export const ANALYSIS_VERSION = 4;
+export const ANALYSIS_VERSION = 5;
 
 // Wörter nachschlagen: known (im Wörterbuch?) und lemmas („lemma|wortart“ aller Lesarten)
 function lookUp(words, lang) {
@@ -50,7 +50,17 @@ export function analyzeText(text, lang) {
             };
         } else if (res?.notes) notes = [...notes, ...res.notes];
       }
-      return { text, words, status, mood: determineMood(words, lang), tagging, notes };
+      // Satzart über die Verbstellung; Widersprüche verschärfen den Status
+      const { mood, problems } = determineMood(words, lang);
+      for (const p of problems) {
+        const rank = { ok: 0, uncertain: 1, unsupported: 2, unknown: 3, error: 4 };
+        const reasons = status.value === 'ok' || status.value === 'uncertain' ? [] : status.reasons;
+        if (rank[p.severity] > rank[status.value])
+          status = { value: p.severity, ...STATUS[p.severity], reasons: [...reasons, p.reason] };
+        else if (p.severity === status.value)
+          status = { ...status, reasons: [...status.reasons, p.reason] };
+      }
+      return { text, words, status, mood, tagging, notes };
     }),
   };
 }

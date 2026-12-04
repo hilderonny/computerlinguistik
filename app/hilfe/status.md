@@ -13,7 +13,7 @@ Der Satz verletzt eine Regel, zum Beispiel:
 - [Satzschlusszeichen](satzgrenzen.md#satzschlusszeichen) fehlt
 - [Kleinbuchstabe am Satzanfang](satzgrenzen.md#großschreibung-am-satzanfang)
 - Satz besteht nur aus Satzzeichen
-- Satzzeichen und Satzbau widersprechen sich: Fragewort am Anfang, aber Punkt am Ende („Wo wohnst du.“)
+- Satzzeichen und Satzbau widersprechen sich: Fragewort am Anfang oder Verb vorn, aber Punkt am Ende („Wo wohnst du.“, „Kommst du.“)
 
 ## Unbekannte Wörter
 
@@ -33,7 +33,7 @@ Ein **Nebensatz** kann nicht allein stehen und hängt von einem Hauptsatz ab. Er
 
 > Er schläft, **weil er müde ist**. – **Weil er müde ist**, schläft er.
 
-Erkannt an: Komma + Subjunktion, oder Subjunktion am Satzanfang und ein Komma im Satz. „Als Kind spielte ich gern.“ bleibt in Ordnung, weil „als“ hier keinen Nebensatz einleitet (sondern die Rolle angibt: *als Kind*) und kein Komma folgt.
+Erkannt an: Komma + Subjunktion, Subjunktion am Satzanfang und ein Komma im Satz, oder Subjunktion am Anfang und Verb am Ende („Weil er müde ist.“ – Nebensatz ohne Hauptsatz). „Als Kind spielte ich gern.“ bleibt in Ordnung, weil „als“ hier keinen Nebensatz einleitet (sondern die Rolle angibt: *als Kind*) und kein Komma folgt.
 
 ### Relativsatz
 
@@ -41,7 +41,7 @@ Ein Nebensatz, der ein Nomen näher beschreibt. Er beginnt mit einem **Relativpr
 
 > Das ist der Mann, **der hier wohnt**. – Das ist das Haus, **in dem ich wohne**.
 
-Grenze: Eine **Apposition** („Peter, der Bäcker, kommt.“) sieht ähnlich aus und gilt bisher fälschlich als Relativsatz.
+Eine **Apposition** („Peter, der Bäcker, kommt.“) sieht ähnlich aus, hat aber kein Verb: Steht nach „Komma + der/die/das“ bis zum nächsten Komma kein mögliches finites Verb, gilt es als Apposition und der Satz bleibt in Ordnung.
 
 ### Indirekte Frage
 
@@ -53,7 +53,7 @@ Zwei Hauptsätze in einem Satz, verbunden durch Komma + Konjunktion (*und, oder,
 
 > Ich komme, **aber** er bleibt. – Er bleibt**;** sie geht.
 
-Grenze: Ohne Komma („Ich esse und er trinkt.“) wird die Satzreihe erst erkannt, wenn die App Verben kennt.
+Ohne Komma („Ich komme und er bleibt.“) wird die Satzreihe an zwei finiten Verben erkannt, wenn nach *und/oder* ein eigenes Subjekt folgt. Mit gemeinsamem Subjekt („Er kommt und geht.“) bleibt der Satz in Ordnung. Nach „Komma + aber“ ohne Verb („alt, aber gut“) ist es keine Satzreihe.
 
 ### Infinitivgruppe
 

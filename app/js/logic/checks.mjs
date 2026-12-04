@@ -1,6 +1,7 @@
 // Stufe 1: Status eines Satzes – ok, Fehler (mit Grund) oder nicht verarbeitbar (komplex).
 // Grenzen: ohne Verbkenntnis (Stufe 2) erkennt die Prüfung Nebensätze nur an Komma und
 // Einleitewort; Satzreihen ohne Komma („Ich esse und er trinkt.“) bleiben unerkannt.
+import { lookupWord } from './lexicon.mjs';
 import { reason } from './reason.mjs';
 import { endMarkOf, isContent } from './sentences.mjs';
 
@@ -60,7 +61,23 @@ export function checkSentence(words, lang) {
   )
     cx(`Satz beginnt mit Nebensatz (Subjunktion „${content[0].text}“).`, 'status#nebensatz');
 
+  // Kann im Abschnitt ab Index from (bis zum nächsten Komma) ein finites Verb stehen?
+  // Unbekannte Wörter zählen vorsichtshalber als mögliches Verb.
+  const finiteAhead = (from) => {
+    for (const w of words.slice(from)) {
+      if (w.text === ',') break;
+      if (w.type !== 'word') continue;
+      const readings = lookupWord(lang, w.text);
+      if (
+        !readings.length ||
+        readings.some((r) => r.pos === 'verb' && r.features.kind === 'finite')
+      )
+        return true;
+    }
+    return false;
+  };
   let plainComma = false;
+  let apposition = false;
   words.forEach((w, i) => {
     if (w.text !== ',') return;
     const next = words[i + 1];
@@ -74,16 +91,26 @@ export function checkSentence(words, lang) {
       cx(`Infinitivgruppe nach Komma („${n} … zu“).`, 'status#infinitivgruppe');
     else if (lang.is('subjunction', n))
       cx(`Nebensatz nach Komma (Subjunktion „${n}“).`, 'status#nebensatz');
+    else if (lang.is('relative_pronoun', n) && !finiteAhead(i + 2)) apposition = true;
     else if (lang.is('relative_pronoun', n))
       cx(`Relativsatz nach Komma („${n}“).`, 'status#relativsatz');
     else if (lang.is('preposition', n) && after && lang.is('relative_pronoun', after.text))
       cx(`Relativsatz nach Komma („${n} ${after.text}“).`, 'status#relativsatz');
     else if (lang.is('interrogative', n))
       cx(`Indirekte Frage nach Komma („${n}“).`, 'status#indirekte-frage');
-    else if (lang.is('conjunction', n)) cx(`Satzreihe: Komma vor „${n}“.`, 'status#satzreihe');
+    else if (lang.is('conjunction', n) && finiteAhead(i + 2))
+      cx(`Satzreihe: Komma vor „${n}“.`, 'status#satzreihe');
     else plainComma = true;
   });
-  if (plainComma && !complex.length)
+  // „Peter, der Bäcker, kommt.“: nach dem Komma kein Verb → Beifügung, kein Relativsatz
+  if (apposition && !complex.length)
+    notes.push(
+      reason(
+        'Komma mit „der/die/das“, aber ohne Verb danach: vermutlich eine Apposition, kein Relativsatz.',
+        'status#relativsatz',
+      ),
+    );
+  else if (plainComma && !complex.length)
     notes.push(
       reason(
         'Komma ohne Nebensatz-Einleitung (Anrede, Aufzählung oder Einschub) – noch nicht ausgewertet.',
