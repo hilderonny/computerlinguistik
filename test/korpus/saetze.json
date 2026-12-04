@@ -5,7 +5,8 @@
       {
         "text": "Der Hund bellt.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["der:article", "Hund:noun", "bellen:verb"]
       }
     ]
   },
@@ -14,7 +15,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "wh_question"
+        "mood": "wh_question",
+        "tags": ["wo:interrogative", "wohnen:verb", "du:personal_pronoun"]
       }
     ]
   },
@@ -23,7 +25,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "wh_question"
+        "mood": "wh_question",
+        "tags": ["warum:interrogative", "lachen:verb", "ihr:personal_pronoun"]
       }
     ]
   },
@@ -32,7 +35,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "wh_question"
+        "mood": "wh_question",
+        "tags": ["welcher:interrogative", "Buch:noun", "lesen:verb", "du:personal_pronoun"]
       }
     ]
   },
@@ -41,7 +45,15 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "wh_question"
+        "mood": "wh_question",
+        "tags": [
+          "mit:preposition",
+          "wer:interrogative",
+          "gehen:verb",
+          "du:personal_pronoun",
+          "ins:preposition",
+          "Kino:noun"
+        ]
       }
     ]
   },
@@ -50,7 +62,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "wh_question"
+        "mood": "wh_question",
+        "tags": ["wofür:interrogative", "brauchen:verb", "du:personal_pronoun", "der:demonstrative"]
       }
     ]
   },
@@ -59,7 +72,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "yn_question"
+        "mood": "yn_question",
+        "tags": ["kommen:verb", "du:personal_pronoun", "morgen:adverb"]
       }
     ]
   },
@@ -68,7 +82,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "yn_question"
+        "mood": "yn_question",
+        "tags": ["haben:verb", "du:personal_pronoun", "der:demonstrative", "sehen:verb"]
       }
     ]
   },
@@ -77,7 +92,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "exclamative"
+        "mood": "exclamative",
+        "tags": ["wie:interrogative", "schön:adjective", "der:demonstrative", "sein:verb"]
       }
     ]
   },
@@ -86,7 +102,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "exclamative"
+        "mood": "exclamative",
+        "tags": ["was:interrogative", "für:preposition", "ein:article", "Wetter:noun"]
       }
     ]
   },
@@ -95,7 +112,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "exclamative"
+        "mood": "exclamative",
+        "tags": ["welch:interrogative", "ein:article", "Glück:noun"]
       }
     ]
   },
@@ -104,7 +122,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "imperative_or_exclamative"
+        "mood": "imperative_or_exclamative",
+        "tags": ["geben:verb", "ich:personal_pronoun", "der:article", "Eimer:noun"]
       }
     ]
   },
@@ -113,7 +132,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "imperative_or_exclamative"
+        "mood": "imperative_or_exclamative",
+        "tags": ["der:demonstrative", "sein:verb", "toll:adjective"]
       }
     ]
   },
@@ -122,7 +142,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "short_utterance"
+        "mood": "short_utterance",
+        "tags": ["hallo:interjection"]
       }
     ]
   },
@@ -131,7 +152,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "short_utterance"
+        "mood": "short_utterance",
+        "tags": ["ja:particle"]
       }
     ]
   },
@@ -140,7 +162,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "short_utterance"
+        "mood": "short_utterance",
+        "tags": ["warum:interrogative"]
       }
     ]
   },
@@ -150,17 +173,20 @@
       {
         "text": "Der Hund bellt.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["der:article", "Hund:noun", "bellen:verb"]
       },
       {
         "text": "Die Katze schläft!",
         "status": "ok",
-        "mood": "imperative_or_exclamative"
+        "mood": "imperative_or_exclamative",
+        "tags": ["der:article", "Katze:noun", "schlafen:verb"]
       },
       {
         "text": "Wo ist die Maus?",
         "status": "ok",
-        "mood": "wh_question"
+        "mood": "wh_question",
+        "tags": ["wo:interrogative", "sein:verb", "der:article", "Maus:noun"]
       }
     ]
   },
@@ -171,7 +197,15 @@
         "text": "Ich esse z. B. Äpfel und Birnen.",
         "status": "ok",
         "mood": "declarative",
-        "words": ["Ich", "esse", "z. B.", "Äpfel", "und", "Birnen", "."]
+        "words": ["Ich", "esse", "z. B.", "Äpfel", "und", "Birnen", "."],
+        "tags": [
+          "ich:personal_pronoun",
+          "essen:verb",
+          "z. B.:abbreviation",
+          "Apfel:noun",
+          "und:conjunction",
+          "Birne:noun"
+        ]
       }
     ]
   },
@@ -179,7 +213,8 @@
     "text": "Ich esse z.B. Äpfel.",
     "expected": [
       {
-        "words": ["Ich", "esse", "z.B.", "Äpfel", "."]
+        "words": ["Ich", "esse", "z.B.", "Äpfel", "."],
+        "tags": ["ich:personal_pronoun", "essen:verb", "z.B.:abbreviation", "Apfel:noun"]
       }
     ]
   },
@@ -189,7 +224,15 @@
       {
         "text": "Dr. Müller kommt bzw. ruft an.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "Dr.:abbreviation",
+          "Müller:noun",
+          "kommen:verb",
+          "bzw.:abbreviation",
+          "anrufen:verb",
+          "anrufen:verb_prefix"
+        ]
       }
     ]
   },
@@ -200,7 +243,15 @@
         "text": "Am 3. Mai habe ich Geburtstag.",
         "status": "ok",
         "mood": "declarative",
-        "words": ["Am", "3.", "Mai", "habe", "ich", "Geburtstag", "."]
+        "words": ["Am", "3.", "Mai", "habe", "ich", "Geburtstag", "."],
+        "tags": [
+          "am:preposition",
+          "3.:numeral",
+          "Mai:noun",
+          "haben:verb",
+          "ich:personal_pronoun",
+          "Geburtstag:noun"
+        ]
       }
     ]
   },
@@ -208,7 +259,14 @@
     "text": "Er wurde am 3. geboren.",
     "expected": [
       {
-        "words": ["Er", "wurde", "am", "3.", "geboren", "."]
+        "words": ["Er", "wurde", "am", "3.", "geboren", "."],
+        "tags": [
+          "er:personal_pronoun",
+          "werden:verb",
+          "am:preposition",
+          "3.:numeral",
+          "gebären:verb"
+        ]
       }
     ]
   },
@@ -218,12 +276,14 @@
       {
         "text": "Ich bin 30.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["ich:personal_pronoun", "sein:verb", "30:numeral"]
       },
       {
         "text": "Er ist 3,5 Jahre alt.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["er:personal_pronoun", "sein:verb", "3,5:numeral", "Jahr:noun", "alt:adjective"]
       }
     ]
   },
@@ -233,12 +293,14 @@
       {
         "text": "Ich weiß ... nicht.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["ich:personal_pronoun", "wissen:verb", "nicht:particle"]
       },
       {
         "text": "Gut.",
         "status": "ok",
-        "mood": "short_utterance"
+        "mood": "short_utterance",
+        "tags": ["gut:adjective"]
       }
     ]
   },
@@ -248,12 +310,14 @@
       {
         "text": "Wir wissen es nicht…",
         "status": "unsupported",
-        "mood": null
+        "mood": null,
+        "tags": ["wir:personal_pronoun", "wissen:verb", "es:personal_pronoun", "nicht:particle"]
       },
       {
         "text": "Morgen vielleicht.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["morgen:adverb", "vielleicht:adverb"]
       }
     ]
   },
@@ -288,12 +352,14 @@
       {
         "text": "Der Hund bellt.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["der:article", "Hund:noun", "bellen:verb"]
       },
       {
         "text": "Die Katze schläft.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["der:article", "Katze:noun", "schlafen:verb"]
       }
     ]
   },
@@ -301,7 +367,8 @@
     "text": "Schreib mir eine E-Mail!",
     "expected": [
       {
-        "words": ["Schreib", "mir", "eine", "E-Mail", "!"]
+        "words": ["Schreib", "mir", "eine", "E-Mail", "!"],
+        "tags": ["schreiben:verb", "ich:personal_pronoun", "ein:article", "E-Mail:noun"]
       }
     ]
   },
@@ -311,7 +378,8 @@
       {
         "status": "ok",
         "mood": "wh_question",
-        "words": ["Wie", "geht's", "dir", "?"]
+        "words": ["Wie", "geht's", "dir", "?"],
+        "tags": ["wie:interrogative", "gehen:verb", "du:personal_pronoun"]
       }
     ]
   },
@@ -319,7 +387,8 @@
     "text": "Das kostet 1.000 Euro.",
     "expected": [
       {
-        "words": ["Das", "kostet", "1.000", "Euro", "."]
+        "words": ["Das", "kostet", "1.000", "Euro", "."],
+        "tags": ["der:demonstrative", "kosten:verb", "1.000:numeral", "Euro:noun"]
       }
     ]
   },
@@ -366,7 +435,8 @@
       {
         "text": "Er kam.",
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["er:personal_pronoun", "kommen:verb"]
       },
       {
         "text": "dann ging er.",
@@ -380,7 +450,15 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "er:personal_pronoun",
+          "schlafen:verb",
+          "weil:subjunction",
+          "er:personal_pronoun",
+          "müde:adjective",
+          "sein:verb"
+        ]
       }
     ]
   },
@@ -389,7 +467,15 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "weil:subjunction",
+          "er:personal_pronoun",
+          "müde:adjective",
+          "sein:verb",
+          "schlafen:verb",
+          "er:personal_pronoun"
+        ]
       }
     ]
   },
@@ -398,7 +484,15 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "ich:personal_pronoun",
+          "wissen:verb",
+          "nicht:particle",
+          "ob:subjunction",
+          "er:personal_pronoun",
+          "kommen:verb"
+        ]
       }
     ]
   },
@@ -407,7 +501,15 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "ich:personal_pronoun",
+          "wissen:verb",
+          "nicht:particle",
+          "wo:interrogative",
+          "er:personal_pronoun",
+          "wohnen:verb"
+        ]
       }
     ]
   },
@@ -416,7 +518,16 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "der:demonstrative",
+          "sein:verb",
+          "der:article",
+          "Mann:noun",
+          "der:relative_pronoun",
+          "hier:adverb",
+          "wohnen:verb"
+        ]
       }
     ]
   },
@@ -425,7 +536,17 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "der:demonstrative",
+          "sein:verb",
+          "der:article",
+          "Haus:noun",
+          "in:preposition",
+          "der:relative_pronoun",
+          "ich:personal_pronoun",
+          "wohnen:verb"
+        ]
       }
     ]
   },
@@ -434,7 +555,14 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "ich:personal_pronoun",
+          "gehen:verb",
+          "um:preposition",
+          "zu:particle",
+          "essen:verb"
+        ]
       }
     ]
   },
@@ -443,7 +571,14 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "ich:personal_pronoun",
+          "kommen:verb",
+          "aber:conjunction",
+          "er:personal_pronoun",
+          "bleiben:verb"
+        ]
       }
     ]
   },
@@ -452,7 +587,8 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["er:personal_pronoun", "bleiben:verb", "sie:personal_pronoun", "gehen:verb"]
       }
     ]
   },
@@ -461,7 +597,8 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["er:personal_pronoun", "sagen:verb", "kommen:verb", "her:adverb"]
       }
     ]
   },
@@ -471,7 +608,8 @@
       {
         "text": "„Komm her!“, ruft er.",
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": ["kommen:verb", "her:adverb", "rufen:verb", "er:personal_pronoun"]
       }
     ]
   },
@@ -480,7 +618,15 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "der:article",
+          "Mann:noun",
+          "er:personal_pronoun",
+          "sein:verb",
+          "alt:adjective",
+          "kommen:verb"
+        ]
       }
     ]
   },
@@ -489,7 +635,15 @@
     "expected": [
       {
         "status": "unsupported",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "der:article",
+          "Mann:noun",
+          "er:personal_pronoun",
+          "sein:verb",
+          "alt:adjective",
+          "kommen:verb"
+        ]
       }
     ]
   },
@@ -498,7 +652,8 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "imperative_or_exclamative"
+        "mood": "imperative_or_exclamative",
+        "tags": ["Peter:noun", "kommen:verb", "her:adverb"]
       }
     ]
   },
@@ -507,7 +662,15 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "ich:personal_pronoun",
+          "kaufen:verb",
+          "Apfel:noun",
+          "Birne:noun",
+          "und:conjunction",
+          "Pflaume:noun"
+        ]
       }
     ]
   },
@@ -516,7 +679,14 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "declarative"
+        "mood": "declarative",
+        "tags": [
+          "als:conjunction",
+          "Kind:noun",
+          "spielen:verb",
+          "ich:personal_pronoun",
+          "gern:adverb"
+        ]
       }
     ]
   },
@@ -536,7 +706,241 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "wh_question"
+        "mood": "wh_question",
+        "tags": ["wie:interrogative", "gehen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Die kommt morgen.",
+    "expected": [
+      {
+        "text": "Die kommt morgen.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["der:demonstrative", "kommen:verb", "morgen:adverb"]
+      }
+    ]
+  },
+  {
+    "text": "Er will sein Buch lesen.",
+    "expected": [
+      {
+        "text": "Er will sein Buch lesen.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["er:personal_pronoun", "wollen:verb", "sein:possessive", "Buch:noun", "lesen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Er kann gut sein.",
+    "expected": [
+      {
+        "text": "Er kann gut sein.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["er:personal_pronoun", "können:verb", "gut:adjective", "sein:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Er ruft mich an.",
+    "expected": [
+      {
+        "text": "Er ruft mich an.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": [
+          "er:personal_pronoun",
+          "anrufen:verb",
+          "ich:personal_pronoun",
+          "anrufen:verb_prefix"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Wir wollen spielen.",
+    "expected": [
+      {
+        "text": "Wir wollen spielen.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["wir:personal_pronoun", "wollen:verb", "spielen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Komm doch mal her!",
+    "expected": [
+      {
+        "text": "Komm doch mal her!",
+        "status": "ok",
+        "mood": "imperative_or_exclamative",
+        "tags": ["kommen:verb", "doch:particle", "mal:particle", "her:adverb"]
+      }
+    ]
+  },
+  {
+    "text": "Das ist zu alt.",
+    "expected": [
+      {
+        "text": "Das ist zu alt.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["der:demonstrative", "sein:verb", "zu:particle", "alt:adjective"]
+      }
+    ]
+  },
+  {
+    "text": "Er hat das Buch gelesen.",
+    "expected": [
+      {
+        "text": "Er hat das Buch gelesen.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["er:personal_pronoun", "haben:verb", "der:article", "Buch:noun", "lesen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Der alte Mann schläft.",
+    "expected": [
+      {
+        "text": "Der alte Mann schläft.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["der:article", "alt:adjective", "Mann:noun", "schlafen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Ein alter Mann schläft.",
+    "expected": [
+      {
+        "text": "Ein alter Mann schläft.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["ein:article", "alt:adjective", "Mann:noun", "schlafen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Alte Männer schlafen.",
+    "expected": [
+      {
+        "text": "Alte Männer schlafen.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["alt:adjective", "Mann:noun", "schlafen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Doch, ich komme.",
+    "expected": [
+      {
+        "text": "Doch, ich komme.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["doch:particle", "ich:personal_pronoun", "kommen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Er gibt dem Kind das Buch.",
+    "expected": [
+      {
+        "text": "Er gibt dem Kind das Buch.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": [
+          "er:personal_pronoun",
+          "geben:verb",
+          "der:article",
+          "Kind:noun",
+          "der:article",
+          "Buch:noun"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Mit dem Hund gehe ich.",
+    "expected": [
+      {
+        "text": "Mit dem Hund gehe ich.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": [
+          "mit:preposition",
+          "der:article",
+          "Hund:noun",
+          "gehen:verb",
+          "ich:personal_pronoun"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Zum Kino gehen wir.",
+    "expected": [
+      {
+        "text": "Zum Kino gehen wir.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["zum:preposition", "Kino:noun", "gehen:verb", "wir:personal_pronoun"]
+      }
+    ]
+  },
+  {
+    "text": "Er ist älter als ich.",
+    "expected": [
+      {
+        "text": "Er ist älter als ich.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": [
+          "er:personal_pronoun",
+          "sein:verb",
+          "alt:adjective",
+          "als:conjunction",
+          "ich:personal_pronoun"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Sie spielen.",
+    "expected": [
+      {
+        "text": "Sie spielen.",
+        "status": "uncertain",
+        "mood": "declarative",
+        "tags": ["sie:personal_pronoun", "spielen:verb"]
+      }
+    ]
+  },
+  {
+    "text": "Ich sehe dich.",
+    "expected": [
+      {
+        "text": "Ich sehe dich.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["ich:personal_pronoun", "sehen:verb", "du:personal_pronoun"]
+      }
+    ]
+  },
+  {
+    "text": "Das ist mein Buch.",
+    "expected": [
+      {
+        "text": "Das ist mein Buch.",
+        "status": "ok",
+        "mood": "declarative",
+        "tags": ["der:demonstrative", "sein:verb", "mein:possessive", "Buch:noun"]
       }
     ]
   }

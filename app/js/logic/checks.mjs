@@ -9,6 +9,7 @@ export const STATUS = {
   error: { label: 'Fehler', help: 'status#fehler' },
   unknown: { label: 'unbekannte Wörter', help: 'status#unbekannte-wörter' },
   unsupported: { label: 'aktuell nicht verarbeitbar', help: 'status#nicht-verarbeitbar' },
+  uncertain: { label: 'unsicher', help: 'status#unsicher' },
 };
 
 const QUOTES = /^[„“”"«»‚‘’']$/;

@@ -6,6 +6,7 @@ import { createLanguage } from './logic/language.mjs';
 import { entryId } from './logic/lexicon.mjs';
 import { EntryDialog } from './ui/entry-dialog.mjs';
 import { LexiconView } from './ui/lexicon-view.mjs';
+import { describeFeatures, tagLabel } from './ui/labels.mjs';
 import { helpHref, renderMarkdown } from './ui/markdown.mjs';
 
 const { createApp, markRaw } = Vue;
@@ -22,11 +23,11 @@ function download(name, data) {
 
 const loadJson = (path) => fetch(path).then((r) => r.json());
 // Sprachdaten: Grundwortschatz + Satzregeln (fest) und eigene Einträge (IndexedDB)
-const data = { basics: { entries: [] }, rules: {} };
+const data = { basics: { entries: [] }, rules: {}, posRules: { rules: {} } };
 let lang = createLanguage();
 const analyze = (text) => analyzeText(text, lang);
 
-const STATUS_ICONS = { ok: '✅', error: '❌', unknown: '❓', unsupported: '⏸️' };
+const STATUS_ICONS = { ok: '✅', error: '❌', unknown: '❓', unsupported: '⏸️', uncertain: '⚠️' };
 const WORD_TYPES = {
   word: 'Wort',
   number: 'Zahl',
@@ -112,14 +113,38 @@ const App = {
               </ul>
             </details>
             <details class="words">
-              <summary>Wörter ({{ s.words.length }})</summary>
-              <p class="note"><a class="help-link" :href="href('satzgrenzen#zerlegung-in-wörter')">Wie Sätze in Wörter zerlegt werden</a></p>
+              <summary>Wörter und Wortarten ({{ s.words.filter((w) => w.type !== 'punctuation').length }})</summary>
               <ul class="word-list">
                 <li v-for="w in s.words" :class="['word', 'word-' + w.type, { 'word-unknown': w.known === false }]">
                   <span class="word-text">{{ w.text }}</span>
-                  <span class="word-type">{{ w.known === false ? 'unbekannt' : wordTypes[w.type] }}</span>
+                  <span class="word-type">{{ w.known === false ? 'unbekannt' : w.tag ? tagLabel(w.tag) : wordTypes[w.type] }}</span>
                 </li>
               </ul>
+              <p v-if="s.tagging" class="note">
+                Punktsumme {{ s.tagging.total }}<template v-if="s.tagging.margin !== null">, Abstand zur nächsten Kombination {{ s.tagging.margin }}</template>.
+                <a class="help-link" :href="href('lesarten#vorgehen')">Wie die Wortarten bestimmt werden</a>
+              </p>
+              <p v-else class="note"><a class="help-link" :href="href('satzgrenzen#zerlegung-in-wörter')">Wie Sätze in Wörter zerlegt werden</a></p>
+              <details v-for="w in s.words.filter((x) => x.tag)" class="word-detail" data-test="word-detail">
+                <summary>
+                  <strong>{{ w.text }}</strong>: {{ tagSummary(w) }} · {{ w.tag.points }} P.
+                </summary>
+                <ul class="reasons">
+                  <li v-for="r in w.tag.reasons">{{ r.points > 0 ? '+' : '' }}{{ r.points }} {{ r.text }} <a v-if="r.help" class="help-link" :href="href(r.help)">mehr</a></li>
+                </ul>
+                <p v-if="w.tag.open.length" class="note">Noch offen (gleich gut): {{ w.tag.open.map(describe).join('; ') }} <a class="help-link" :href="href('lesarten#offene-merkmale')">mehr</a></p>
+                <template v-if="w.tag.alternatives.length">
+                  <p class="note">Andere Lesarten:</p>
+                  <ul class="reasons">
+                    <li v-for="a in w.tag.alternatives">
+                      {{ tagLabel(a) }} „{{ a.lemma }}“:
+                      <template v-if="a.excluded">ausgeschlossen – {{ a.excluded.text }} <a class="help-link" :href="href(a.excluded.help)">mehr</a></template>
+                      <template v-else-if="a.total !== undefined">{{ s.tagging.total - a.total }} Punkte weniger für den Satz</template>
+                      <template v-else>ausgeschlossen</template>
+                    </li>
+                  </ul>
+                </template>
+              </details>
             </details>
             <p v-for="n in s.notes" class="note">ℹ️ {{ n.text }} <a v-if="n.help" class="help-link" :href="href(n.help)">mehr</a></p>
           </div>
@@ -161,12 +186,13 @@ const App = {
     window.addEventListener('hashchange', () => this.route());
     this.route();
     requestPersistence();
-    const [basics, rules, classes] = await Promise.all([
+    const [basics, rules, posRules, classes] = await Promise.all([
       loadJson('data/grundwortschatz.json'),
       loadJson('data/satzregeln.json'),
+      loadJson('data/wortartregeln.json'),
       loadJson('data/bedeutungsklassen.json'),
     ]);
-    Object.assign(data, { basics, rules });
+    Object.assign(data, { basics, rules, posRules });
     this.classes = classes.classes;
     await this.reloadLexicon();
     await refreshAnalyses(db, analyze, ANALYSIS_VERSION);
@@ -174,6 +200,15 @@ const App = {
   },
   methods: {
     href: helpHref,
+    describe: describeFeatures,
+    tagLabel,
+    // „Verb von „schlafen“, Singular 3. Person Präsens Indikativ“
+    tagSummary(w) {
+      const t = w.tag;
+      const lemma = t.lemma !== w.text ? ` von „${t.lemma}“` : '';
+      const f = Object.keys(t.features).length ? `, ${describeFeatures(t.features)}` : '';
+      return tagLabel(t) + lemma + f;
+    },
     isFirstContent,
     async route() {
       const target = parseHash();

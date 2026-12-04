@@ -7,6 +7,7 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Ablaut | ablaut | Vokalwechsel bei starken Verben (*singen – sang – gesungen*) → [mehr](konjugation.md#starke-verben) |
 | Adjektivdeklination | adjective declension | Endung des Adjektivs je nach Begleiter: stark, schwach, gemischt → [mehr](deklination.md#adjektivdeklination) |
 | Adverbial(e) | adverbial | Umstandsangabe: Zeit, Ort, Art und Weise, Grund |
+| Antwortpartikel | answer particle | Antwort ohne Satz (*ja, nein, doch*) → [mehr](lesarten.md#partikeln) |
 | Apposition | apposition | nachgestellte Beifügung („Peter, **der Bäcker**, …“) → [mehr](status.md#relativsatz) |
 | Attribut | attribute | Beifügung, die ein Nomen näher bestimmt (*der **alte** Hund*, *das Haus **meines Vaters***) |
 | attributiv | attributive | Verwendung eines Adjektivs vor einem Nomen, mit Endung (*ein **alter** Hund*) → [mehr](wortarten.md#attributiv-und-prädikativ) |
@@ -14,6 +15,7 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Ausrufesatz | exclamative sentence | drückt Staunen/Gefühl aus („Wie schön das ist!“) → [mehr](satzarten.md#ausrufesatz) |
 | Aussagesatz | declarative sentence | teilt etwas mit („Der Hund bellt.“) → [mehr](satzarten.md#aussagesatz) |
 | Bedeutungsklasse | semantic class | grobe Einteilung nach der Bedeutung (Person, Ort, Gegenstand …) aus einer festen Liste → [mehr](woerterbuch.md#angaben-je-wortart) |
+| Begleiter | determiner | Wort vor einem Nomen, das Kasus, Genus und Numerus zeigt: Artikel, Possessivpronomen, *dieser, jeder* → [mehr](lesarten.md#begleiter-und-nomen) |
 | Computerlinguistik | Natural Language Processing (NLP) | Fachgebiet: Verarbeitung natürlicher Sprache mit Computern |
 | Deklination | declension | Flexion von Nomen, Artikeln, Adjektiven, Pronomen → [mehr](deklination.md) |
 | Disambiguierung | disambiguation | die passende Lesart auswählen → [mehr](lesarten.md) |
@@ -23,8 +25,10 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | finites Verb | finite verb | nach Person und Zahl gebeugtes Verb („geht“) → [mehr](konjugation.md#finite-und-infinite-formen) |
 | Flexion, Beugung | inflection | Wortform ändern nach grammatischen Merkmalen → [mehr](deklination.md) |
 | Genus | gender | grammatisches Geschlecht: maskulin, feminin, neutrum → [mehr](deklination.md#kasus-genus-numerus) |
+| Gradpartikel | intensifier | verstärkt oder schwächt ein Adjektiv (*sehr, zu, ziemlich*) → [mehr](lesarten.md#partikeln) |
 | Grundwert | prior weight | Ausgangspunkte einer Lesart nach ihrer Häufigkeit → [mehr](lesarten.md#grundwert) |
 | Grundwortschatz | closed-class lexicon | mitgelieferte Wörter der geschlossenen Wortarten, dazu Hilfs- und Modalverben → [mehr](wortarten.md#offene-und-geschlossene-wortarten) |
+| harte / weiche Regel | hard / soft constraint | Regel, die eine Lesart ausschließt / die Punkte vergibt → [mehr](lesarten.md#harte-regeln) |
 | Hauptsatz | main clause | Satz, der allein stehen kann |
 | Hilfsverb, Modalverb | auxiliary, modal verb | *sein, haben, werden; können, müssen …* → [mehr](konjugation.md#hilfs-und-modalverben) |
 | Imperativ | imperative | Befehlsform (*geh!, gebt!*) → [mehr](konjugation.md#imperativ) |
@@ -42,10 +46,12 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Lesart | reading | eine mögliche Deutung eines mehrdeutigen Wortes oder Satzes → [mehr](lesarten.md#lesart) |
 | Lexikon | lexicon | Wörterbuch der App |
 | Mehrdeutigkeit, Ambiguität | ambiguity | mehrere Lesarten möglich |
+| Modalpartikel | modal particle | kleines Wort, das eine Haltung ausdrückt (*doch, mal, ja*) → [mehr](lesarten.md#partikeln) |
 | Modus | mood (verb) | Indikativ, Konjunktiv, Imperativ → [mehr](konjugation.md#konjunktiv) |
 | Morphologie | morphology | Lehre vom Aufbau der Wörter |
 | n-Deklination | weak noun declension | Maskulina mit *-(e)n* in allen Formen außer Nominativ Singular (*der Junge, des Jungen*) → [mehr](deklination.md#n-deklination) |
 | Nebensatz | subordinate clause | abhängiger Satz, meist mit Verb am Ende („…, weil er müde ist“) → [mehr](status.md#nebensatz) |
+| Nominalgruppe | noun phrase | Nomen mit seinen Begleitern und Adjektiven (*der alte Hund*) → [mehr](lesarten.md#kongruenz-in-der-nominalgruppe) |
 | Numerus | number | Singular, Plural → [mehr](deklination.md#kasus-genus-numerus) |
 | Objekt | object | Ergänzung im Akkusativ, Dativ, Genitiv oder mit Präposition |
 | offene / geschlossene Wortarten | open / closed classes | wachsen ständig (Nomen, Verben, Adjektive) / feste kleine Menge (Artikel, Pronomen, Präpositionen …) → [mehr](wortarten.md#offene-und-geschlossene-wortarten) |
@@ -77,6 +83,7 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Stammformen | principal parts | Formen, aus denen sich ein Verb ableiten lässt (*rufen, rief, gerufen*) → [mehr](konjugation.md#stammformen) |
 | Status | status | in Ordnung, Fehler, nicht verarbeitbar → [mehr](status.md) |
 | Steigerung | comparison | Positiv, Komparativ, Superlativ (*alt, älter, am ältesten*) → [mehr](deklination.md#steigerung) |
+| Strahlsuche | beam search | Suchverfahren: je Schritt nur die besten Teillösungen weiterverfolgen → [mehr](lesarten.md#vorgehen) |
 | Subjekt | subject | Wer/was tut etwas? (Nominativ) |
 | Subjunktion | subordinating conjunction | leitet einen Nebensatz ein („weil“, „dass“, „ob“) → [mehr](wortarten.md#subjunktion) |
 | Syntaxanalyse, Parsing | parsing | grammatische Struktur eines Satzes bestimmen |

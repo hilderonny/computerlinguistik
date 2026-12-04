@@ -70,7 +70,9 @@ test('nur vorgemerkte Nachrichten werden als Testsätze exportiert, mit benötig
   assert.deepEqual(data.sentences, [
     {
       text: 'Hund!',
-      expected: [{ text: 'Hund!', status: 'ok', mood: 'short_utterance', words: ['Hund', '!'] }],
+      expected: [
+        { text: 'Hund!', status: 'ok', mood: 'short_utterance', words: ['Hund', '!'], tags: [] },
+      ],
     },
   ]);
   assert.deepEqual(data.lexicon, [hund]);

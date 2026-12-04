@@ -259,7 +259,8 @@ button.unknown::after {
 .word-unknown {
   border-style: dashed;
 }
-.status-unknown {
+.status-unknown,
+.status-uncertain {
   color: #8a5a00;
 }
 @media (prefers-color-scheme: dark) {
@@ -441,4 +442,12 @@ button.tip {
   background: var(--panel);
   border-left: 3px solid var(--accent);
   border-radius: 4px;
+}
+.word-detail {
+  margin: 4px 0;
+  padding: 4px 8px;
+  border-left: 3px solid var(--border);
+}
+.word-detail[open] {
+  border-left-color: var(--accent);
 }

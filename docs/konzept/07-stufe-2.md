@@ -34,6 +34,14 @@ Artikel, Pronomen (Personal-, Possessiv-, Reflexiv-, Demonstrativ-, Indefinit-),
 ## 2d Wortarten mit Lesarten und Punktwertung (`pos.mjs`)
 Wie [03](03-mehrdeutigkeit.md): harte Regeln schließen aus, weiche Regeln und Grundwert geben Punkte (`app/data/wortartregeln.json`), beste Kombination über dynamische Programmierung, Satzregeln an den besten Kandidaten geprüft, „unsicher“ bei kleinem Abstand.
 
+### Umsetzung 2d
+- `pos.mjs`: `tagSentence(words, lang, posRules)` – Strahlsuche über alle Lesarten (Breite `beam`), Regeln je Wort, zwischen Nachbarn und am Satzende; Regeln mit Punkten/hart, Text und Hilfeverweis in `app/data/wortartregeln.json` (Code enthält nur die Logik je Regel-ID).
+- Je Wort `tag`: Lemma, Wortart, Typ, Merkmale, Punkte mit Begründungen, „noch offen“ (gleich gute Merkmale derselben Lesart, z. B. Nominativ/Akkusativ – Entscheidung in Stufe 3), Alternativen je Lemma+Wortart mit Satzsumme oder Ausschlussgrund (eigene Suche mit festgelegter Lesart).
+- Zusätzliche Lesarten: Zahlen, Abkürzungen, abgetrennte Vorsilbe (`verb_prefix`); Grundwortschatz um *als/wie* (Vergleichskonjunktion) ergänzt.
+- Status `uncertain` („unsicher“), wenn die beste und die nächste Kombination mit anderen Wortarten höchstens `uncertainMargin` Punkte auseinanderliegen (nur bei sonst „in Ordnung“).
+- Satz: `tagging: { total, margin, uncertain }`; Testsatz-Kurzform um `tags` („Lemma:Wortart“) erweitert. `ANALYSIS_VERSION` 4.
+- Wortarten werden nur bestimmt, wenn alle Wörter bekannt sind.
+
 ## 2e Satzart über Verbstellung
 V1 → Entscheidungsfrage/Aufforderung, V2 → Aussage/W-Frage, Verbletzt → nicht verarbeitbar; Kurzäußerung = kein finites Verb; Satzreihe ohne Komma, Widerspruch Zeichen/Bau, Vergewisserungsfrage („Du kommst?“).
 

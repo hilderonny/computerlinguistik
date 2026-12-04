@@ -9,7 +9,7 @@ Jede Stufe ist lauffähig und mit Testsätzen abgesichert. Häkchen setzen, wenn
   - [x] 2a Formerzeugung
   - [x] 2b Grundwortschatz vollständig
   - [x] 2c Wörterbuch, unbekannte Wörter abfragen, Wörterbuch-Ansicht
-  - [ ] 2d Wortarten mit Lesarten und Punktwertung
+  - [x] 2d Wortarten mit Lesarten und Punktwertung
   - [ ] 2e Satzart über Verbstellung
 - [ ] **3 Satzglieder** – Feldermodell, Kongruenz, Rektion, Valenz; farbige, beschriftete Darstellung
 - [ ] **4 Bedeutung** – Handlung mit semantischen Rollen, Bedeutungsklassen

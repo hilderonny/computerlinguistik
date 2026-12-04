@@ -96,3 +96,15 @@ test('Glossar ist alphabetisch sortiert', () => {
   const sorted = [...terms].sort(collator.compare);
   assert.deepEqual(terms, sorted);
 });
+
+test('Regeln der Wortartbestimmung: Text, Punkte oder hart, Hilfeverweis auflösbar', () => {
+  const { rules } = JSON.parse(
+    readFileSync(new URL('../app/data/wortartregeln.json', import.meta.url)),
+  );
+  for (const [id, r] of Object.entries(rules)) {
+    assert.ok(r.text, id);
+    assert.ok(id === 'base' || r.hard === true || Number.isInteger(r.points), id);
+    const [page, anchor] = r.help.split('#');
+    assertResolves(page, anchor, `wortartregeln.${id}`);
+  }
+});
