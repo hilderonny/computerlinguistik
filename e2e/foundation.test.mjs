@@ -11,6 +11,9 @@ test('Chat speichert Eingaben dauerhaft, Export enthält sie', async () => {
     await page.click('button:has-text("Senden")');
     await page.waitForSelector('.msg .text:has-text("Der Hund bellt.")');
     await page.check('.msg input[type=checkbox]');
+    await page.click('text=Menü');
+    await page.waitForSelector('text=Vorgemerkte Testsätze exportieren (1)');
+    await page.click('text=Menü');
     await page.reload();
     await page.waitForSelector('.msg .text:has-text("Der Hund bellt.")');
     assert.ok(await page.isChecked('.msg input[type=checkbox]'));

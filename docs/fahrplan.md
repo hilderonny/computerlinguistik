@@ -3,7 +3,7 @@
 Jede Stufe ist lauffähig und mit Testsätzen abgesichert. Häkchen setzen, wenn erledigt.
 
 - [x] **0 Grundgerüst** – Chat mit dauerhaftem Verlauf, Testsätze vormerken/exportieren, Daten-Export/-Import, Tests, GitHub Pages
-- [ ] **1 Sätze und Satzart** – Segmentierung, Tokenisierung, Satzart über Satzzeichen und Fragewörter, Fehler mit Grund, komplexe Sätze als „nicht verarbeitbar“, erste Testsätze
+- [x] **1 Sätze und Satzart** – Segmentierung, Zerlegung in Wörter, Satzart über Satzzeichen und Fragewörter, Fehler mit Grund, komplexe Sätze als „nicht verarbeitbar“, erste Testsätze
 - [ ] **2 Wörterbuch und Wortarten** – Grundwortschatz (geschlossene Wortarten), Formerzeugung (Konjugation/Deklination), Lemmatisierung mit Vorschlägen, Eintragsdialog mit Formvorschau, Wortarten mit Lesarten und Punktwertung, Satzart über Verbstellung verfeinern, Wörterbuch ansehen/bearbeiten
 - [ ] **3 Satzglieder** – Feldermodell, Kongruenz, Rektion, Valenz; farbige, beschriftete Darstellung
 - [ ] **4 Bedeutung** – Handlung mit semantischen Rollen, Bedeutungsklassen

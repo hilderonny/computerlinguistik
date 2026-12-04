@@ -10,7 +10,7 @@ Läuft als PWA im Browser; alle Daten (Wörterbuch, Verlauf) bleiben lokal und l
 
 ## Stand
 
-Grundgerüst: Chat mit dauerhaftem Verlauf, Testsätze vormerken und exportieren, Daten-Export/-Import. Die Analyse folgt in Stufen, siehe [docs/fahrplan.md](docs/fahrplan.md).
+Stand: Stufe 1 – Sätze und Satzart mit Begründung, Status (ok, Fehler, nicht verarbeitbar). Chat mit dauerhaftem Verlauf, Testsätze vormerken und exportieren, Daten-Export/-Import. Weitere Stufen siehe [docs/fahrplan.md](docs/fahrplan.md).
 
 ## Starten und entwickeln
 

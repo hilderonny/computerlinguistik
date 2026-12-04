@@ -124,3 +124,58 @@ textarea:focus-visible {
   padding: 8px;
   resize: vertical;
 }
+.sentence + .sentence {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.status {
+  margin: 4px 0;
+  font-weight: 600;
+}
+.status-error {
+  color: #b3261e;
+}
+.status-unsupported {
+  color: #8a5a00;
+}
+@media (prefers-color-scheme: dark) {
+  .status-error {
+    color: #ff8a80;
+  }
+  .status-unsupported {
+    color: #ffcc66;
+  }
+}
+.reasons {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+.mood,
+.words {
+  margin: 4px 0;
+}
+summary {
+  cursor: pointer;
+}
+.word-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+  padding: 0;
+  list-style: none;
+}
+.word {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+}
+.word-type {
+  font-size: 0.7rem;
+  color: var(--muted);
+}

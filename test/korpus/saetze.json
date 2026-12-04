@@ -1,1 +1,523 @@
-[]
+[
+  {
+    "text": "Der Hund bellt.",
+    "expected": [
+      {
+        "text": "Der Hund bellt.",
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Wo wohnst du?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "wh_question"
+      }
+    ]
+  },
+  {
+    "text": "Warum lacht ihr?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "wh_question"
+      }
+    ]
+  },
+  {
+    "text": "Welches Buch liest du?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "wh_question"
+      }
+    ]
+  },
+  {
+    "text": "Mit wem gehst du ins Kino?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "wh_question"
+      }
+    ]
+  },
+  {
+    "text": "Wofür brauchst du das?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "wh_question"
+      }
+    ]
+  },
+  {
+    "text": "Kommst du morgen?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "yn_question"
+      }
+    ]
+  },
+  {
+    "text": "Hast du das gesehen?!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "yn_question"
+      }
+    ]
+  },
+  {
+    "text": "Wie schön das ist!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "exclamative"
+      }
+    ]
+  },
+  {
+    "text": "Was für ein Wetter!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "exclamative"
+      }
+    ]
+  },
+  {
+    "text": "Welch ein Glück!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "exclamative"
+      }
+    ]
+  },
+  {
+    "text": "Gib mir den Eimer!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "imperative_or_exclamative"
+      }
+    ]
+  },
+  {
+    "text": "Das ist toll!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "imperative_or_exclamative"
+      }
+    ]
+  },
+  {
+    "text": "Hallo!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "short_utterance"
+      }
+    ]
+  },
+  {
+    "text": "Ja.",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "short_utterance"
+      }
+    ]
+  },
+  {
+    "text": "Warum?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "short_utterance"
+      }
+    ]
+  },
+  {
+    "text": "Der Hund bellt. Die Katze schläft! Wo ist die Maus?",
+    "expected": [
+      {
+        "text": "Der Hund bellt.",
+        "status": "ok",
+        "mood": "declarative"
+      },
+      {
+        "text": "Die Katze schläft!",
+        "status": "ok",
+        "mood": "imperative_or_exclamative"
+      },
+      {
+        "text": "Wo ist die Maus?",
+        "status": "ok",
+        "mood": "wh_question"
+      }
+    ]
+  },
+  {
+    "text": "Ich esse z. B. Äpfel und Birnen.",
+    "expected": [
+      {
+        "text": "Ich esse z. B. Äpfel und Birnen.",
+        "status": "ok",
+        "mood": "declarative",
+        "words": ["Ich", "esse", "z. B.", "Äpfel", "und", "Birnen", "."]
+      }
+    ]
+  },
+  {
+    "text": "Ich esse z.B. Äpfel.",
+    "expected": [
+      {
+        "words": ["Ich", "esse", "z.B.", "Äpfel", "."]
+      }
+    ]
+  },
+  {
+    "text": "Dr. Müller kommt bzw. ruft an.",
+    "expected": [
+      {
+        "text": "Dr. Müller kommt bzw. ruft an.",
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Am 3. Mai habe ich Geburtstag.",
+    "expected": [
+      {
+        "text": "Am 3. Mai habe ich Geburtstag.",
+        "status": "ok",
+        "mood": "declarative",
+        "words": ["Am", "3.", "Mai", "habe", "ich", "Geburtstag", "."]
+      }
+    ]
+  },
+  {
+    "text": "Er wurde am 3. geboren.",
+    "expected": [
+      {
+        "words": ["Er", "wurde", "am", "3.", "geboren", "."]
+      }
+    ]
+  },
+  {
+    "text": "Ich bin 30. Er ist 3,5 Jahre alt.",
+    "expected": [
+      {
+        "text": "Ich bin 30.",
+        "status": "ok",
+        "mood": "declarative"
+      },
+      {
+        "text": "Er ist 3,5 Jahre alt.",
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Ich weiß ... nicht. Gut.",
+    "expected": [
+      {
+        "text": "Ich weiß ... nicht.",
+        "status": "ok",
+        "mood": "declarative"
+      },
+      {
+        "text": "Gut.",
+        "status": "ok",
+        "mood": "short_utterance"
+      }
+    ]
+  },
+  {
+    "text": "Wir wissen es nicht… Morgen vielleicht.",
+    "expected": [
+      {
+        "text": "Wir wissen es nicht…",
+        "status": "unsupported",
+        "mood": null
+      },
+      {
+        "text": "Morgen vielleicht.",
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Äpfel\nBirnen\r\nPflaumen\rKirschen",
+    "expected": [
+      {
+        "text": "Äpfel",
+        "status": "error",
+        "mood": null
+      },
+      {
+        "text": "Birnen",
+        "status": "error",
+        "mood": null
+      },
+      {
+        "text": "Pflaumen",
+        "status": "error",
+        "mood": null
+      },
+      {
+        "text": "Kirschen",
+        "status": "error",
+        "mood": null
+      }
+    ]
+  },
+  {
+    "text": "Der Hund bellt.\n\nDie Katze schläft.",
+    "expected": [
+      {
+        "text": "Der Hund bellt.",
+        "status": "ok",
+        "mood": "declarative"
+      },
+      {
+        "text": "Die Katze schläft.",
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Schreib mir eine E-Mail!",
+    "expected": [
+      {
+        "words": ["Schreib", "mir", "eine", "E-Mail", "!"]
+      }
+    ]
+  },
+  {
+    "text": "Wie geht's dir?",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "wh_question",
+        "words": ["Wie", "geht's", "dir", "?"]
+      }
+    ]
+  },
+  {
+    "text": "Das kostet 1.000 Euro.",
+    "expected": [
+      {
+        "words": ["Das", "kostet", "1.000", "Euro", "."]
+      }
+    ]
+  },
+  {
+    "text": "der Hund bellt.",
+    "expected": [
+      {
+        "status": "error",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Der Hund bellt",
+    "expected": [
+      {
+        "status": "error",
+        "mood": null
+      }
+    ]
+  },
+  {
+    "text": "Wo wohnst du.",
+    "expected": [
+      {
+        "status": "error",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "?!",
+    "expected": [
+      {
+        "text": "?!",
+        "status": "error",
+        "mood": null
+      }
+    ]
+  },
+  {
+    "text": "Er kam. dann ging er.",
+    "expected": [
+      {
+        "text": "Er kam.",
+        "status": "ok",
+        "mood": "declarative"
+      },
+      {
+        "text": "dann ging er.",
+        "status": "error",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Er schläft, weil er müde ist.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Weil er müde ist, schläft er.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Ich weiß nicht, ob er kommt.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Ich weiß nicht, wo er wohnt.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Das ist der Mann, der hier wohnt.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Das ist das Haus, in dem ich wohne.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Ich gehe, um zu essen.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Ich komme, aber er bleibt.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Er bleibt; sie geht.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Er sagt: Komm her.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "„Komm her!“, ruft er.",
+    "expected": [
+      {
+        "text": "„Komm her!“, ruft er.",
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Der Mann (er ist alt) kommt.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Der Mann – er ist alt – kommt.",
+    "expected": [
+      {
+        "status": "unsupported",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Peter, komm her!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "imperative_or_exclamative"
+      }
+    ]
+  },
+  {
+    "text": "Ich kaufe Äpfel, Birnen und Pflaumen.",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Als Kind spielte ich gern.",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "declarative"
+      }
+    ]
+  }
+]

@@ -1,7 +1,8 @@
 // Start: Chat mit Analyse. Daten (Wörterbuch, Verlauf) liegen in IndexedDB.
-import { openStorage, requestPersistence } from './core/storage.mjs';
+import { openStorage, refreshAnalyses, requestPersistence } from './core/storage.mjs';
 import { exportData, exportTestSentences, importData, parseImport } from './core/transfer.mjs';
-import { analyzeText } from './logic/analyze.mjs';
+import { ANALYSIS_VERSION, analyzeText } from './logic/analyze.mjs';
+import { createLanguage } from './logic/language.mjs';
 
 const { createApp } = Vue;
 const db = openStorage();
@@ -14,6 +15,19 @@ function download(name, data) {
   a.click();
   URL.revokeObjectURL(a.href);
 }
+
+const loadJson = (path) => fetch(path).then((r) => r.json());
+let lang = createLanguage();
+let lexicon = [];
+const analyze = (text) => analyzeText(text, lang, lexicon);
+
+const STATUS_ICONS = { ok: '✅', error: '❌', unsupported: '⏸️' };
+const WORD_TYPES = {
+  word: 'Wort',
+  number: 'Zahl',
+  abbreviation: 'Abkürzung',
+  punctuation: 'Satzzeichen',
+};
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -38,6 +52,25 @@ const App = {
         <section class="analysis" aria-label="Analyse">
           <div v-for="(s, i) in m.analysis.sentences" :key="i" class="sentence">
             <p class="sentence-text">{{ s.text }}</p>
+            <p class="status" :class="'status-' + s.status.value" data-test="status">
+              <span aria-hidden="true">{{ icons[s.status.value] }}</span> {{ s.status.label }}
+            </p>
+            <ul v-if="s.status.reasons.length" class="reasons">
+              <li v-for="r in s.status.reasons">{{ r }}</li>
+            </ul>
+            <details v-if="s.mood" class="mood">
+              <summary>Satzart: <strong data-test="mood">{{ s.mood.label }}</strong></summary>
+              <ul class="reasons"><li v-for="r in s.mood.reasons">{{ r }}</li></ul>
+            </details>
+            <details class="words">
+              <summary>Wörter ({{ s.words.length }})</summary>
+              <ul class="word-list">
+                <li v-for="w in s.words" :class="'word word-' + w.type">
+                  <span class="word-text">{{ w.text }}</span>
+                  <span class="word-type">{{ wordTypes[w.type] }}</span>
+                </li>
+              </ul>
+            </details>
             <p v-for="n in s.notes" class="note">ℹ️ {{ n }}</p>
           </div>
         </section>
@@ -53,7 +86,14 @@ const App = {
       <button type="submit" :disabled="!draft.trim()">Senden</button>
     </form>`,
   data() {
-    return { messages: [], draft: '', menu: false, message: '' };
+    return {
+      messages: [],
+      draft: '',
+      menu: false,
+      message: '',
+      icons: STATUS_ICONS,
+      wordTypes: WORD_TYPES,
+    };
   },
   computed: {
     candidates() {
@@ -62,6 +102,13 @@ const App = {
   },
   async mounted() {
     requestPersistence();
+    const [basics, rules] = await Promise.all([
+      loadJson('data/grundwortschatz.json'),
+      loadJson('data/satzregeln.json'),
+    ]);
+    lang = createLanguage({ basics, rules });
+    lexicon = await db.lexicon.toArray();
+    await refreshAnalyses(db, analyze, ANALYSIS_VERSION);
     await this.load();
   },
   methods: {
@@ -72,11 +119,10 @@ const App = {
     async send() {
       const text = this.draft.trim();
       if (!text) return;
-      const lexicon = await db.lexicon.toArray();
       await db.messages.add({
         text,
         createdAt: new Date().toISOString(),
-        analysis: analyzeText(text, lexicon),
+        analysis: analyze(text),
         testCandidate: false,
       });
       this.draft = '';
@@ -98,6 +144,8 @@ const App = {
         const data = parseImport(await file.text());
         if (!confirm('Alle vorhandenen Daten werden durch die Datei ersetzt. Fortfahren?')) return;
         await importData(db, data);
+        lexicon = await db.lexicon.toArray();
+        await refreshAnalyses(db, analyze, ANALYSIS_VERSION);
         await this.load();
         this.message = 'Daten importiert.';
       } catch (err) {
