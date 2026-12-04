@@ -1,6 +1,6 @@
 // Automatisch erzeugt von scripts/gen-sw.mjs – nicht von Hand ändern.
 // Hält alle Dateien der App vorrätig (offline nutzbar). Daten liegen in IndexedDB, nicht hier.
-const CACHE = 'computerlinguistik-fa598e8d6aea';
+const CACHE = 'computerlinguistik-7f65749555c6';
 const FILES = [
   "./",
   "./css/app.css",
@@ -27,6 +27,7 @@ const FILES = [
   "./js/logic/checks.mjs",
   "./js/logic/language.mjs",
   "./js/logic/mood.mjs",
+  "./js/logic/morphology.mjs",
   "./js/logic/reason.mjs",
   "./js/logic/sentences.mjs",
   "./js/main.mjs",

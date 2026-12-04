@@ -64,7 +64,7 @@ Aus dem Infinitivstamm + *-e*-Endungen, vor allem für indirekte Rede: *er gebe,
 
 ### Konjunktiv II
 
-Aus dem Präteritumstamm, bei starken Verben meist mit Umlaut: *gäbe, käme, wäre, hätte, könnte*. Bei schwachen Verben gleicht er dem Präteritum (*spielte*) – daher meist mit *würde* umschrieben: *ich würde spielen*.
+Aus dem Präteritumstamm, bei starken Verben meist mit Umlaut: *gäbe, käme, wäre, hätte, könnte*. Bei schwachen Verben gleicht er dem Präteritum (*spielte*) – daher meist mit *würde* umschrieben: *ich würde spielen*. Gemischte Verben bekommen meist einen Umlaut (*brächte, dächte*), einige aber nicht (*kennte, nennte, rennte*); solche Ausnahmen werden im Wörterbuch angegeben.
 
 ## Partizipien
 

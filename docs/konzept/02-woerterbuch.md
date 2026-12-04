@@ -19,3 +19,14 @@ Vorab ausgefüllt mit Vermutungen (Großschreibung → Nomen, Endung „-en“ �
 
 ## Bedeutungsklassen
 Feste Liste in `app/data/bedeutungsklassen.json` (Person, Tier/Lebewesen, Ort, Gebäude, Gegenstand, Essen und Trinken, Stoff, Zeit, Menge, Handlung, Zustand, Eigenschaft, Gefühl, Ereignis, Abstraktes, Funktionswort). Erweiterung nur bei Bedarf und nur hinten anfügen.
+
+## Gespeicherte Felder und Formerzeugung (`app/js/logic/morphology.mjs`)
+`generateForms(entry)` → `[{ form, features }]`. Einzelne unregelmäßige Formen lassen sich über `overrides` (`{ featureKey(merkmale): form }`) ersetzen, z. B. *weiß* bei *wissen*.
+
+| Wortart | Felder | Erzeugt |
+|---|---|---|
+| Nomen | `gender` (m/f/n), `genitive` (Genitiv Sg. ausgeschrieben), `plural` (Nominativ Pl.), `number` (`sg_only`/`pl_only`) | 8 Formen; n-Deklination (Gen. = Lemma + -(e)n), gemischt (*Namens*, *Herzens*), Dativ Plural -n |
+| Verb | `present3`, `preterite` (ohne abgetrennte Vorsilbe), `participle` (vollständig), `prefix` (trennbar), `subjunctive2` (nur wenn unregelmäßig: *kennte*), `auxiliary`, `reflexive`, Valenz | Präsens, Präteritum, Konjunktiv I/II, Imperativ (Sg., Pl., Höflichkeitsform), Infinitiv, zu-Infinitiv (trennbar), Partizip I/II; trennbare finite Formen getrennt (`separated: true`) und zusammen (Nebensatz) |
+| Adjektiv | `comparative`, `superlative` (Stamm, *ältest*), `attributiveStem` (*hoh*), `comparable: false`, `indeclinable`, `use` | prädikativ, *am …sten*, stark/schwach/gemischt × Kasus × Genus/Numerus je Steigerungsstufe |
+
+Vorschläge für den Eintragsdialog: `suggestWeakVerb` (schwache Verben, auch *-ieren*, untrennbare und trennbare Vorsilben), `suggestAdjective` (*dunkler, teurer*; Umlaut trägt der Nutzer ein).
