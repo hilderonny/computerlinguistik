@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "classes": [
+    { "id": "person", "label": "Person" },
+    { "id": "animal", "label": "Tier/Lebewesen" },
+    { "id": "place", "label": "Ort" },
+    { "id": "building", "label": "Gebäude" },
+    { "id": "object", "label": "Gegenstand" },
+    { "id": "food", "label": "Essen und Trinken" },
+    { "id": "material", "label": "Stoff/Material" },
+    { "id": "time", "label": "Zeit" },
+    { "id": "quantity", "label": "Menge/Zahl" },
+    { "id": "action", "label": "Handlung" },
+    { "id": "state", "label": "Zustand" },
+    { "id": "property", "label": "Eigenschaft" },
+    { "id": "feeling", "label": "Gefühl" },
+    { "id": "event", "label": "Ereignis" },
+    { "id": "abstract", "label": "Abstraktes" },
+    { "id": "function", "label": "Funktionswort (ohne eigene Bedeutung)" }
+  ]
+}
