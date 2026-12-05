@@ -41,5 +41,7 @@ export function serve(port = Number(process.env.PORT) || 8080) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const server = await serve();
-  console.log(`Computerlinguistik läuft auf http://${server.address().address}:${server.address().port}/`);
+  console.log(
+    `Computerlinguistik läuft auf http://${server.address().address}:${server.address().port}/`,
+  );
 }
