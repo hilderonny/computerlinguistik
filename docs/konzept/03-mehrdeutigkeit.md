@@ -5,9 +5,9 @@ Viele Formen haben mehrere Lesarten: „die“ (Artikel/Relativ-/Demonstrativpro
 ## Parameter
 1. **Harte Regeln (Ausschluss):** Lesarten, die grammatisch nicht passen, fallen weg.
    - Kongruenz Artikel–Adjektiv–Nomen (Genus, Kasus, Numerus)
-   - Kongruenz Subjekt–finites Verb (Person, Numerus)
+   - Kongruenz Subjekt–finites Verb (Person, Numerus) – bisher nur für Pronomen direkt neben dem Verb
    - Kasusrektion der Präposition („mit“ → Dativ)
-   - Valenz des Verbs (geforderte Ergänzungen vorhanden)
+   - Valenz des Verbs (geforderte Ergänzungen vorhanden) – erst mit den Satzgliedern (Stufe 3)
    - genau ein finites Verb im einfachen Hauptsatz
 2. **Weiche Regeln (Punkte):** Stellung und Umgebung, z. B.
    - „die“ direkt vor Adjektiv/Nomen → Artikel (+)

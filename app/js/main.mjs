@@ -27,7 +27,14 @@ const data = { basics: { entries: [] }, rules: {}, posRules: { rules: {} } };
 let lang = createLanguage();
 const analyze = (text) => analyzeText(text, lang);
 
-const STATUS_ICONS = { ok: '✅', error: '❌', unknown: '❓', unsupported: '⏸️', uncertain: '⚠️' };
+const STATUS_ICONS = {
+  ok: '✅',
+  error: '❌',
+  unknown: '❓',
+  unsupported: '⏸️',
+  uncertain: '⚠️',
+  undetermined: '🚫',
+};
 const WORD_TYPES = {
   word: 'Wort',
   number: 'Zahl',

@@ -51,6 +51,7 @@ V1 → Entscheidungsfrage/Aufforderung, V2 → Aussage/W-Frage, Verbletzt → ni
 - Status: Fehler bei Widerspruch (V1 ohne Imperativ + Punkt; Imperativ + Fragezeichen); nicht verarbeitbar bei Verbletztstellung (außer Ausrufesatz) und Satzreihe ohne Komma (Konjunktion zwischen zwei finiten Verben, danach eigenes Satzglied).
 - `pos.mjs`: Verbzweitstellung ab Teilsatzbeginn; Vergleichs-*als/wie* und Abkürzungen gehören zum ersten Satzglied.
 - Satz trägt `verbs` (Stellung mit Begründung). `ANALYSIS_VERSION` 5.
+- Nach Durchsicht (vom Nutzer entschieden): findet die Wortartbestimmung keine gültige Kombination, lautet der Status **nicht bestimmbar** (statt „in Ordnung“ mit Hinweis), Begründung = häufigste verletzte harte Regeln. `ANALYSIS_VERSION` 6.
 
 ## Später
 Gelernte Häufigkeit (Bestätigen/Korrigieren von Lesarten) erst, wenn die Regeln aus 2d stabil sind.

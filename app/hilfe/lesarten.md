@@ -66,7 +66,7 @@ Ein Relativpronomen leitet einen [Relativsatz](status.md#relativsatz) ein und st
 
 ## Subjekt und Verb
 
-Steht ein Personal- oder Demonstrativpronomen im Nominativ direkt neben dem finiten Verb, müssen Person und Numerus übereinstimmen ([Kongruenz](kongruenz.md#kongruenz)): *ihr lacht*, nicht *ihr lache*. Passt es, gibt es Punkte. Die Übereinstimmung mit Nomen als Subjekt prüft erst Stufe 3.
+Steht ein Personal- oder Demonstrativpronomen im Nominativ direkt neben dem finiten Verb, müssen Person und Numerus übereinstimmen ([Kongruenz](kongruenz.md#kongruenz)): *ihr lacht*, nicht *ihr lache*. Ein Imperativ hat kein Pronomen im Nominativ vor sich („Wir lacht.“ ist kein Imperativ). Passt es, gibt es Punkte. Die Übereinstimmung mit Nomen als Subjekt prüft erst Stufe 3.
 
 ## Verbstellung
 
@@ -78,7 +78,7 @@ Die Stellung des finiten Verbs ([Verbstellung](satzbau.md#verbstellung)) gibt Pu
 
 ## Ein finites Verb
 
-Ein einfacher Hauptsatz hat genau ein finites Verb. Mehr sind ausgeschlossen – außer sie sind durch *und, oder, bzw.* verbunden. Das einzige finite Verb bekommt Punkte.
+Ein einfacher Hauptsatz hat genau ein finites Verb. Mehr sind ausgeschlossen – außer sie sind durch *und, oder, bzw.* verbunden (sonst Status [nicht bestimmbar](status.md#nicht-bestimmbar)). Das einzige finite Verb bekommt Punkte.
 
 ## Infinitiv und Partizip
 

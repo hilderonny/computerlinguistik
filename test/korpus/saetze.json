@@ -1042,5 +1042,32 @@
         "mood": "exclamative"
       }
     ]
+  },
+  {
+    "text": "Er kam er ging.",
+    "expected": [
+      {
+        "status": "undetermined",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Wir lacht.",
+    "expected": [
+      {
+        "status": "undetermined",
+        "mood": "declarative"
+      }
+    ]
+  },
+  {
+    "text": "Ich lachst.",
+    "expected": [
+      {
+        "status": "undetermined",
+        "mood": "declarative"
+      }
+    ]
   }
 ]

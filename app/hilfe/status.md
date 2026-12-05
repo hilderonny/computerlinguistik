@@ -1,6 +1,6 @@
 # Status eines Satzes
 
-Jeder Satz bekommt einen Status. Er sagt, ob die App den Satz untersuchen konnte. Reihenfolge: Fehler vor unbekannten Wörtern vor „nicht verarbeitbar“ vor „unsicher“.
+Jeder Satz bekommt einen Status. Er sagt, ob die App den Satz untersuchen konnte. Reihenfolge: Fehler vor unbekannten Wörtern vor „nicht verarbeitbar“ vor „nicht bestimmbar“ vor „unsicher“.
 
 ## In Ordnung
 
@@ -21,6 +21,10 @@ Der Satz verletzt eine Regel, zum Beispiel:
 ## Unbekannte Wörter
 
 Der Satz enthält Wörter, die weder im Grundwortschatz noch im eigenen [Wörterbuch](woerterbuch.md) stehen. Die Analyse hält an, bis sie eingetragen sind: Die Wörter erscheinen als Schaltflächen unter dem Status, Antippen öffnet den Eintragsdialog.
+
+## Nicht bestimmbar
+
+Alle Wörter sind bekannt, aber keine Kombination ihrer [Lesarten](lesarten.md#harte-regeln) erfüllt alle harten Regeln. Die Begründung nennt die Regeln, an denen es am häufigsten scheitert. Der Satz kann falsch sein („Wir lacht.“, „Er kam er ging.“) oder Regeln brauchen, die die App noch nicht kennt – das lässt sich nicht unterscheiden. Satzart und Verbstellung bleiben dann [vorläufig](satzarten.md#vorläufige-satzart).
 
 ## Unsicher
 

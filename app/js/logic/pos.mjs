@@ -256,6 +256,9 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
     // Personal- oder Demonstrativpronomen (der, die, das = 3. Person) als Subjekt
     const subjectPronoun =
       pr.pos === 'personal_pronoun' || (pr.pos === 'demonstrative' && !isDet(pr));
+    // Imperativ hat kein Subjekt davor („Wir lacht.“ ist kein Imperativ)
+    if (isImperative(r) && pr === p && subjectPronoun && pr.features.case === 'nom')
+      return { fail: 'subject_verb_agreement' };
     if (isFinite(v) && !isImperative(v) && subjectPronoun && pr.features.case === 'nom') {
       if (
         (pr.features.person ?? 3) !== v.features.person ||
@@ -373,8 +376,15 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
 
   const key = (r) => `${r.lemma}|${r.pos}`;
   const signature = (p) => p.picks.map(key).join(' ');
-  const { done } = search();
-  if (!done.length)
+  const { done, fails } = search();
+  if (!done.length) {
+    // häufigste verletzte harte Regeln als Begründung (höchstens drei)
+    const counts = {};
+    for (const f of fails) counts[f.rule] = (counts[f.rule] ?? 0) + 1;
+    const top = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([rule]) => R(rule));
     return {
       tags: null,
       total: null,
@@ -383,8 +393,10 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
           'Keine Kombination der Lesarten erfüllt alle harten Regeln.',
           'lesarten#harte-regeln',
         ),
+        ...top.map((x) => reason(`Verletzt: ${x.text}.`, x.help)),
       ],
     };
+  }
 
   const best = done[0];
   const second = done.find((p) => signature(p) !== signature(best));

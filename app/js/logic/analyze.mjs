@@ -9,7 +9,7 @@ import { segment } from './sentences.mjs';
 import { analyzeVerbs } from './verbs.mjs';
 
 // Erhöhen, sobald sich Ergebnisse ändern: gespeicherte Analysen werden dann neu berechnet.
-export const ANALYSIS_VERSION = 5;
+export const ANALYSIS_VERSION = 6;
 
 // Wörter nachschlagen: known (im Wörterbuch?) und lemmas („lemma|wortart“ aller Lesarten)
 function lookUp(words, lang) {
@@ -49,7 +49,10 @@ export function analyzeText(text, lang) {
                 ),
               ],
             };
-        } else if (res?.notes) notes = [...notes, ...res.notes];
+        } else if (res?.notes && status.value === 'ok')
+          // Keine gültige Kombination: weder sicher falsch noch sicher zu komplex
+          status = { value: 'undetermined', ...STATUS.undetermined, reasons: res.notes };
+        else if (res?.notes) notes = [...notes, ...res.notes];
       }
       // Verbstellung: Widerspruch zum Satzzeichen → Fehler, Verbletzt/Satzreihe → nicht verarbeitbar
       const verbs = tagging ? analyzeVerbs(words, lang) : null;
