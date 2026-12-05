@@ -17,10 +17,10 @@ npm run check        # vor jedem Commit, nur bei Grün committen
 ```
 
 ## Aufbau
-- `app/js/logic/`: Analyse (rein, synchron, ohne DOM/Vue/Zeit/Zufall – Test prüft). Einstieg `analyze.mjs`; je Stufe ein eigenes Modul (z. B. `sentences.mjs`, `checks.mjs`, `mood.mjs`, `morphology.mjs`, `lexicon.mjs`, `syntax.mjs`).
+- `app/js/logic/`: Analyse (rein, synchron, ohne DOM/Vue/Zeit/Zufall – Test prüft). Einstieg `analyze.mjs`; je Stufe ein eigenes Modul (z. B. `sentences.mjs`, `checks.mjs`, `mood.mjs`, `morphology.mjs`, `lexicon.mjs`, `pos.mjs`, `verbs.mjs`; später `syntax.mjs`).
 - `app/js/core/`: `storage.mjs` (Dexie-Schema), `transfer.mjs` (Export/Import, Testsätze).
 - `app/js/main.mjs`: Oberfläche; Komponenten und reine Anzeigehilfen in `app/js/ui/` (Eintragsdialog, Wörterbuch-Ansicht, Markdown, Bezeichnungen).
-- `app/data/`: mitgelieferte Daten – `grundwortschatz.json` (geschlossene Wortarten, von Claude gepflegt), `bedeutungsklassen.json` (feste Liste, erweiterbar), `satzregeln.json` (Abkürzungen, Monate, Satzanfänge). Logik bekommt die Daten als Parameter (`createLanguage` in `language.mjs`); Merkmale in Kurzschreibweise (`features.mjs`), Format siehe `docs/konzept/02-woerterbuch.md`.
+- `app/data/`: mitgelieferte Daten – `grundwortschatz.json` (geschlossene Wortarten, von Claude gepflegt), `bedeutungsklassen.json` (feste Liste, erweiterbar), `satzregeln.json` (Abkürzungen, Monate, Satzanfänge), `wortartregeln.json` (Regeln und Punkte der Wortartbestimmung). Logik bekommt die Daten als Parameter (`createLanguage` in `language.mjs`); Merkmale in Kurzschreibweise (`features.mjs`), Format siehe `docs/konzept/02-woerterbuch.md`.
 - `test/korpus/*.json`: Testsätze mit erwarteter Analyse `[{ text, expected }]`; `test/korpus/woerterbuch.json`: eigene Einträge, die die Testsätze brauchen.
 
 ## Konventionen

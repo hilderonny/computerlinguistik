@@ -12,6 +12,10 @@ Im Deutschen verrät die Stellung des **finiten Verbs** (des gebeugten Verbs) vi
 
 „Zweite Stelle“ meint das zweite **Satzglied**, nicht das zweite Wort: „Der alte Hund **bellt**.“
 
+Was vor einem Komma am Satzanfang steht (Anrede, Antwortpartikel), zählt nicht mit: „Peter, **komm** her!“ (V1), „Doch, ich **komme**.“ (V2).
+
+Die App bestimmt die Stellung nach den [Wortarten](lesarten.md#verbstellung). Steht das Verb weder vorn noch erkennbar nach dem ersten Satzglied noch am Ende, bleibt die Satzart [vorläufig](satzarten.md#vorläufige-satzart).
+
 ## Feldermodell
 
 Das **topologische Feldermodell** teilt den deutschen Satz in Felder. Das finite Verb (linke Klammer) und weitere Verbteile (rechte Klammer) bilden die **Satzklammer**:

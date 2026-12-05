@@ -1,6 +1,6 @@
 // Stufe 1: Status eines Satzes – ok, Fehler (mit Grund) oder nicht verarbeitbar (komplex).
-// Grenzen: ohne Verbkenntnis (Stufe 2) erkennt die Prüfung Nebensätze nur an Komma und
-// Einleitewort; Satzreihen ohne Komma („Ich esse und er trinkt.“) bleiben unerkannt.
+// Vor der Wortartbestimmung: Nebensätze nur an Komma und Einleitewort. Verbletztstellung und
+// Satzreihen ohne Komma prüft verbs.mjs (Stufe 2e).
 import { reason } from './reason.mjs';
 import { endMarkOf, isContent } from './sentences.mjs';
 
@@ -9,6 +9,7 @@ export const STATUS = {
   error: { label: 'Fehler', help: 'status#fehler' },
   unknown: { label: 'unbekannte Wörter', help: 'status#unbekannte-wörter' },
   unsupported: { label: 'aktuell nicht verarbeitbar', help: 'status#nicht-verarbeitbar' },
+  undetermined: { label: 'nicht bestimmbar', help: 'status#nicht-bestimmbar' },
   uncertain: { label: 'unsicher', help: 'status#unsicher' },
 };
 

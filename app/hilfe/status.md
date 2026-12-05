@@ -1,6 +1,6 @@
 # Status eines Satzes
 
-Jeder Satz bekommt einen Status. Er sagt, ob die App den Satz untersuchen konnte. Reihenfolge: Fehler vor unbekannten Wörtern vor „nicht verarbeitbar“ vor „unsicher“.
+Jeder Satz bekommt einen Status. Er sagt, ob die App den Satz untersuchen konnte. Reihenfolge: Fehler vor unbekannten Wörtern vor „nicht verarbeitbar“ vor „nicht bestimmbar“ vor „unsicher“.
 
 ## In Ordnung
 
@@ -13,11 +13,18 @@ Der Satz verletzt eine Regel, zum Beispiel:
 - [Satzschlusszeichen](satzgrenzen.md#satzschlusszeichen) fehlt
 - [Kleinbuchstabe am Satzanfang](satzgrenzen.md#großschreibung-am-satzanfang)
 - Satz besteht nur aus Satzzeichen
-- Satzzeichen und Satzbau widersprechen sich: Fragewort am Anfang, aber Punkt am Ende („Wo wohnst du.“)
+- Satzzeichen und Satzbau widersprechen sich ([Satzarten](satzarten.md#satzschlusszeichen-und-satzart)):
+  - Fragewort am Anfang, aber Punkt am Ende („Wo wohnst du.“)
+  - Verb vorn ohne Imperativ, aber Punkt am Ende („Kommst du morgen.“)
+  - Imperativ, aber Fragezeichen („Komm her?“)
 
 ## Unbekannte Wörter
 
 Der Satz enthält Wörter, die weder im Grundwortschatz noch im eigenen [Wörterbuch](woerterbuch.md) stehen. Die Analyse hält an, bis sie eingetragen sind: Die Wörter erscheinen als Schaltflächen unter dem Status, Antippen öffnet den Eintragsdialog.
+
+## Nicht bestimmbar
+
+Alle Wörter sind bekannt, aber keine Kombination ihrer [Lesarten](lesarten.md#harte-regeln) erfüllt alle harten Regeln. Die Begründung nennt die Regeln, an denen es am häufigsten scheitert. Der Satz kann falsch sein („Wir lacht.“, „Er kam er ging.“) oder Regeln brauchen, die die App noch nicht kennt – das lässt sich nicht unterscheiden. Satzart und Verbstellung bleiben dann [vorläufig](satzarten.md#vorläufige-satzart).
 
 ## Unsicher
 
@@ -34,6 +41,10 @@ Ein **Nebensatz** kann nicht allein stehen und hängt von einem Hauptsatz ab. Er
 > Er schläft, **weil er müde ist**. – **Weil er müde ist**, schläft er.
 
 Erkannt an: Komma + Subjunktion, oder Subjunktion am Satzanfang und ein Komma im Satz. „Als Kind spielte ich gern.“ bleibt in Ordnung, weil „als“ hier keinen Nebensatz einleitet (sondern die Rolle angibt: *als Kind*) und kein Komma folgt.
+
+### Verbletztstellung
+
+Steht das finite Verb am Ende, hat der Satz den Bau eines Nebensatzes – ohne Hauptsatz: „Weil er müde **ist**.“ Ausnahme: Ausrufesätze wie „Wie schön das **ist**!“. Siehe [Verbstellung](satzbau.md#verbstellung).
 
 ### Relativsatz
 
@@ -53,7 +64,7 @@ Zwei Hauptsätze in einem Satz, verbunden durch Komma + Konjunktion (*und, oder,
 
 > Ich komme, **aber** er bleibt. – Er bleibt**;** sie geht.
 
-Grenze: Ohne Komma („Ich esse und er trinkt.“) wird die Satzreihe erst erkannt, wenn die App Verben kennt.
+Ohne Komma erkennt die App die Satzreihe an den Verben: zwei finite Verben, dazwischen eine Konjunktion und danach ein eigenes Satzglied („Ich komme **und er** bleibt.“). „Er kommt und geht.“ ist dagegen ein Satz mit zwei Verben zum selben Subjekt.
 
 ### Infinitivgruppe
 

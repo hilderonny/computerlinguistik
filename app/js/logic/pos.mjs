@@ -6,6 +6,7 @@
 import { reason } from './reason.mjs';
 import { endMarkOf } from './sentences.mjs';
 import { lookupWord } from './lexicon.mjs';
+import { clauseStarts } from './verbs.mjs';
 
 const PLURAL_DETERMINERS = {
   alle: 'weak',
@@ -71,6 +72,9 @@ function agree(a, b) {
 function cat(r) {
   if (isContraction(r)) return 'C';
   if (isPrep(r)) return 'P';
+  // Vergleichs-„als/wie“ leitet wie eine Präposition ein Satzglied ein („Als Kind …“)
+  if (r.pos === 'conjunction' && r.type === 'comparison') return 'P';
+  if (r.pos === 'abbreviation') return 'A'; // Titel vor Namen („Dr. Müller“)
   if (isDet(r)) return 'D';
   if (isAttrAdj(r) || r.pos === 'numeral') return 'A';
   if (isNoun(r)) return 'N';
@@ -140,6 +144,11 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
   const adjacent = (k) => k > 0 && pos[k].i === pos[k - 1].i + 1;
   const after = (k, text) => words[pos[k].i - 1]?.text === text;
   const first = 0;
+  // Teilsatzbeginn je Wort: nach dem letzten Komma davor (Anrede, Antwortpartikel …)
+  const starts = clauseStarts(
+    pos.map((p) => p.i),
+    words,
+  );
   const capital = (w) => w.text[0] !== w.text[0].toLocaleLowerCase('de');
 
   // Punkte einer Lesart für sich (ohne Nachbarn)
@@ -247,6 +256,9 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
     // Personal- oder Demonstrativpronomen (der, die, das = 3. Person) als Subjekt
     const subjectPronoun =
       pr.pos === 'personal_pronoun' || (pr.pos === 'demonstrative' && !isDet(pr));
+    // Imperativ hat kein Subjekt davor („Wir lacht.“ ist kein Imperativ)
+    if (isImperative(r) && pr === p && subjectPronoun && pr.features.case === 'nom')
+      return { fail: 'subject_verb_agreement' };
     if (isFinite(v) && !isImperative(v) && subjectPronoun && pr.features.case === 'nom') {
       if (
         (pr.features.person ?? 3) !== v.features.person ||
@@ -257,9 +269,10 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
     }
     // Verbzweitstellung
     if (isFinite(r) && !isImperative(r)) {
-      const prefix = path.picks.slice(0, k);
-      const contiguous = pos.slice(1, k).every((_, j) => adjacent(j + 1));
-      if (contiguous && ONE_CONSTITUENT.test(prefix.map(cat).join('')))
+      const s = starts[k];
+      const prefix = path.picks.slice(s, k);
+      const contiguous = pos.slice(s + 1, k).every((_, j) => adjacent(s + 1 + j));
+      if (k > s && contiguous && ONE_CONSTITUENT.test(prefix.map(cat).join('')))
         res.cur.push(R('verb_second'));
     }
     return res;
@@ -363,8 +376,15 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
 
   const key = (r) => `${r.lemma}|${r.pos}`;
   const signature = (p) => p.picks.map(key).join(' ');
-  const { done } = search();
-  if (!done.length)
+  const { done, fails } = search();
+  if (!done.length) {
+    // häufigste verletzte harte Regeln als Begründung (höchstens drei)
+    const counts = {};
+    for (const f of fails) counts[f.rule] = (counts[f.rule] ?? 0) + 1;
+    const top = Object.entries(counts)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([rule]) => R(rule));
     return {
       tags: null,
       total: null,
@@ -373,8 +393,10 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
           'Keine Kombination der Lesarten erfüllt alle harten Regeln.',
           'lesarten#harte-regeln',
         ),
+        ...top.map((x) => reason(`Verletzt: ${x.text}.`, x.help)),
       ],
     };
+  }
 
   const best = done[0];
   const second = done.find((p) => signature(p) !== signature(best));

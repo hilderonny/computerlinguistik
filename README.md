@@ -2,7 +2,7 @@
 
 Eine Werkstatt zum Verstehen deutscher Sprache – ohne Sprachmodell, nur mit nachvollziehbaren Regeln und einem eigenen, mitwachsenden Wörterbuch.
 
-Sätze werden in einen Chat eingegeben. Die App zerlegt den Text in Sätze, bestimmt die **Satzart** (Aussage, Frage, Ausruf, Aufforderung), die **Wortarten** und die **Satzglieder** und begründet jede Entscheidung. Unbekannte Wörter können direkt ins Wörterbuch eingetragen werden.
+Sätze werden in einen Chat eingegeben. Die App zerlegt den Text in Sätze, bestimmt die **Satzart** (Aussage, Frage, Ausruf, Aufforderung), die **Wortarten** und (ab Stufe 3) die **Satzglieder** und begründet jede Entscheidung. Unbekannte Wörter können direkt ins Wörterbuch eingetragen werden.
 
 Die hier entwickelten Algorithmen sollen später NPCs das Sprechen und Verstehen ermöglichen ([npc-welt](https://github.com/hilderonny/npc-welt), [npc-ki](https://github.com/hilderonny/npc-ki)). Deshalb ist die Logik strikt von der Oberfläche getrennt.
 
@@ -10,7 +10,7 @@ Läuft als PWA im Browser; alle Daten (Wörterbuch, Verlauf) bleiben lokal und l
 
 ## Stand
 
-Stand: Stufe 1 – Sätze und Satzart mit Begründung, Status (ok, Fehler, nicht verarbeitbar). Chat mit dauerhaftem Verlauf, Testsätze vormerken und exportieren, Daten-Export/-Import. Weitere Stufen siehe [docs/fahrplan.md](docs/fahrplan.md).
+Stand: Stufe 2 abgeschlossen – Sätze, Satzart über Satzzeichen und Verbstellung, Status (in Ordnung, Fehler, unbekannte Wörter, nicht verarbeitbar, nicht bestimmbar, unsicher), Wortarten mit Lesarten und Punktwertung, Formerzeugung, eigenes Wörterbuch mit Eintragsdialog und Wörterbuch-Ansicht, Hilfe mit Glossar. Chat mit dauerhaftem Verlauf, Testsätze vormerken und exportieren, Daten-Export/-Import. Weitere Stufen siehe [docs/fahrplan.md](docs/fahrplan.md).
 
 ## Starten und entwickeln
 

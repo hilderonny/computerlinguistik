@@ -28,9 +28,11 @@ Jedes Satzzeichen ist ein eigenes Wort; `?!` und `...` zählen als eines.
 | **nicht verarbeitbar** | Komma + Subjunktion, Relativpronomen (auch nach Präposition), Fragewort oder nebenordnende Konjunktion · Subjunktion am Anfang, wenn der Satz ein Komma enthält („Als Kind …“ bleibt ok) · „, um/ohne/statt … zu“ · Anführungszeichen, Doppelpunkt, Semikolon, Klammer, Gedankenstrich · Auslassungspunkte am Ende |
 | **ok** | sonst. Ein Komma ohne diese Fälle (Anrede, Aufzählung) ergibt einen Hinweis |
 
-Grenzen: Ohne Verbkenntnis bleiben Satzreihen ohne Komma („Ich esse und er trinkt.“) unerkannt. Appositionen („Peter, der Bäcker, …“) gelten fälschlich als Relativsatz. Ab Stufe 2 übernimmt die Verbstellung.
+Grenzen: Satzreihen ohne Komma und Verbletztstellung erkennt erst 2e. Appositionen („Peter, der Bäcker, …“) gelten fälschlich als Relativsatz. Ab Stufe 2 übernimmt die Verbstellung.
 
-## Satzart (vorläufig bis Stufe 2)
+## Satzart (Stand Stufe 1)
+Seit 2e gilt diese Tabelle nur noch für die vorläufige Satzart (komplexer Satz, Wortarten nicht bestimmt, Verbstellung unklar); Einzelwort mit „!“ ist dann Ausruf. Sonst: [07 – Umsetzung 2e](07-stufe-2.md#umsetzung-2e).
+
 | Satzart | Regel |
 |---|---|
 | Kurzäußerung | nur ein Wort („Hallo!“, „Ja.“, „Warum?“). Ab Stufe 2: kein finites Verb |
@@ -43,7 +45,7 @@ Grenzen: Ohne Verbkenntnis bleiben Satzreihen ohne Komma („Ich esse und er tri
 Fehlt das Schlusszeichen oder endet der Satz mit Auslassungspunkten, gibt es keine Satzart.
 
 ## Ergebnis je Satz
-`{ text, words: [{ text, type }], status: { value, label, help, reasons }, mood: { value, label, help, reasons } | null, notes }` – Begründungen und Hinweise als `{ text, help }` (ab 2.0).
+`{ text, words: [{ text, type }], status: { value, label, help, reasons }, mood: { value, label, help, reasons } | null, notes }` – Begründungen und Hinweise als `{ text, help }` (ab 2.0). Ab 2c/2d/2e kommen `known`, `lemmas`, `tag` je Wort sowie `tagging` und `verbs` je Satz hinzu.
 
 ## Testsätze
 `test/korpus/*.json`: `{ text, expected: [ { text?, status?, mood?, words?, tags? } ] }` mit einem Eintrag je Satz. Geprüft werden nur die angegebenen Felder (Kurzform: `summarizeSentence`). Spätere Stufen fügen Felder hinzu, ohne alte Testsätze zu brechen.

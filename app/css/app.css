@@ -264,11 +264,14 @@ button.unknown::after {
   border-style: dashed;
 }
 .status-unknown,
-.status-uncertain {
+.status-uncertain,
+.status-undetermined {
   color: #8a5a00;
 }
 @media (prefers-color-scheme: dark) {
-  .status-unknown {
+  .status-unknown,
+  .status-uncertain,
+  .status-undetermined {
     color: #ffcc66;
   }
 }
