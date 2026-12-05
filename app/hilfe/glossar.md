@@ -40,7 +40,7 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Konjunktion (nebenordnend) | coordinating conjunction | verbindet Gleichrangiges („und“, „oder“, „aber“) → [mehr](wortarten.md#konjunktion) |
 | Konjunktiv I / II | subjunctive | Möglichkeitsform (*er sei; er wäre*) → [mehr](konjugation.md#konjunktiv) |
 | Korpus | corpus | Sammlung von Texten; hier: die Testsätze |
-| Kurzäußerung | fragment, interjection | Äußerung ohne vollständigen Satzbau („Hallo!“, „Ja.“) → [mehr](satzarten.md#kurzäußerung) |
+| Kurzäußerung | fragment, interjection | Äußerung ohne finites Verb („Hallo!“, „Ja.“) → [mehr](satzarten.md#kurzäußerung) |
 | Lemma, Grundform | lemma | Form, unter der ein Wort im Wörterbuch steht |
 | Lemmatisierung | lemmatization | Flexionsform → Lemma → [mehr](woerterbuch.md#vorschläge) |
 | Lesart | reading | eine mögliche Deutung eines mehrdeutigen Wortes oder Satzes → [mehr](lesarten.md#lesart) |
@@ -93,7 +93,10 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | trennbares Verb | separable verb | Vorsilbe wandert ans Satzende („Er ruft mich **an**“) → [mehr](konjugation.md#trennbare-verben) |
 | unveränderliches Adjektiv | indeclinable adjective | Adjektiv ohne Endungen (*lila, rosa*) → [mehr](wortarten.md#unveränderliche-adjektive) |
 | Valenz | valency | Anzahl und Art der Ergänzungen, die ein Verb verlangt → [mehr](kongruenz.md#valenz) |
+| Verberststellung | verb-first (V1) | finites Verb an erster Stelle: Entscheidungsfrage, Aufforderung → [mehr](satzbau.md#verbstellung) |
+| Verbletztstellung | verb-final (VL) | finites Verb am Ende: Nebensatz → [mehr](satzbau.md#verbstellung) |
 | Verbzweitstellung | verb-second (V2) | finites Verb an zweiter Stelle im Aussagesatz → [mehr](satzbau.md#verbstellung) |
+| Vergewisserungsfrage | confirmation question | Aussagesatz mit Fragezeichen („Du kommst?“) → [mehr](satzarten.md#vergewisserungsfrage) |
 | Verschmelzung | contraction | Präposition + Artikel in einem Wort (*im* = *in dem*) → [mehr](wortarten.md#präposition) |
 | Wort | token | im Projekt jede Einheit der Zerlegung: Wort, Zahl, Abkürzung oder Satzzeichen (statt „Token“) |
 | Wortart | part of speech (POS) | Nomen, Verb, Adjektiv, Artikel, Pronomen, Präposition … → [mehr](wortarten.md) |

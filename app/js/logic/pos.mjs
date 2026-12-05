@@ -6,6 +6,7 @@
 import { reason } from './reason.mjs';
 import { endMarkOf } from './sentences.mjs';
 import { lookupWord } from './lexicon.mjs';
+import { clauseStarts } from './verbs.mjs';
 
 const PLURAL_DETERMINERS = {
   alle: 'weak',
@@ -71,6 +72,9 @@ function agree(a, b) {
 function cat(r) {
   if (isContraction(r)) return 'C';
   if (isPrep(r)) return 'P';
+  // Vergleichs-„als/wie“ leitet wie eine Präposition ein Satzglied ein („Als Kind …“)
+  if (r.pos === 'conjunction' && r.type === 'comparison') return 'P';
+  if (r.pos === 'abbreviation') return 'A'; // Titel vor Namen („Dr. Müller“)
   if (isDet(r)) return 'D';
   if (isAttrAdj(r) || r.pos === 'numeral') return 'A';
   if (isNoun(r)) return 'N';
@@ -140,6 +144,11 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
   const adjacent = (k) => k > 0 && pos[k].i === pos[k - 1].i + 1;
   const after = (k, text) => words[pos[k].i - 1]?.text === text;
   const first = 0;
+  // Teilsatzbeginn je Wort: nach dem letzten Komma davor (Anrede, Antwortpartikel …)
+  const starts = clauseStarts(
+    pos.map((p) => p.i),
+    words,
+  );
   const capital = (w) => w.text[0] !== w.text[0].toLocaleLowerCase('de');
 
   // Punkte einer Lesart für sich (ohne Nachbarn)
@@ -257,9 +266,10 @@ export function tagSentence(words, lang, data, { complex = false } = {}) {
     }
     // Verbzweitstellung
     if (isFinite(r) && !isImperative(r)) {
-      const prefix = path.picks.slice(0, k);
-      const contiguous = pos.slice(1, k).every((_, j) => adjacent(j + 1));
-      if (contiguous && ONE_CONSTITUENT.test(prefix.map(cat).join('')))
+      const s = starts[k];
+      const prefix = path.picks.slice(s, k);
+      const contiguous = pos.slice(s + 1, k).every((_, j) => adjacent(s + 1 + j));
+      if (k > s && contiguous && ONE_CONSTITUENT.test(prefix.map(cat).join('')))
         res.cur.push(R('verb_second'));
     }
     return res;

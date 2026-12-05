@@ -1,14 +1,15 @@
 // Analyse-Ablauf (rein, ohne DOM/Vue): Text → Sätze → Wörter → Nachschlagen → Status → Satzart …
-// Jede Stufe ergänzt das Ergebnis. Stand: Stufe 2d (docs/fahrplan.md).
+// Jede Stufe ergänzt das Ergebnis. Stand: Stufe 2e (docs/fahrplan.md).
 import { STATUS, checkSentence } from './checks.mjs';
 import { lookupWord } from './lexicon.mjs';
 import { determineMood } from './mood.mjs';
 import { tagSentence } from './pos.mjs';
 import { reason } from './reason.mjs';
 import { segment } from './sentences.mjs';
+import { analyzeVerbs } from './verbs.mjs';
 
 // Erhöhen, sobald sich Ergebnisse ändern: gespeicherte Analysen werden dann neu berechnet.
-export const ANALYSIS_VERSION = 4;
+export const ANALYSIS_VERSION = 5;
 
 // Wörter nachschlagen: known (im Wörterbuch?) und lemmas („lemma|wortart“ aller Lesarten)
 function lookUp(words, lang) {
@@ -50,7 +51,28 @@ export function analyzeText(text, lang) {
             };
         } else if (res?.notes) notes = [...notes, ...res.notes];
       }
-      return { text, words, status, mood: determineMood(words, lang), tagging, notes };
+      // Verbstellung: Widerspruch zum Satzzeichen → Fehler, Verbletzt/Satzreihe → nicht verarbeitbar
+      const verbs = tagging ? analyzeVerbs(words, lang) : null;
+      if (verbs && ['ok', 'uncertain', 'unsupported'].includes(status.value)) {
+        const value = verbs.errors.length
+          ? 'error'
+          : verbs.complex.length && status.value !== 'unsupported'
+            ? 'unsupported'
+            : null;
+        if (value)
+          status = {
+            value,
+            ...STATUS[value],
+            reasons: [
+              ...(status.value === 'unsupported' ? status.reasons : []),
+              ...verbs.errors,
+              ...verbs.complex,
+            ],
+          };
+      }
+      const simple = status.value !== 'unsupported';
+      const mood = determineMood(words, lang, simple ? verbs : null);
+      return { text, words, status, mood, verbs, tagging, notes };
     }),
   };
 }

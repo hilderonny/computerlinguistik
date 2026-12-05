@@ -10,7 +10,21 @@ Die **Satzart** (Satzmodus) sagt, was ein Satz tut: etwas mitteilen, fragen, aus
 | `?` | Ergänzungsfrage, Entscheidungsfrage |
 | `!` | Ausrufesatz, Aufforderungssatz |
 
-Bis die App Verben kennt (Stufe 2), entscheiden nur Satzzeichen und Fragewörter – das Ergebnis ist daher vorläufig.
+Zusammen mit der [Verbstellung](satzbau.md#verbstellung) ergibt sich die Satzart:
+
+| Verbstellung | `.` | `?` | `!` |
+|---|---|---|---|
+| Imperativ | Aufforderung | Fehler | Aufforderung |
+| V1 (ohne Imperativ) | Fehler (Fragezeichen erwartet) | Entscheidungsfrage | Ausruf („Hast du ein Glück!“) |
+| V2 mit Fragewort | Fehler (Fragezeichen erwartet) | Ergänzungsfrage | Ausruf („Wie schön …!“) |
+| V2 ohne Fragewort | Aussage | Vergewisserungsfrage | Ausruf |
+| kein finites Verb | Kurzäußerung | Kurzäußerung | Kurzäußerung oder Ausruf („Was für ein Wetter!“) |
+
+Verbletztstellung ist der Bau eines Nebensatzes: Der Satz gilt als [nicht verarbeitbar](status.md#verbletztstellung).
+
+## Vorläufige Satzart
+
+Ist der Satz zu komplex oder sind die Wortarten nicht bestimmt, entscheiden nur Satzzeichen und Fragewörter – das Ergebnis ist dann vorläufig.
 
 ## Aussagesatz
 
@@ -24,9 +38,13 @@ Auch **W-Frage**: beginnt mit einem **Fragewort** (*wer, was, wo, wann, wie, war
 
 Auch Ja/Nein-Frage: ohne Fragewort, das finite Verb steht vorn: „**Kommst** du morgen?“
 
+## Vergewisserungsfrage
+
+Ein Satz im Bau eines Aussagesatzes (Verb an zweiter Stelle, kein Fragewort), aber mit Fragezeichen: „Du **kommst**?“ Wer so fragt, erwartet meist eine Bestätigung.
+
 ## Ausrufesatz
 
-Drückt Staunen oder Gefühl aus, oft mit *Wie …!*, *Was für …!*, *Welch …!*: „Wie schön das ist!“
+Drückt Staunen oder Gefühl aus, oft mit *Wie …!*, *Was für …!*, *Welch …!*: „Wie schön das ist!“ Auch ein Satz im Bau eines Aussagesatzes mit Ausrufezeichen gilt als Ausruf: „Das ist toll!“
 
 ## Aufforderungssatz
 
@@ -34,8 +52,8 @@ Fordert zu etwas auf, meist mit dem Verb im Imperativ vorn: „**Gib** mir den E
 
 ## Aufforderung oder Ausruf
 
-Ein Satz mit `!` ohne *Wie/Was für/Welch* am Anfang kann beides sein: „Komm her!“ (Aufforderung) oder „Das ist toll!“ (Ausruf). Unterscheiden lässt sich das erst über die Verbform – bis dahin lautet die Satzart „Aufforderung oder Ausruf“.
+Ein Satz mit `!` ohne *Wie/Was für/Welch* am Anfang kann beides sein: „Komm her!“ (Aufforderung) oder „Das ist toll!“ (Ausruf). Mit Verbstellung entscheidet die Verbform: Imperativ → Aufforderung, sonst Ausruf. Nur bei [vorläufiger Satzart](#vorläufige-satzart) lautet sie „Aufforderung oder Ausruf“.
 
 ## Kurzäußerung
 
-Eine Äußerung ohne vollständigen Satzbau: „Hallo!“, „Ja.“, „Danke!“, „Warum?“. Bisher gilt jeder Satz aus nur einem Wort als Kurzäußerung; später jeder Satz ohne finites Verb.
+Eine Äußerung ohne vollständigen Satzbau: „Hallo!“, „Ja.“, „Danke!“, „Warum?“. Kurzäußerung ist jeder Satz ohne finites Verb („Morgen vielleicht.“). Bei vorläufiger Satzart gilt jeder Satz aus nur einem Wort als Kurzäußerung.

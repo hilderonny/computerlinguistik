@@ -72,7 +72,7 @@ Steht ein Personal- oder Demonstrativpronomen im Nominativ direkt neben dem fini
 
 Die Stellung des finiten Verbs ([Verbstellung](satzbau.md#verbstellung)) gibt Punkte:
 
-- nach dem ersten Satzglied (zweite Stelle): Aussage, W-Frage
+- nach dem ersten Satzglied (zweite Stelle): Aussage, W-Frage – gezählt ab einem Komma am Satzanfang („Doch, ich komme.“); *als/wie* und Abkürzungen („Dr. Müller“) gehören zum Satzglied
 - am Anfang einer Frage ohne Fragewort: Entscheidungsfrage
 - Imperativ am Satzanfang (oder nach einer Anrede mit Komma); anderswo oder in einer Frage unwahrscheinlich
 
