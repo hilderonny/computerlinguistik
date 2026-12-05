@@ -18,7 +18,9 @@ Zusammen mit der [Verbstellung](satzbau.md#verbstellung) ergibt sich die Satzart
 | V1 (ohne Imperativ) | Fehler (Fragezeichen erwartet) | Entscheidungsfrage | Ausruf („Hast du ein Glück!“) |
 | V2 mit Fragewort | Fehler (Fragezeichen erwartet) | Ergänzungsfrage | Ausruf („Wie schön …!“) |
 | V2 ohne Fragewort | Aussage | Vergewisserungsfrage | Ausruf |
-| kein finites Verb | Kurzäußerung | Kurzäußerung | Kurzäußerung oder Ausruf („Was für ein Wetter!“) |
+| kein finites Verb | Kurzäußerung | Kurzäußerung | Ausruf („Hallo!“, „Was für ein Wetter!“) |
+
+Ein Satz mit `!` ist stets Ausruf oder Aufforderung.
 
 Verbletztstellung ist der Bau eines Nebensatzes: Der Satz gilt als [nicht verarbeitbar](status.md#verbletztstellung).
 
@@ -56,4 +58,4 @@ Ein Satz mit `!` ohne *Wie/Was für/Welch* am Anfang kann beides sein: „Komm h
 
 ## Kurzäußerung
 
-Eine Äußerung ohne vollständigen Satzbau: „Hallo!“, „Ja.“, „Danke!“, „Warum?“. Kurzäußerung ist jeder Satz ohne finites Verb („Morgen vielleicht.“). Bei vorläufiger Satzart gilt jeder Satz aus nur einem Wort als Kurzäußerung.
+Eine Äußerung ohne vollständigen Satzbau: „Ja.“, „Warum?“, „Morgen vielleicht.“. Kurzäußerung ist jeder Satz ohne finites Verb – außer mit `!`: „Hallo!“ und „Danke!“ gelten als [Ausruf](#ausrufesatz). Bei vorläufiger Satzart gilt jeder Satz aus nur einem Wort als Kurzäußerung (ebenfalls nicht mit `!`).

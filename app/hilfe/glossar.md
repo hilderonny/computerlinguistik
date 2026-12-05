@@ -40,7 +40,7 @@ Fachbegriffe aus Grammatik und Computerlinguistik, so wie sie in dieser App verw
 | Konjunktion (nebenordnend) | coordinating conjunction | verbindet Gleichrangiges („und“, „oder“, „aber“) → [mehr](wortarten.md#konjunktion) |
 | Konjunktiv I / II | subjunctive | Möglichkeitsform (*er sei; er wäre*) → [mehr](konjugation.md#konjunktiv) |
 | Korpus | corpus | Sammlung von Texten; hier: die Testsätze |
-| Kurzäußerung | fragment, interjection | Äußerung ohne finites Verb („Hallo!“, „Ja.“) → [mehr](satzarten.md#kurzäußerung) |
+| Kurzäußerung | fragment, interjection | Äußerung ohne finites Verb, ohne Ausrufezeichen („Ja.“, „Warum?“) → [mehr](satzarten.md#kurzäußerung) |
 | Lemma, Grundform | lemma | Form, unter der ein Wort im Wörterbuch steht |
 | Lemmatisierung | lemmatization | Flexionsform → Lemma → [mehr](woerterbuch.md#vorschläge) |
 | Lesart | reading | eine mögliche Deutung eines mehrdeutigen Wortes oder Satzes → [mehr](lesarten.md#lesart) |

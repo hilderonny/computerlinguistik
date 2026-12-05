@@ -48,7 +48,8 @@ export function determineMood(words, lang, verbs = null) {
   if (verbs && verbs.position !== 'unclear' && verbs.position !== 'VL')
     return moodFromVerbs(content, mark, markReason, lang, verbs);
 
-  if (content.length === 1)
+  // „!“ → stets Ausruf oder Aufforderung, auch bei einem Wort („Hallo!“)
+  if (content.length === 1 && !mark.includes('!'))
     return result('short_utterance', [
       reason('Nur ein Wort, kein vollständiger Satz.', 'satzarten#kurzäußerung'),
       markReason,
@@ -118,6 +119,12 @@ function moodFromVerbs(content, mark, markReason, lang, verbs) {
       ]);
     }
   }
+  if (verbs.position === 'none' && mark.includes('!'))
+    return result('exclamative', [
+      ...pos,
+      markReason,
+      reason('Ohne finites Verb, mit Ausrufezeichen: Ausruf.', 'satzarten#ausrufesatz'),
+    ]);
   if (verbs.position === 'none')
     return result('short_utterance', [
       ...pos,

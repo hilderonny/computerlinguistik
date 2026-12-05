@@ -142,7 +142,7 @@
     "expected": [
       {
         "status": "ok",
-        "mood": "short_utterance",
+        "mood": "exclamative",
         "tags": ["hallo:interjection"]
       }
     ]
@@ -1031,6 +1031,15 @@
       {
         "status": "ok",
         "mood": "imperative"
+      }
+    ]
+  },
+  {
+    "text": "Danke!",
+    "expected": [
+      {
+        "status": "ok",
+        "mood": "exclamative"
       }
     ]
   }
