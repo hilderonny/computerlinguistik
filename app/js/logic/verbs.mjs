@@ -1,6 +1,8 @@
 // Stufe 2e: Stellung des finiten Verbs (V1, V2, Verbletzt) nach der Wortartbestimmung.
 // Daraus folgen Satzart (mood.mjs), Widersprüche zwischen Satzzeichen und Satzbau (Fehler)
 // und Grenzen (Verbletztstellung, Satzreihe ohne Komma → nicht verarbeitbar).
+// Stufe 3.0: Felder (Feldermodell) und mehrteiliges Prädikat (Tempus, Passiv, Modalverb).
+import { lookupWord } from './lexicon.mjs';
 import { reason } from './reason.mjs';
 import { endMarkOf } from './sentences.mjs';
 
@@ -42,6 +44,8 @@ export function analyzeVerbs(words, lang) {
       reasons: [reason('Kein finites Verb im Satz.', 'satzarten#kurzäußerung')],
       errors,
       complex,
+      fields: null,
+      predicate: null,
     };
 
   const k = finite[0];
@@ -108,5 +112,208 @@ export function analyzeVerbs(words, lang) {
       ),
     );
 
-  return { position, verb: v, imperative, reasons, errors, complex };
+  // Felder und Prädikat nur im einfachen Satz mit Verb vorn oder an zweiter Stelle
+  let fields = null;
+  let predicate = null;
+  if ((position === 'V1' || position === 'V2') && finite.length === 1) {
+    fields = buildFields(idx, content, tags, k, start);
+    if (fields.postfield.length)
+      complex.push(
+        reason(
+          `Nachfeld besetzt („${fields.postfield.map((i) => words[i].text).join(' ')}“ nach der rechten Klammer) – noch nicht verarbeitbar.`,
+          'satzbau#nachfeld',
+        ),
+      );
+    predicate = buildPredicate(words, lang, fields, errors, complex);
+  }
+
+  return { position, verb: v, imperative, reasons, errors, complex, fields, predicate };
+}
+
+// ---------- Stufe 3.0: Feldermodell ----------
+
+const isInfParticle = (t) => t.pos === 'particle' && t.type === 'infinitive';
+// Verbteil der rechten Klammer: infinite Verbform oder abgetrennte Vorsilbe
+const isVerbPart = (t) =>
+  (t.pos === 'verb' && t.features.kind !== 'finite') || t.pos === 'verb_prefix';
+
+// Felder als Wortpositionen (Indizes in words). k: finites Verb, start: Teilsatzbeginn.
+// Rechte Klammer: erste zusammenhängende Folge von Verbteilen (mit „zu“) nach dem finiten Verb.
+function buildFields(idx, content, tags, k, start) {
+  let r0 = -1;
+  for (let m = k + 1; m < tags.length; m++)
+    if (isVerbPart(tags[m]) || (isInfParticle(tags[m]) && tags[m + 1] && isVerbPart(tags[m + 1]))) {
+      r0 = m;
+      break;
+    }
+  let r1 = r0;
+  while (
+    r0 >= 0 &&
+    r1 + 1 < tags.length &&
+    (isVerbPart(tags[r1 + 1]) || isInfParticle(tags[r1 + 1]))
+  )
+    r1++;
+  const at = (a, b) => idx.slice(a, b);
+  return {
+    before: at(0, start), // Anrede, Antwortpartikel vor dem Komma
+    prefield: at(start, k),
+    left: [idx[k]],
+    middle: r0 < 0 ? at(k + 1, tags.length) : at(k + 1, r0),
+    right: r0 < 0 ? [] : at(r0, r1 + 1),
+    postfield: r0 < 0 ? [] : at(r1 + 1, tags.length),
+  };
+}
+
+// ---------- Stufe 3.0: mehrteiliges Prädikat ----------
+
+// Hilfsverb im Perfekt (haben/sein) laut Wörterbuch; fehlt die Angabe: haben
+function perfectAuxiliary(word, lang) {
+  const r = lookupWord(lang, word.text).find((x) => x.pos === 'verb' && x.lemma === word.tag.lemma);
+  return r?.entry?.auxiliary ?? 'haben';
+}
+
+// Ein Schritt der Verbkette: regierendes Verb g, abhängiges d (je { word, tag, zu }).
+// Ergebnis: { step } oder { error } bzw. { complex } (Begründung)
+function chainStep(g, d, lang) {
+  const gl = g.tag.lemma;
+  const dt = d.word.text;
+  const gt = g.word.text;
+  const kind = d.zu ? 'zu_infinitive' : d.tag.features.kind;
+  if (kind === 'zu_infinitive')
+    return {
+      complex: reason(
+        `Verb mit zu-Infinitiv („${gt} … ${d.zu ? 'zu ' : ''}${dt}“) – noch nicht verarbeitbar.`,
+        'satzbau#prädikat',
+      ),
+    };
+  if ((gl === 'haben' || gl === 'sein') && kind === 'participle2') {
+    if (d.tag.lemma === 'werden' && dt.toLocaleLowerCase('de') === 'worden')
+      return gl === 'sein'
+        ? { step: 'perfect' }
+        : { error: reason(`„worden“ steht nur mit „sein“ („ist … ${dt}“).`, 'konjugation#passiv') };
+    const aux = perfectAuxiliary(d.word, lang);
+    if (aux === gl) return { step: 'perfect' };
+    if (gl === 'haben')
+      return {
+        error: reason(
+          `„${d.tag.lemma}“ bildet das Perfekt mit „sein“ („ist ${dt}“), nicht mit „haben“.`,
+          'konjugation#perfekt-und-plusquamperfekt',
+        ),
+      };
+    return {
+      complex: reason(
+        `„${gt}“ mit Partizip II „${dt}“ (Perfekt sonst mit „haben“): Zustandspassiv oder Adjektiv – noch nicht verarbeitbar.`,
+        'konjugation#passiv',
+      ),
+    };
+  }
+  if (gl === 'werden' && kind === 'infinitive') return { step: 'future' };
+  if (gl === 'werden' && kind === 'participle2') return { step: 'passive' };
+  if (g.tag.type === 'modal' && kind === 'infinitive') return { step: 'modal' };
+  if (gl === 'haben' && kind === 'infinitive' && d.tag.type === 'modal')
+    return {
+      complex: reason(
+        `Ersatzinfinitiv („${gt} … ${dt}“) – noch nicht verarbeitbar.`,
+        'satzbau#prädikat',
+      ),
+    };
+  if (kind === 'infinitive' && !['haben', 'sein'].includes(gl) && g.tag.type !== 'auxiliary')
+    return {
+      complex: reason(
+        `Verbverbindung „${gt} … ${dt}“ – noch nicht verarbeitbar.`,
+        'satzbau#prädikat',
+      ),
+    };
+  const need =
+    gl === 'haben' || gl === 'sein'
+      ? '„haben“ und „sein“ verlangen hier das Partizip II'
+      : gl === 'werden'
+        ? '„werden“ verlangt den Infinitiv (Futur) oder das Partizip II (Passiv)'
+        : g.tag.type === 'modal'
+          ? 'ein Modalverb verlangt den Infinitiv'
+          : `„${gl}“ ist kein Hilfs- oder Modalverb`;
+  return { error: reason(`„${gt}“ passt nicht zu „${dt}“: ${need}.`, 'satzbau#prädikat') };
+}
+
+const TENSE_TEXT = {
+  present: 'Präsens',
+  preterite: 'Präteritum',
+  perfect: 'Perfekt',
+  pluperfect: 'Plusquamperfekt',
+  future1: 'Futur I',
+};
+
+// Prädikat aus linker und rechter Klammer: Verbkette vom finiten Verb aus nach hinten
+// (rechte Klammer von rechts nach links gelesen: „hat … gemacht werden müssen“).
+function buildPredicate(words, lang, fields, errors, complex) {
+  const fin = { word: words[fields.left[0]], tag: words[fields.left[0]].tag };
+  const chain = [fin];
+  const parts = [...fields.left, ...fields.right];
+  for (let j = fields.right.length - 1; j >= 0; j--) {
+    const w = words[fields.right[j]];
+    if (w.tag.pos !== 'verb') continue; // Vorsilbe gehört zum finiten Verb, „zu“ zum Infinitiv
+    const prev = fields.right[j - 1] !== undefined ? words[fields.right[j - 1]] : null;
+    chain.push({ word: w, tag: w.tag, zu: prev ? isInfParticle(prev.tag) : false });
+  }
+  const steps = [];
+  const reasons = [];
+  for (let j = 1; j < chain.length; j++) {
+    const res = chainStep(chain[j - 1], chain[j], lang);
+    if (res.error) errors.push(res.error);
+    if (res.complex) complex.push(res.complex);
+    if (!res.step) return null;
+    steps.push(res.step);
+  }
+  const f = fin.tag.features;
+  const shown = parts.map((i) => words[i].text).join(' … ');
+  const later = steps.slice(1);
+  if (later.includes('perfect')) {
+    complex.push(
+      reason(
+        steps[0] === 'future'
+          ? `Futur II („${shown}“) – noch nicht verarbeitbar.`
+          : `Infinitiv Perfekt („${shown}“) – noch nicht verarbeitbar.`,
+        'satzbau#prädikat',
+      ),
+    );
+    return null;
+  }
+  if (later.includes('future')) {
+    errors.push(reason('Futur mit „werden“ nur als finites Verb.', 'konjugation#tempus'));
+    return null;
+  }
+  const tenseOf = {
+    perfect: f.tense === 'preterite' ? 'pluperfect' : 'perfect',
+    future: 'future1',
+  };
+  const tense = f.mood === 'imperative' ? null : (tenseOf[steps[0]] ?? f.tense ?? 'present');
+  const voice = steps.includes('passive') ? 'passive' : 'active';
+  const modalAt = steps.indexOf('modal');
+  const modal = modalAt >= 0 ? chain[modalAt].tag.lemma : null;
+  const main = chain.at(-1).tag.lemma;
+  const MOOD_TEXT = { subjunctive1: 'Konjunktiv I', subjunctive2: 'Konjunktiv II' };
+  const form =
+    f.mood === 'imperative'
+      ? 'Imperativ'
+      : steps[0] === 'future' && f.mood === 'subjunctive2'
+        ? 'würde-Form (Konjunktiv II)'
+        : TENSE_TEXT[tense] + (MOOD_TEXT[f.mood] ? ` ${MOOD_TEXT[f.mood]}` : '');
+  const details = [
+    form,
+    voice === 'passive' ? 'Passiv' : null,
+    modal ? `Modalverb „${modal}“` : null,
+  ].filter(Boolean);
+  reasons.push(
+    reason(
+      chain.length === 1
+        ? `Prädikat „${shown}“: ein Verb, ${details.join(', ')}.`
+        : `Prädikat „${shown}“: ${details.join(', ')}; Vollverb „${main}“.`,
+      steps[0] === 'perfect'
+        ? 'konjugation#perfekt-und-plusquamperfekt'
+        : steps.includes('passive')
+          ? 'konjugation#passiv'
+          : 'konjugation#tempus',
+    ),
+  );
+  return { parts, main, tense, mood: f.mood, voice, modal, reasons };
 }

@@ -26,7 +26,7 @@ Feste Liste in `app/data/bedeutungsklassen.json` (Person, Tier/Lebewesen, Ort, G
 | Wortart | Felder | Erzeugt |
 |---|---|---|
 | Nomen | `gender` (m/f/n), `genitive` (Genitiv Sg. ausgeschrieben), `plural` (Nominativ Pl.), `number` (`sg_only`/`pl_only`) | 8 Formen; n-Deklination (Gen. = Lemma + -(e)n), gemischt (*Namens*, *Herzens*), Dativ Plural -n |
-| Verb | `present3`, `preterite` (ohne abgetrennte Vorsilbe), `participle` (vollständig), `prefix` (trennbar), `subjunctive2` (nur wenn unregelmäßig: *kennte*), `auxiliary`, `reflexive`, Valenz | Präsens, Präteritum, Konjunktiv I/II, Imperativ (Sg., Pl., Höflichkeitsform), Infinitiv, zu-Infinitiv (trennbar), Partizip I/II; trennbare finite Formen getrennt (`separated: true`) und zusammen (Nebensatz) |
+| Verb | `present3`, `preterite` (ohne abgetrennte Vorsilbe), `participle` (vollständig), `prefix` (trennbar), `subjunctive2` (nur wenn unregelmäßig: *kennte*), `auxiliary`, `reflexive`, `valency` (Muster aus `acc`, `dat`, `gen`, `prep:<Präposition>`, `pred`) | Präsens, Präteritum, Konjunktiv I/II, Imperativ (Sg., Pl., Höflichkeitsform), Infinitiv, zu-Infinitiv (trennbar), Partizip I/II; trennbare finite Formen getrennt (`separated: true`) und zusammen (Nebensatz) |
 | Adjektiv | `comparative`, `superlative` (Stamm, *ältest*), `attributiveStem` (*hoh*), `comparable: false`, `indeclinable`, `use` | prädikativ, *am …sten*, stark/schwach/gemischt × Kasus × Genus/Numerus je Steigerungsstufe |
 
 Vorschläge für den Eintragsdialog: `suggestWeakVerb` (schwache Verben, auch *-ieren*, untrennbare und trennbare Vorsilben), `suggestAdjective` (*dunkler, teurer*; Umlaut trägt der Nutzer ein).
@@ -43,7 +43,7 @@ Ein Eintrag je Lesart: `{ lemma, pos, type?, weight?, … }`. `weight` ist der *
 | `conjunction`, `subjunction`, `numeral` (`cardinal`), `interjection` | – |
 | `particle` | `modal`, `negation`, `answer`, `focus`, `intensity`, `infinitive`, `politeness` |
 | `adverb` | `time`, `place`, `manner`, `cause`, `pronominal` |
-| `verb` | `auxiliary`, `modal`, `irregular`; Stammformen wie eigene Verben, `imperative: false` bei Modalverben |
+| `verb` | `auxiliary`, `modal`, `irregular`; Stammformen wie eigene Verben, `imperative: false` bei Modalverben; Feld `auxiliary` (Hilfsverb im Perfekt) und `valency` wie bei eigenen Verben (*sein, werden*: Prädikativ `pred`) |
 
 Formen entstehen auf drei Wegen:
 - **ausgeschrieben**: `forms: { "der": ["nom m sg", "gen f sg"], … }`

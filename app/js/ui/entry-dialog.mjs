@@ -280,6 +280,7 @@ export const EntryDialog = {
                 <label class="check"><input type="checkbox" :checked="p.includes('acc')" @change="toggleObject(p, 'acc')" /> Akkusativ</label>
                 <label class="check"><input type="checkbox" :checked="p.includes('dat')" @change="toggleObject(p, 'dat')" /> Dativ</label>
                 <label class="check"><input type="checkbox" :checked="p.includes('gen')" @change="toggleObject(p, 'gen')" /> Genitiv</label>
+                <label class="check"><input type="checkbox" :checked="p.includes('pred')" @change="toggleObject(p, 'pred')" /> Prädikativ</label>
                 <label>Präposition <input :value="prepOf(p)" @input="setPrep(p, $event.target.value)" size="6" /></label>
                 <button v-if="draft.valency.length > 1" type="button" @click="draft.valency.splice(i, 1)">entfernen</button>
               </div>

@@ -156,11 +156,26 @@ textarea:focus-visible {
   padding-left: 20px;
 }
 .mood,
+.fields,
 .words {
   margin: 4px 0;
 }
 summary {
   cursor: pointer;
+}
+.field-table {
+  border-collapse: collapse;
+  margin: 6px 0;
+}
+.field-table th,
+.field-table td {
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  text-align: left;
+}
+.field-table th {
+  font-weight: normal;
+  color: var(--muted);
 }
 .word-list {
   display: flex;

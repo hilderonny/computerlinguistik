@@ -1069,5 +1069,233 @@
         "mood": "declarative"
       }
     ]
+  },
+  {
+    "text": "Er ruft mich morgen an.",
+    "expected": [
+      {
+        "text": "Er ruft mich morgen an.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Er [ruft] mich morgen [an]",
+        "predicate": "present active anrufen"
+      }
+    ]
+  },
+  {
+    "text": "Ich bin gegangen.",
+    "expected": [
+      {
+        "text": "Ich bin gegangen.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Ich [bin] [gegangen]",
+        "predicate": "perfect active gehen"
+      }
+    ]
+  },
+  {
+    "text": "Ich habe gegangen.",
+    "expected": [
+      {
+        "text": "Ich habe gegangen.",
+        "status": "error",
+        "mood": "declarative",
+        "fields": "Ich [habe] [gegangen]",
+        "predicate": null
+      }
+    ]
+  },
+  {
+    "text": "Das Buch wird gelesen.",
+    "expected": [
+      {
+        "text": "Das Buch wird gelesen.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Das Buch [wird] [gelesen]",
+        "predicate": "present passive lesen"
+      }
+    ]
+  },
+  {
+    "text": "Er wird kommen.",
+    "expected": [
+      {
+        "text": "Er wird kommen.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Er [wird] [kommen]",
+        "predicate": "future1 active kommen"
+      }
+    ]
+  },
+  {
+    "text": "Ich muss das Buch lesen.",
+    "expected": [
+      {
+        "text": "Ich muss das Buch lesen.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Ich [muss] das Buch [lesen]",
+        "predicate": "present active modal:müssen lesen"
+      }
+    ]
+  },
+  {
+    "text": "Das Buch ist gelesen worden.",
+    "expected": [
+      {
+        "text": "Das Buch ist gelesen worden.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Das Buch [ist] [gelesen worden]",
+        "predicate": "perfect passive lesen"
+      }
+    ]
+  },
+  {
+    "text": "Ich würde kommen.",
+    "expected": [
+      {
+        "text": "Ich würde kommen.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Ich [würde] [kommen]",
+        "predicate": "future1 active kommen"
+      }
+    ]
+  },
+  {
+    "text": "Hattest du das Buch gekauft?",
+    "expected": [
+      {
+        "text": "Hattest du das Buch gekauft?",
+        "status": "ok",
+        "mood": "yn_question",
+        "fields": "[Hattest] du das Buch [gekauft]",
+        "predicate": "pluperfect active kaufen"
+      }
+    ]
+  },
+  {
+    "text": "Er kann gegangen.",
+    "expected": [
+      {
+        "text": "Er kann gegangen.",
+        "status": "error",
+        "mood": "declarative",
+        "fields": "Er [kann] [gegangen]",
+        "predicate": null
+      }
+    ]
+  },
+  {
+    "text": "Das Buch muss gekauft werden.",
+    "expected": [
+      {
+        "text": "Das Buch muss gekauft werden.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Das Buch [muss] [gekauft werden]",
+        "predicate": "present passive modal:müssen kaufen"
+      }
+    ]
+  },
+  {
+    "text": "Er hat das Buch gelesen und gekauft.",
+    "expected": [
+      {
+        "text": "Er hat das Buch gelesen und gekauft.",
+        "status": "unsupported",
+        "mood": "declarative",
+        "fields": "Er [hat] das Buch [gelesen] und gekauft",
+        "predicate": "perfect active lesen"
+      }
+    ]
+  },
+  {
+    "text": "Er muss gekommen sein.",
+    "expected": [
+      {
+        "text": "Er muss gekommen sein.",
+        "status": "unsupported",
+        "mood": "declarative",
+        "fields": "Er [muss] [gekommen sein]",
+        "predicate": null
+      }
+    ]
+  },
+  {
+    "text": "Er ist geblieben.",
+    "expected": [
+      {
+        "text": "Er ist geblieben.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Er [ist] [geblieben]",
+        "predicate": "perfect active bleiben"
+      }
+    ]
+  },
+  {
+    "text": "Das Buch ist gekauft.",
+    "expected": [
+      {
+        "text": "Das Buch ist gekauft.",
+        "status": "unsupported",
+        "mood": "declarative",
+        "fields": "Das Buch [ist] [gekauft]",
+        "predicate": null
+      }
+    ]
+  },
+  {
+    "text": "Er wird das Buch gelesen haben.",
+    "expected": [
+      {
+        "text": "Er wird das Buch gelesen haben.",
+        "status": "unsupported",
+        "mood": "declarative",
+        "fields": "Er [wird] das Buch [gelesen haben]",
+        "predicate": null
+      }
+    ]
+  },
+  {
+    "text": "Hätte er das Buch gelesen?",
+    "expected": [
+      {
+        "text": "Hätte er das Buch gelesen?",
+        "status": "ok",
+        "mood": "yn_question",
+        "fields": "[Hätte] er das Buch [gelesen]",
+        "predicate": "pluperfect active lesen"
+      }
+    ]
+  },
+  {
+    "text": "Er sagt es.",
+    "expected": [
+      {
+        "text": "Er sagt es.",
+        "status": "ok",
+        "mood": "declarative",
+        "fields": "Er [sagt] es []",
+        "predicate": "present active sagen"
+      }
+    ]
+  },
+  {
+    "text": "Wir haben das Buch zu lesen.",
+    "expected": [
+      {
+        "text": "Wir haben das Buch zu lesen.",
+        "status": "unsupported",
+        "mood": "declarative",
+        "fields": "Wir [haben] das Buch [zu lesen]",
+        "predicate": null
+      }
+    ]
   }
 ]

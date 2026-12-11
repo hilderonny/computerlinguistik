@@ -27,5 +27,8 @@ Die **Wertigkeit** eines Verbs: wie viele und welche Ergänzungen es verlangt.
 | helfen | Subjekt, Dativ | Er hilft mir. |
 | geben | Subjekt, Dativ, Akkusativ | Er gibt mir den Eimer. |
 | warten | Subjekt, Präpositionalobjekt (*auf*) | Er wartet auf mich. |
+| sein, werden, bleiben | Subjekt, Prädikativ (Nomen im Nominativ oder Adjektiv) | Er ist Lehrer. Sie bleibt müde. |
+
+Ein Verb kann mehrere Muster haben (*Er isst.* / *Er isst einen Apfel.*). Hilfs- und Modalverben verbinden sich zusätzlich mit weiteren Verben ([Prädikat](satzbau.md#prädikat)); die Ergänzungen bestimmt dann das Vollverb.
 
 Fehlt eine geforderte Ergänzung oder passt sie nicht, ist die Lesart unwahrscheinlich oder ausgeschlossen.

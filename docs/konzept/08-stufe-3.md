@@ -18,6 +18,14 @@ Abgestimmt mit dem Nutzer am 11.12.2026 (Empfehlungen aus der Planung übernomme
 - Neuer Valenzwert `pred` (Prädikativ: Nomen im Nominativ oder Adjektiv) – auch im Eintragsdialog (*heißen, bleiben*). Rein additiv, keine Migration nötig.
 - Hilfeseite **Feldermodell**; `ANALYSIS_VERSION` erhöhen.
 
+### Umsetzung 3.0
+- `verbs.mjs`: `analyzeVerbs` liefert zusätzlich `fields` (Wortpositionen je Feld: `before` für Anrede/Antwortpartikel vor dem Komma, `prefield`, `left`, `middle`, `right`, `postfield`) und `predicate` (`parts`, `main` = Vollverb, `tense` – `present`, `preterite`, `perfect`, `pluperfect`, `future1`, beim Imperativ `null` –, `mood`, `voice` – `active`/`passive` –, `modal`, `reasons`). Nur bei V1/V2 mit genau einem finiten Verb.
+- Rechte Klammer = erste zusammenhängende Folge von Verbteilen (Infinitiv, Partizip II, abgetrennte Vorsilbe, *zu* + Infinitiv) nach dem finiten Verb; danach Nachfeld → nicht verarbeitbar.
+- Verbkette: rechte Klammer von hinten gelesen; je Schritt *haben/sein* + Partizip II (Perfekt, Hilfsverb laut Eintrag `auxiliary`), *werden* + Infinitiv (Futur I; *würde* → würde-Form), *werden* + Partizip II (Passiv; Perfekt mit *worden*), Modalverb + Infinitiv. Falsche Form oder falsches Hilfsverb → Fehler. Futur II, Infinitiv Perfekt, Ersatzinfinitiv, Zustandspassiv (*sein* + Partizip II eines *haben*-Verbs), zu-Infinitiv und andere Verbverbindungen → nicht verarbeitbar.
+- Grundwortschatz: `auxiliary` und `valency` für Hilfs-, Modal- und unregelmäßige Verben, *worden* als Zusatzform von *werden*. Valenzwert `pred` im Eintragsdialog.
+- Anzeige: „Felder, Prädikat: …“ aufklappbar mit Feldertabelle und Begründung. Testsatz-Kurzform um `fields` (`Er [ruft] mich morgen [an]`, Anrede mit `|` davor) und `predicate` (`perfect passive modal:müssen lesen`) erweitert, nur wenn Felder bestimmt sind. `ANALYSIS_VERSION` 7.
+- Hilfe: `satzbau#feldermodell`, `#nachfeld`, `#prädikat`; `konjugation#tempus`, `#perfekt-und-plusquamperfekt`, `#passiv`, `#würde-form`; Glossar ergänzt.
+
 ## 3a Wortgruppen (`phrases.mjs`)
 - Nominalgruppe: (Artikel/Begleiter) + Adjektive + Nomen; Pronomen; Eigenname; Genitivattribut.
 - Präpositionalgruppe: Präposition + Nominalgruppe, Kasus durch die Präposition (`governs`); Verschmelzungen (*im, zum*).

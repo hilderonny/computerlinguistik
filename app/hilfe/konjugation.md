@@ -21,6 +21,32 @@ Endet der Stamm auf *-d/-t* oder bestimmte Konsonantenfolgen, wird ein *-e-* ein
 
 Einfache Zeiten bestehen aus einem Wort: **Präsens** (*er singt*) und **Präteritum** (*er sang*). Zusammengesetzte Zeiten brauchen ein Hilfsverb: Perfekt (*er hat gesungen*), Plusquamperfekt (*er hatte gesungen*), Futur I/II (*er wird singen / gesungen haben*).
 
+| Tempus | Bildung | Beispiel |
+|---|---|---|
+| Präsens | finites Verb | er **singt** |
+| Präteritum | finites Verb | er **sang** |
+| Perfekt | *haben/sein* im Präsens + Partizip II | er **hat** gesungen, er **ist** gegangen |
+| Plusquamperfekt | *haben/sein* im Präteritum + Partizip II | er **hatte** gesungen |
+| Futur I | *werden* + Infinitiv | er **wird** singen |
+| Futur II | *werden* + Partizip II + *haben/sein* | er **wird** gesungen haben (noch nicht verarbeitbar) |
+
+Die App setzt das Tempus aus allen Verbteilen des [Prädikats](satzbau.md#prädikat) zusammen.
+
+### Perfekt und Plusquamperfekt
+
+Welches Hilfsverb ein Verb im Perfekt nimmt, steht im Wörterbuch: meist *haben* (*hat gelesen*), bei Bewegung und Zustandsänderung *sein* (*ist gegangen, ist geblieben*). Ein falsches Hilfsverb (*hat gegangen*) ist ein Fehler. Mit dem Hilfsverb im Präteritum entsteht das Plusquamperfekt (*hatte gelesen, war gegangen*), im Konjunktiv entsprechend *habe gelesen* (Konjunktiv I) und *hätte gelesen* (Konjunktiv II).
+
+## Passiv
+
+Das **Passiv** stellt das Geschehen in den Vordergrund, nicht den Handelnden.
+
+- **Vorgangspassiv**: *werden* + Partizip II: *Das Buch **wird** gelesen.* Im Perfekt mit *worden*: *Das Buch **ist** gelesen **worden**.* Mit Modalverb: *Das **muss** gemacht **werden**.*
+- **Zustandspassiv**: *sein* + Partizip II: *Die Tür **ist** geschlossen.* Es gleicht dem Perfekt, wenn das Verb das Perfekt sonst mit *haben* bildet – daher noch nicht verarbeitbar.
+
+## Würde-Form
+
+*würde* + Infinitiv umschreibt den Konjunktiv II: *ich **würde** kommen*. Gebaut wie das Futur I, aber mit *würde* (Konjunktiv II von *werden*).
+
 ## Stammformen
 
 Aus vier **Stammformen** lassen sich alle Formen eines Verbs ableiten. Das Wörterbuch speichert sie:

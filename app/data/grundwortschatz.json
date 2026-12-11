@@ -1774,7 +1774,9 @@
         "imp sg": "sei",
         "imp pl": "seid",
         "imp polite": "seien"
-      }
+      },
+      "auxiliary": "sein",
+      "valency": [["pred"]]
     },
     {
       "lemma": "haben",
@@ -1783,7 +1785,9 @@
       "weight": 2,
       "present3": "hat",
       "preterite": "hatte",
-      "participle": "gehabt"
+      "participle": "gehabt",
+      "auxiliary": "haben",
+      "valency": [["acc"]]
     },
     {
       "lemma": "werden",
@@ -1798,6 +1802,11 @@
         "pres ind 1 sg": "werde",
         "pres ind 2 sg": "wirst",
         "imp sg": "werde"
+      },
+      "auxiliary": "sein",
+      "valency": [["pred"]],
+      "extraForms": {
+        "worden": ["part2"]
       }
     },
     {
@@ -1808,7 +1817,9 @@
       "present3": "kann",
       "preterite": "konnte",
       "participle": "gekonnt",
-      "imperative": false
+      "imperative": false,
+      "auxiliary": "haben",
+      "valency": [[], ["acc"]]
     },
     {
       "lemma": "dürfen",
@@ -1818,7 +1829,9 @@
       "present3": "darf",
       "preterite": "durfte",
       "participle": "gedurft",
-      "imperative": false
+      "imperative": false,
+      "auxiliary": "haben",
+      "valency": [[], ["acc"]]
     },
     {
       "lemma": "müssen",
@@ -1828,7 +1841,9 @@
       "present3": "muss",
       "preterite": "musste",
       "participle": "gemusst",
-      "imperative": false
+      "imperative": false,
+      "auxiliary": "haben",
+      "valency": [[], ["acc"]]
     },
     {
       "lemma": "sollen",
@@ -1838,7 +1853,9 @@
       "present3": "soll",
       "preterite": "sollte",
       "participle": "gesollt",
-      "imperative": false
+      "imperative": false,
+      "auxiliary": "haben",
+      "valency": [[], ["acc"]]
     },
     {
       "lemma": "wollen",
@@ -1848,7 +1865,9 @@
       "present3": "will",
       "preterite": "wollte",
       "participle": "gewollt",
-      "imperative": false
+      "imperative": false,
+      "auxiliary": "haben",
+      "valency": [[], ["acc"]]
     },
     {
       "lemma": "mögen",
@@ -1858,7 +1877,9 @@
       "present3": "mag",
       "preterite": "mochte",
       "participle": "gemocht",
-      "imperative": false
+      "imperative": false,
+      "auxiliary": "haben",
+      "valency": [[], ["acc"]]
     },
     {
       "lemma": "wissen",
@@ -1867,7 +1888,9 @@
       "weight": 2,
       "present3": "weiß",
       "preterite": "wusste",
-      "participle": "gewusst"
+      "participle": "gewusst",
+      "auxiliary": "haben",
+      "valency": [["acc"]]
     },
     {
       "lemma": "tun",
@@ -1876,7 +1899,9 @@
       "weight": 2,
       "present3": "tut",
       "preterite": "tat",
-      "participle": "getan"
+      "participle": "getan",
+      "auxiliary": "haben",
+      "valency": [["acc"]]
     },
     {
       "lemma": "lassen",
@@ -1885,7 +1910,9 @@
       "weight": 2,
       "present3": "lässt",
       "preterite": "ließ",
-      "participle": "gelassen"
+      "participle": "gelassen",
+      "auxiliary": "haben",
+      "valency": [["acc"]]
     }
   ]
 }

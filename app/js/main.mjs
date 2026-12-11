@@ -6,7 +6,7 @@ import { createLanguage } from './logic/language.mjs';
 import { entryId } from './logic/lexicon.mjs';
 import { EntryDialog } from './ui/entry-dialog.mjs';
 import { LexiconView } from './ui/lexicon-view.mjs';
-import { describeFeatures, tagLabel } from './ui/labels.mjs';
+import { FIELD_LABELS, describeFeatures, predicateLabel, tagLabel } from './ui/labels.mjs';
 import { helpHref, renderMarkdown } from './ui/markdown.mjs';
 
 const { createApp, markRaw } = Vue;
@@ -119,6 +119,19 @@ const App = {
                 <li><a class="help-link" :href="href(s.mood.help)">Über diese Satzart</a></li>
               </ul>
             </details>
+            <details v-if="s.verbs?.fields" class="fields">
+              <summary>Felder<template v-if="s.verbs.predicate">, Prädikat: <strong data-test="predicate">{{ predicateLabel(s.verbs.predicate) }}</strong></template></summary>
+              <table class="field-table">
+                <tr v-for="f in fieldRows(s)" :key="f.key">
+                  <th scope="row">{{ f.label }}</th>
+                  <td>{{ f.text || '–' }}</td>
+                </tr>
+              </table>
+              <ul class="reasons">
+                <li v-for="r in s.verbs.predicate?.reasons ?? []">{{ r.text }} <a v-if="r.help" class="help-link" :href="href(r.help)">mehr</a></li>
+                <li><a class="help-link" :href="href('satzbau#feldermodell')">Wie die Felder bestimmt werden</a></li>
+              </ul>
+            </details>
             <details class="words">
               <summary>Wörter und Wortarten ({{ s.words.filter((w) => w.type !== 'punctuation').length }})</summary>
               <ul class="word-list">
@@ -209,6 +222,15 @@ const App = {
     href: helpHref,
     describe: describeFeatures,
     tagLabel,
+    predicateLabel,
+    // Felder als Tabellenzeilen (Anrede nur, wenn vorhanden)
+    fieldRows(s) {
+      const f = s.verbs.fields;
+      const text = (list) => list.map((i) => s.words[i].text).join(' ');
+      return FIELD_LABELS.filter(([key]) => key !== 'before' || f.before.length).map(
+        ([key, label]) => ({ key, label, text: text(f[key]) }),
+      );
+    },
     // „Verb von „schlafen“, Singular 3. Person Präsens Indikativ“
     tagSummary(w) {
       const t = w.tag;

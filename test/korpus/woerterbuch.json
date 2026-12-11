@@ -371,7 +371,7 @@
     "preterite": "blieb",
     "participle": "geblieben",
     "auxiliary": "sein",
-    "valency": [[]]
+    "valency": [[], ["pred"]]
   },
   {
     "id": "sagen|verb",

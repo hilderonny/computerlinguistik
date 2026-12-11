@@ -53,6 +53,42 @@ const TYPE_LABELS = {
 };
 export const tagLabel = (t) => TYPE_LABELS[t.pos]?.[t.type] ?? POS_LABELS[t.pos] ?? t.pos;
 
+// Feldermodell (Reihenfolge der Anzeige)
+export const FIELD_LABELS = [
+  ['before', 'vor dem Satz (Anrede, Antwort)'],
+  ['prefield', 'Vorfeld'],
+  ['left', 'linke Klammer'],
+  ['middle', 'Mittelfeld'],
+  ['right', 'rechte Klammer'],
+  ['postfield', 'Nachfeld'],
+];
+export const TENSE_LABELS = {
+  present: 'Präsens',
+  preterite: 'Präteritum',
+  perfect: 'Perfekt',
+  pluperfect: 'Plusquamperfekt',
+  future1: 'Futur I',
+};
+// „Perfekt, Passiv, Vollverb lesen“
+export function predicateLabel(p) {
+  const tense =
+    p.mood === 'imperative'
+      ? 'Imperativ'
+      : p.tense === 'future1' && p.mood === 'subjunctive2'
+        ? 'würde-Form'
+        : TENSE_LABELS[p.tense];
+  return [
+    tense,
+    p.mood === 'subjunctive1' && 'Konjunktiv I',
+    p.mood === 'subjunctive2' && p.tense !== 'future1' && 'Konjunktiv II',
+    p.voice === 'passive' && 'Passiv',
+    p.modal && `Modalverb ${p.modal}`,
+    `Vollverb ${p.main}`,
+  ]
+    .filter(Boolean)
+    .join(', ');
+}
+
 export const GENDER_ARTICLES = { m: 'der', f: 'die', n: 'das' };
 export const ADVERB_TYPES = { time: 'Zeit', place: 'Ort', manner: 'Art und Weise', cause: 'Grund' };
 
@@ -250,7 +286,7 @@ export const FIELD_HELP = {
   ],
   reflexive: ['Das Verb braucht ein „sich“: sich freuen, sich waschen.', 'glossar'],
   valency: [
-    'Welche Ergänzungen das Verb neben dem Subjekt verlangt: geben → Dativ + Akkusativ („gibt mir den Eimer“), warten → Präposition „auf“. Mehrere Muster möglich (essen / etwas essen).',
+    'Welche Ergänzungen das Verb neben dem Subjekt verlangt: geben → Dativ + Akkusativ („gibt mir den Eimer“), warten → Präposition „auf“, bleiben → Prädikativ („bleibt müde“, „bleibt Lehrer“). Mehrere Muster möglich (essen / etwas essen).',
     'kongruenz#valenz',
   ],
   indeclinable: [
