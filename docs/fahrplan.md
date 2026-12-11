@@ -11,7 +11,11 @@ Jede Stufe ist lauffähig und mit Testsätzen abgesichert. Häkchen setzen, wenn
   - [x] 2c Wörterbuch, unbekannte Wörter abfragen, Wörterbuch-Ansicht
   - [x] 2d Wortarten mit Lesarten und Punktwertung
   - [x] 2e Satzart über Verbstellung
-- [ ] **3 Satzglieder** – Feldermodell, Kongruenz, Rektion, Valenz; farbige, beschriftete Darstellung
+- [ ] **3 Satzglieder** – Feldermodell, Kongruenz, Rektion, Valenz; farbige, beschriftete Darstellung ([Plan](konzept/08-stufe-3.md))
+  - [ ] 3.0 Felder und mehrteiliges Prädikat (Tempus, Passiv, Modalverb)
+  - [ ] 3a Wortgruppen (Nominal-, Präpositionalgruppe, Kongruenz)
+  - [ ] 3b Satzglieder über Valenz, Adverbiale, Prädikativ
+  - [ ] 3c Darstellung farbig und beschriftet, Testsätze mit Satzgliedern
 - [ ] **4 Bedeutung** – Handlung mit semantischen Rollen, Bedeutungsklassen
 - [ ] **5 Sprechakte** – Zuordnung zu den Sprechakten aus npc-ki
 - [ ] **6 Gegenrichtung** – aus einer Bedeutung einen Satz bilden
